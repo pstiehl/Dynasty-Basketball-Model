@@ -43,8 +43,9 @@ jobs:
           from zoneinfo import ZoneInfo
           ev, sch = os.environ["EVENT"], os.environ.get("SCHEDULE", "")
           if ev != "schedule":
-              # push = grade + rebuild site; manual run = full slate
-              print("run=true"); print("mode=" + ("slate" if ev == "workflow_dispatch" else "grade"))
+              # push / manual run = grade + full slate, so a merge never publishes
+              # an empty Betting tab (games already tipped are never added)
+              print("run=true"); print("mode=slate")
           elif sch.strip() == "0 11 * * *":
               print("run=true"); print("mode=grade")
           else:
