@@ -87,6 +87,7 @@ open dynasty_site/index.html
 |-------------------|----------|--------|--------|--------|
 | DARKO             | model    | 1.5    | daily  | live   |
 | Sleeper (NBA)     | reference| —      | weekly | live (player map only) |
+| Sleeper stats + injuries (`sleeper_stats`) | model | 1.0 | daily | live: current-season FP/G blended 35% with last 14 days; injury status shown on rankings + player pages (not scored) |
 
 More sources land in subsequent PRs — see `docs/RESEARCH-sources.md`.
 

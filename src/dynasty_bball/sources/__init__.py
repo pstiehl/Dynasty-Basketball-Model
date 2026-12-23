@@ -13,6 +13,7 @@ from .historical_nba import HistoricalNBA
 from .historical_ncaa import HistoricalNCAA
 from .career_arc import CareerArc
 from .sleeper_players import SleeperPlayers
+from .sleeper_stats import SleeperStats
 
 
 REGISTRY: dict[str, Type[BaseSource]] = {
@@ -26,11 +27,12 @@ REGISTRY: dict[str, Type[BaseSource]] = {
         HistoricalNCAA,
         CareerArc,
         SleeperPlayers,
+        SleeperStats,
     ]
 }
 
 __all__ = [
     "REGISTRY", "BaseSource", "RankingRecord",
     "DARKO", "CourtConsensus", "Vecenie", "BasketballReference",
-    "HistoricalNBA", "CareerArc", "SleeperPlayers",
+    "HistoricalNBA", "CareerArc", "SleeperPlayers", "SleeperStats",
 ]

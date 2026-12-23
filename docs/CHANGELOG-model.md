@@ -15,6 +15,53 @@ Format for each entry:
 
 ---
 
+## v0.8.0 — Sleeper current-season stats, recent form & injuries
+
+**Date:** 2026-12-23
+
+**What changed.** New `sleeper_stats` source (`src/dynasty_bball/sources/sleeper_stats.py`,
+category `model`, weight 1.0). Each daily run pulls from Sleeper's public API:
+
+  * season-to-date totals (`/v1/stats/nba/regular/<season>`),
+  * per-game lines for the last 3 fantasy weeks (`api.sleeper.com/stats/nba/<season>/<week>`),
+  * injury status, body part and notes (`/v1/players/nba`).
+
+Fantasy points use `scoring.LEAGUE_SCORING` per format, **including** the DHK
+double-double, triple-double, technical, flagrant and 40/50-point bonuses
+(Sleeper's totals carry them; `basketball_reference` cannot).
+
+    form_fpg = 0.65 × season FP/G + 0.35 × last-14-day FP/G
+
+The recent term only applies with ≥3 games in the window. Players under 5
+games are not ranked. `market_value` is `form_fpg` rescaled so the top player is
+100. Team-total rows (`TEAM_*`) that Sleeper mixes into the stats payload are
+dropped.
+
+**Injuries are shown, not scored.** Status badges (Out / IR / GTD / DTD) appear
+on the index and rankings tables, a "Hide Out / IR" filter is on the rankings
+page, and each player page has a "This season (Sleeper)" panel with season and
+last-14 FP/G, trend, games, minutes and injury detail. This keeps the rule of no
+hand-coded per-player modifiers.
+
+**Why.** `basketball_reference` ships the cached 2025-26 season, so until now
+nothing in the composite reflected the season in progress. Sleeper is the
+platform the league scores on, so its lines match what the league counts.
+
+**Expected output shift.** Players producing big numbers this season move up.
+In the first build, Giannis Antetokounmpo went from 30 to 10, Luka Dončić from
+9 to 4, Alperen Şengün from 14 to 8, and Fred VanVleet, LeBron James and
+Stephen Curry each rose 38 to 58 spots. 2026 rookies who are struggling move
+down (Keaton Wagler, Kingston Flemings, Darryn Peterson). Players out all season
+(Tyrese Haliburton) get no Sleeper row, so their relative standing drops.
+Because this is current production at the same weight as `basketball_reference`,
+it favours veterans who are producing now. That is the expected direction, and
+the weight can be tuned once a backtest exists.
+
+**Validation.** Backtest once a Production loader exists: does a current-season
+signal improve rank correlation with next-season FP/G over last-season data alone?
+
+---
+
 ## v0.7.0 — Draft-stock prior (PR #8)
 
 **Date:** 2026-05-21

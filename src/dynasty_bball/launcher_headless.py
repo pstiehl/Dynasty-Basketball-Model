@@ -54,6 +54,11 @@ def main():
         ("court_consensus", "Court Consensus"),
         ("vecenie", "Sam Vecenie"),
         ("basketball_reference", "Basketball-Reference"),
+        # Current-season Sleeper stats + last-14-day form + injury
+        # status. Emits points_dhk AND points_default itself, so it is
+        # not in _duplicate_rankings_to_format. Writes the
+        # data/sleeper/current.json sidecar the report reads.
+        ("sleeper_stats", "Sleeper current stats + injuries"),
         # PR #4 — career-arc similarity engine. Depends on the
         # historical_nba cache already being present on disk; the
         # adapter logs a warning and yields nothing if it's missing.

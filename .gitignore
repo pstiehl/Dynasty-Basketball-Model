@@ -69,3 +69,6 @@ data/**/*.parquet
 
 # OS
 Thumbs.db
+
+# Sleeper current-stats sidecar (rebuilt every run)
+data/sleeper/
