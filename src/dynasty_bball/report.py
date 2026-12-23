@@ -405,6 +405,7 @@ def _site_header(active: str, latest_ts: datetime | None, league_format: str) ->
       {link("index.html", "Rankings", "index")}
       {link("rankings.html", "Top 300", "rankings")}
       {link("league.html", "League Import", "league")}
+      {link("betting.html", "Betting", "betting")}
       {link("sources.html", "Sources & Methodology", "sources")}
     </nav>
   </div>
@@ -1331,6 +1332,195 @@ source's universe, and the effective weight applied.</p>
 # generate_site
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# betting.html — Phil's NBA spread model (src/dynasty_bball/betting)
+# ---------------------------------------------------------------------------
+
+def _play_chip(play: str) -> str:
+    p = (play or "").lower()
+    if p.startswith("wait"):
+        bg, fg = "#fef3c7", "#92400e"
+    elif "half" in p or " 1u" in p:
+        bg, fg = "#16a34a", "white"
+    elif p.startswith("lean"):
+        bg, fg = "#f3f4f6", "#374151"
+    else:
+        bg, fg = "#f3f4f6", "#6b7280"
+    return (f'<span style="background:{bg};color:{fg};padding:3px 8px;border-radius:10px;'
+            f'font-size:12px;font-weight:600;white-space:nowrap">{_esc(play or "—")}</span>')
+
+
+def _tip_ct(iso: str | None) -> str:
+    if not iso:
+        return "—"
+    try:
+        from zoneinfo import ZoneInfo
+        t = datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZoneInfo("America/Chicago"))
+        return t.strftime("%-I:%M %p")
+    except Exception:
+        return "—"
+
+
+def _wl(d: dict, push: bool = False) -> str:
+    s = f"{d.get('w', 0)}-{d.get('l', 0)}"
+    if push and d.get("p"):
+        s += f"-{d['p']}"
+    if d.get("pct") is not None:
+        s += f" ({d['pct']}%)"
+    return s
+
+
+def _build_betting_page(latest: dict) -> str:
+    games = [g for g in latest.get("games", []) if "play" in g]
+    no_line = [g for g in latest.get("games", []) if "play" not in g]
+    rep = latest.get("injury_report") or {}
+    rec = latest.get("record") or {}
+
+    def order(g):
+        p = g["play"].lower()
+        tier = 0 if p.startswith("wait") else 1 if ("half" in p or " 1u" in p) else 2
+        return (tier, -g.get("edge", 0))
+
+    rows = ""
+    detail = ""
+    for g in sorted(games, key=order):
+        lock = ' <span title="Tipped: pick frozen from the earlier run" style="color:var(--muted)">🔒</span>' if g.get("locked") else ""
+        rows += f"""<tr>
+<td class="name">{_esc(g['game'])}{lock}</td>
+<td class="years">{_tip_ct(g.get('start'))}</td>
+<td class="years">{_esc(g['line'])}</td>
+<td class="years">{_esc(g['model'])}</td>
+<td class="years">{_esc(g['proj'])}</td>
+<td class="score">{g['edge']:.1f}</td>
+<td class="years">{round(100 * g['win_prob'])}%</td>
+<td>{_play_chip(g['play'])}</td>
+</tr>"""
+        inj = g.get("injuries") or {}
+        parts = []
+        for side in ("away", "home"):
+            t = inj.get(side) or {}
+            lines = "".join(
+                f"<li>{_esc(x['player'])} — {_esc(x['status'])}"
+                f"{' (long-term, 40%)' if x.get('long_term') else ''}"
+                f" · {_esc(x['role'])} · <strong>{x['cost']:.1f}</strong>"
+                f"<span style='color:var(--muted)'> [{_esc(x['source'])}{(': ' + _esc(x['detail'])) if x.get('detail') else ''}]</span></li>"
+                for x in t.get("players", [])
+            ) or "<li style='color:var(--muted)'>No rotation players listed</li>"
+            filed = "" if t.get("official_filed", True) else " <em style='color:#b45309'>(official report not filed yet — using Sleeper)</em>"
+            parts.append(f"<div><strong>{_esc(t.get('team', ''))}</strong> injury cost "
+                         f"<strong>{t.get('cost', 0):.1f}</strong>{filed}<ul style='margin:4px 0 10px 18px;font-size:13px'>{lines}</ul></div>")
+        ml = g.get("ml_side")
+        extra = []
+        if g.get("b2b"):
+            extra.append("Back-to-back: " + ", ".join(g["b2b"]))
+        if ml not in (None, ""):
+            extra.append(f"ML on {g['side']}: {int(ml):+d}")
+        if g.get("total"):
+            extra.append(f"Total {g['total']:g}")
+        if (g.get("inputs") or {}).get("note"):
+            extra.append("Override: " + g["inputs"]["note"])
+        detail += f"""<details class="card" style="margin-bottom:8px;padding:10px 14px">
+<summary><strong>{_esc(g['game'])}</strong> · {_esc(g['play'])}</summary>
+<div style="margin-top:8px;font-size:13px;color:var(--muted)">{' · '.join(_esc(x) for x in extra)}</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px">{''.join(parts)}</div>
+</details>"""
+
+    nl = ""
+    if no_line:
+        nl = "<p style='color:var(--muted);font-size:13px'>No line posted yet: " + ", ".join(
+            f"{_esc(g['away'])} @ {_esc(g['home'])}" for g in no_line) + "</p>"
+
+    bucket_rows = "".join(
+        f"<tr><td>{_esc(b['bucket'])}</td><td class='years'>{b['w']}-{b['l']}</td>"
+        f"<td class='score'>{'' if b['pct'] is None else str(b['pct']) + '%'}</td></tr>"
+        for b in rec.get("buckets", [])
+    )
+    recent_rows = "".join(
+        f"<tr><td class='years'>{_esc(r['date'][5:])}</td><td>{_esc(r['away'])} @ {_esc(r['home'])}</td>"
+        f"<td class='years'>{_esc(r['away_pts'])}-{_esc(r['home_pts'])}</td>"
+        f"<td class='years'>{_esc(r['side'])} {float(r['side_line']):+g}</td>"
+        f"<td class='years'>{_esc(r['edge'])}</td><td>{_esc(r['ats'])}</td><td>{_esc(r['su'])}</td>"
+        f"<td style='font-size:12px'>{_esc(r['play'])}</td></tr>"
+        for r in latest.get("recent", [])
+    ) or "<tr><td colspan=8 style='color:var(--muted)'>No games graded on the site yet. The first results land the morning after the first run.</td></tr>"
+
+    ml = rec.get("ml") or {}
+    rep_line = (f'<a href="{_esc(rep["url"])}">official NBA injury report</a> '
+                f'({_esc((rep.get("as_of") or "")[11:16])} ET)') if rep.get("url") else "official NBA report not found — Sleeper only"
+    run_at = latest.get("run_at_ct") or "—"
+    date_label = latest.get("date") or "—"
+
+    body = f"""<div class="container">
+<h2>NBA Betting <span class="accent">Model</span> · {_esc(date_label)}</h2>
+<p class="lede">Phil's spread model, run automatically at 9 AM and 5 PM Central. Last run {_esc(run_at)}.
+Lines and moneylines: DraftKings via ESPN. Injuries: {rep_line} plus Sleeper.
+Edge 2–4 = 1 unit, 4+ = half unit, under 2 = lean. WAIT = a questionable star decides the play.</p>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="num">{_esc(_wl(rec.get('ats', {}), push=True))}</div><div class="label">ATS, every game</div></div>
+  <div class="kpi"><div class="num">{_esc(_wl(rec.get('plays', {}), push=True))}</div><div class="label">Real plays (1u / half)</div></div>
+  <div class="kpi"><div class="num">{ml.get('w', 0)}-{ml.get('l', 0)} ({ml.get('units', 0):+.1f}u)</div><div class="label">ML, model side (since Dec 2)</div></div>
+  <div class="kpi"><div class="num">{rec.get('units_since_baseline', 0):+.2f}u</div><div class="label">Play units since Dec 23</div></div>
+</div>
+
+<h3>Tonight</h3>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Game</th><th>Tip (CT)</th><th>Line</th><th>Model</th><th>Projected</th>
+<th style="text-align:right">Edge</th><th>Win %</th><th>Play</th></tr></thead>
+<tbody>{rows or '<tr><td colspan=8 style="color:var(--muted)">No games modeled for this date.</td></tr>'}</tbody>
+</table>
+</div>
+{nl}
+
+<h3>Injuries by game</h3>
+{detail or '<p style="color:var(--muted)">—</p>'}
+
+<h3>Record</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+<table><thead><tr><th>Edge bucket</th><th>ATS</th><th style="text-align:right">%</th></tr></thead><tbody>{bucket_rows}</tbody></table>
+<div class="card" style="font-size:14px">
+<p><strong>Leans</strong> (quarter unit): {_esc(_wl(rec.get('leans', {})))}</p>
+<p><strong>Break-even</strong> at -110 is 52.4%. New rules need ~54%+ in a backtest.</p>
+<p style="color:var(--muted);font-size:12px">Baseline through {_esc(rec.get('baseline_through') or '—')} carried over from the handoff;
+{rec.get('graded_since', 0)} games graded here since. ML prices before Dec 23 were partly estimated from the spread; from Dec 23 the actual DraftKings price is saved.</p>
+</div>
+</div>
+
+<h3>Recently graded</h3>
+<div style="overflow-x:auto">
+<table><thead><tr><th>Date</th><th>Game</th><th>Final</th><th>Model side</th><th>Edge</th><th>ATS</th><th>SU</th><th>Play</th></tr></thead>
+<tbody>{recent_rows}</tbody></table>
+</div>
+
+<p style="color:var(--muted);font-size:12px;margin-top:18px">Method, injury-cost rules and backtests:
+<a href="https://github.com/pstiehl/Dynasty-Basketball-Model/blob/main/docs/BETTING-HANDOFF.md">BETTING-HANDOFF.md</a> ·
+code in <code>src/dynasty_bball/betting/</code>. For information only — not betting advice.</p>
+</div>"""
+    try:
+        run_ts = datetime.fromisoformat(latest["run_at"]).astimezone(__import__("zoneinfo").ZoneInfo("UTC"))
+    except Exception:
+        run_ts = None
+    return _page("NBA Betting Model — Dynasty Basketball Model",
+                 _site_header("betting", run_ts, "points_dhk"), body)
+
+
+def _load_betting_latest() -> dict:
+    import os
+    p = Path(os.environ.get("BETTING_STATE_DIR", "data/betting/state")) / "latest.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def write_betting_page(output_dir: str = "dynasty_site", latest: dict | None = None) -> str:
+    out = Path(output_dir) / "betting.html"
+    out.write_text(_build_betting_page(latest if latest is not None else _load_betting_latest()),
+                   encoding="utf-8")
+    return str(out)
+
+
 def generate_site(
     output_dir: str = "dynasty_site",
     league_format: str = "points_dhk",
@@ -1369,6 +1559,7 @@ Run the launcher again — make sure the sync step completes successfully.</div>
         (out_root / "sources.html").write_text(
             _build_sources_page(sources, latest_ts, league_format), encoding="utf-8"
         )
+        write_betting_page(str(out_root))
 
         # Unbounded model_scores.json keyed by sleeper_id (for live league.html).
         all_rows_for_json = session.execute(

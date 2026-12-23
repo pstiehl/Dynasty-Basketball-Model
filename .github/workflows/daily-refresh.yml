@@ -1,15 +1,23 @@
 name: Daily refresh and publish
 
 on:
-  # Every day at 11:00 UTC (6 AM Central / 4 AM Pacific)
   schedule:
+    # Rankings refresh: 11:00 UTC (6 AM Central / 4 AM Pacific). Also grades
+    # last night's betting picks.
     - cron: '0 11 * * *'
+    # Betting slate at 9 AM and 5 PM Central. Cron is UTC and Central shifts
+    # with daylight saving, so both UTC hours are listed and the gate job
+    # below keeps only the one that is actually 9 AM / 5 PM in Chicago today.
+    - cron: '0 14 * * *'
+    - cron: '0 15 * * *'
+    - cron: '0 22 * * *'
+    - cron: '0 23 * * *'
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # push betting history to the `betting-data` branch
   pages: write
   id-token: write
 
@@ -18,11 +26,58 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  gate:
     runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.slot.outputs.run }}
+      mode: ${{ steps.slot.outputs.mode }}
+    steps:
+      - id: slot
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import os
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          ev, sch = os.environ["EVENT"], os.environ.get("SCHEDULE", "")
+          if ev != "schedule":
+              # push = grade + rebuild site; manual run = full slate
+              print("run=true"); print("mode=" + ("slate" if ev == "workflow_dispatch" else "grade"))
+          elif sch.strip() == "0 11 * * *":
+              print("run=true"); print("mode=grade")
+          else:
+              m, h = sch.split()[:2]
+              t = datetime.now(timezone.utc).replace(hour=int(h), minute=int(m))
+              ok = t.astimezone(ZoneInfo("America/Chicago")).hour in (9, 17)
+              print(f"run={'true' if ok else 'false'}"); print("mode=slate")
+          EOF
+          cat "$GITHUB_OUTPUT"
+
+  build-and-deploy:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    env:
+      BETTING_STATE_DIR: betting-state
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
+
+      - name: Check out betting history (betting-data branch)
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin betting-data; then
+            git worktree add betting-state FETCH_HEAD
+            git -C betting-state checkout -B betting-data
+          else
+            git worktree add --detach betting-state
+            git -C betting-state checkout --orphan betting-data
+            git -C betting-state rm -rfq .
+            printf 'Betting model run history (written by the daily-refresh workflow).\n' > betting-state/README.md
+          fi
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -44,6 +99,25 @@ jobs:
       - name: Run the model end-to-end
         run: |
           python -m dynasty_bball.launcher_headless
+
+      - name: Betting model (grade, then slate at 9 AM / 5 PM CT)
+        run: |
+          if [ "${{ needs.gate.outputs.mode }}" = "slate" ]; then
+            python -m dynasty_bball.betting.run
+          else
+            python -m dynasty_bball.betting.run --grade-only
+          fi
+
+      - name: Save betting history
+        run: |
+          cd betting-state
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no betting changes"
+          else
+            git commit -qm "betting: $(TZ=America/Chicago date '+%Y-%m-%d %H:%M CT') (${{ github.event_name }})"
+            git push origin betting-data
+          fi
 
       - name: Upload site as a GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
