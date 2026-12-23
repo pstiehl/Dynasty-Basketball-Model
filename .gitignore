@@ -72,3 +72,12 @@ Thumbs.db
 
 # Sleeper current-stats sidecar (rebuilt every run)
 data/sleeper/
+
+# Betting model: ship the seed files (ratings, Phil's Dec 23 picks, record
+# baseline); live run state lives on the `betting-data` branch, not main.
+!data/betting/proxy_ratings.csv
+!data/betting/pending.csv
+!data/betting/record_baseline.json
+!data/betting/overrides.csv
+data/betting/state/
+betting-state/

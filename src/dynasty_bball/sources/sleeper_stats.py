@@ -148,8 +148,11 @@ def summarize(season_totals: dict, recent_totals: dict, players: dict) -> dict[s
         row = {
             "name": (players.get(pid) or {}).get("full_name"),
             "team": (players.get(pid) or {}).get("team"),
+            "first": (players.get(pid) or {}).get("first_name"),
+            "last": (players.get(pid) or {}).get("last_name"),
             "gp": gp,
             "mpg": round((tot.get("min") or 0) / gp, 1),
+            "ppg": round((tot.get("pts") or 0) / gp, 1),
             "recent_gp": rgp,
             "recent_mpg": round((rec.get("min") or 0) / rgp, 1) if rgp else None,
         }
@@ -167,7 +170,10 @@ def summarize(season_totals: dict, recent_totals: dict, players: dict) -> dict[s
     for pid, p in players.items():
         inj = injury_info(p)
         if inj and p.get("active"):
-            rows.setdefault(pid, {"name": p.get("full_name"), "team": p.get("team"), "gp": 0})["injury"] = inj
+            rows.setdefault(pid, {
+                "name": p.get("full_name"), "first": p.get("first_name"),
+                "last": p.get("last_name"), "team": p.get("team"), "gp": 0,
+            })["injury"] = inj
     return rows
 
 

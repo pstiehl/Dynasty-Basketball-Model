@@ -1,0 +1,9 @@
+{
+  "_source": "docs/BETTING-HANDOFF.md section 4 - record through Dec 22, 2026 games. Graded games from Dec 23 on are added from ledger.csv.",
+  "through": "2026-12-22",
+  "ats_all": [125, 102, 0],
+  "ats_bucket": {"0-1": [44, 26], "1-2": [26, 28], "2-3": [22, 17], "3-4": [16, 17], "4+": [17, 14]},
+  "ml": {"w": 21, "l": 30, "units": -2.4, "since": "2026-12-02"},
+  "plays": [48, 41, 1],
+  "leans": [6, 9]
+}
