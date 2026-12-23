@@ -229,6 +229,58 @@ def _pos_badge(pos: str | None) -> str:
     return f'<span class="pos-badge" style="background:{color}">{_esc(pos)}</span>'
 
 
+
+# ---------------------------------------------------------------------------
+# Sleeper current-season stats + injuries (sidecar from sources/sleeper_stats)
+# ---------------------------------------------------------------------------
+
+_INJ_STYLE = {
+    "Out": "#dc2626", "IR": "#7f1d1d", "Sus": "#6b21a8",
+    "GTD": "#d97706", "DTD": "#ca8a04", "Questionable": "#ca8a04",
+}
+
+
+def _sleeper_current() -> dict:
+    try:
+        from .sources.sleeper_stats import load_sidecar
+        return load_sidecar()
+    except Exception:
+        return {}
+
+
+def _sleeper_row(sc: dict, p) -> dict:
+    if not p.sleeper_id:
+        return {}
+    return (sc.get("players") or {}).get(str(p.sleeper_id)) or {}
+
+
+def _injury_badge(row: dict) -> str:
+    inj = row.get("injury") or {}
+    st = inj.get("status")
+    if not st:
+        return ""
+    tip = " · ".join(x for x in (st, inj.get("body_part"), inj.get("notes")) if x)
+    color = _INJ_STYLE.get(st, "#6b7280")
+    return (
+        f' <span title="{_esc(tip)}" style="background:{color};color:white;padding:1px 5px;'
+        f'border-radius:3px;font-size:10px;margin-left:4px;vertical-align:middle">{_esc(st)}</span>'
+    )
+
+
+def _form_cell(row: dict, league_format: str) -> str:
+    f = row.get(league_format) or {}
+    rec, trend = f.get("recent_fpg"), f.get("trend")
+    if rec is None:
+        szn = f.get("season_fpg")
+        return f'<span style="color:var(--muted)">{szn:.1f}</span>' if szn is not None else "—"
+    arrow = ""
+    if trend is not None and trend >= 2:
+        arrow = ' <span style="color:#16a34a">▲</span>'
+    elif trend is not None and trend <= -2:
+        arrow = ' <span style="color:#dc2626">▼</span>'
+    return f"{rec:.1f}{arrow}"
+
+
 def _divergence_chip(div: int | None) -> str:
     if div is None:
         return '<span class="div-chip div-none">—</span>'
@@ -432,6 +484,7 @@ def _all_sources(session):
 
 def _build_index(rows, sources, latest_ts, league_format: str) -> str:
     n_players = len(rows)
+    sc = _sleeper_current()
     n_sources = sum(1 for s in sources if s.last_synced_at)
 
     # Top 25 table
@@ -447,14 +500,16 @@ def _build_index(rows, sources, latest_ts, league_format: str) -> str:
         # Surface years remaining if available on Player.
         yr_str = f"{p.years_remaining:.1f}" if p.years_remaining is not None else "—"
         age_str = f"{p.age:.1f}" if p.age is not None else "—"
+        srow = _sleeper_row(sc, p)
         top_html += f"""<tr class="player-row" onclick="location='players/{slug}.html'">
 <td class="rank">{cs.overall_rank}</td>
-<td class="name">{_esc(p.full_name)}</td>
+<td class="name">{_esc(p.full_name)}{_injury_badge(srow)}</td>
 <td>{_pos_badge(p.position)}</td>
 <td class="team">{_esc(p.nba_team or '—')}</td>
 <td class="years">{age_str}</td>
 <td class="years">{yr_str}</td>
 <td class="tier">T{cs.tier or '—'}</td>
+<td class="years">{_form_cell(srow, league_format)}</td>
 <td class="score">{cs.score:.1f}</td>
 </tr>"""
 
@@ -483,6 +538,7 @@ exactly the two inputs a dynasty model wants. See
 <thead><tr>
   <th>#</th><th>Player</th><th>Pos</th><th>Team</th>
   <th>Age</th><th>Yrs Left</th><th>Tier</th>
+  <th title="Fantasy points per game over the last 14 days (Sleeper). ▲/▼ = 2+ FP/G above/below season average. Grey = season average (fewer than 3 recent games).">FP/G L14</th>
   <th style="text-align:right">Value</th>
 </tr></thead>
 <tbody>{top_html}</tbody>
@@ -537,9 +593,11 @@ def _build_rankings(rows, latest_ts, league_format: str) -> str:
                 '<a href="sources.html#unmatched">[view]</a>' if unresolved_n else '✓'
             ) + '</div>'
         )
+    sc = _sleeper_current()
     rows_html = ""
     for cs, p in rows:
         slug = _slugify(p.full_name, p.id)
+        srow = _sleeper_row(sc, p)
         cons_str = str(cs.consensus_rank) if cs.consensus_rank else '—'
         yr_str = f"{p.years_remaining:.1f}" if p.years_remaining is not None else "—"
         age_str = f"{p.age:.1f}" if p.age is not None else "—"
@@ -549,9 +607,9 @@ def _build_rankings(rows, latest_ts, league_format: str) -> str:
             'border-radius:3px;font-size:10px;margin-left:4px;vertical-align:middle">R</span>'
             if is_rookie else ""
         )
-        rows_html += f"""<tr class="player-row" data-name="{_esc(p.full_name.lower())}" data-position="{_esc(p.position or '')}" data-rookie="{'1' if is_rookie else '0'}" onclick="location='players/{slug}.html'">
+        rows_html += f"""<tr class="player-row" data-name="{_esc(p.full_name.lower())}" data-position="{_esc(p.position or '')}" data-rookie="{'1' if is_rookie else '0'}" data-out="{'1' if (srow.get('injury') or {}).get('status') in ('Out', 'IR') else '0'}" onclick="location='players/{slug}.html'">
 <td class="rank">{cs.overall_rank}</td>
-<td class="name">{_esc(p.full_name)}{rookie_badge}</td>
+<td class="name">{_esc(p.full_name)}{rookie_badge}{_injury_badge(srow)}</td>
 <td>{_pos_badge(p.position)}</td>
 <td class="team">{_esc(p.nba_team or '—')}</td>
 <td class="years">{age_str}</td>
@@ -559,6 +617,7 @@ def _build_rankings(rows, latest_ts, league_format: str) -> str:
 <td class="tier">T{cs.tier or '—'}</td>
 <td class="consensus">{cons_str}</td>
 <td>{_divergence_chip(cs.rank_divergence)}</td>
+<td class="years">{_form_cell(srow, league_format)}</td>
 <td class="score">{cs.score:.1f}</td>
 </tr>"""
 
@@ -576,6 +635,9 @@ def _build_rankings(rows, latest_ts, league_format: str) -> str:
   <label style="font-size:13px;margin-left:8px">
     <input type="checkbox" id="rookies-only"> Rookies only
   </label>
+  <label style="font-size:13px;margin-left:8px">
+    <input type="checkbox" id="hide-injured"> Hide Out / IR
+  </label>
   <span class="stats" id="stats">{len(rows)} players</span>
 </div>
 
@@ -584,6 +646,7 @@ def _build_rankings(rows, latest_ts, league_format: str) -> str:
   <th>#</th><th>Player</th><th>Pos</th><th>Team</th>
   <th>Age</th><th>Yrs Left</th><th>Tier</th>
   <th>Consensus</th><th>Δ</th>
+  <th title="Fantasy points per game over the last 14 days (Sleeper). ▲/▼ = 2+ FP/G above/below season average. Grey = season average (fewer than 3 recent games).">FP/G L14</th>
   <th style="text-align:right">Value</th>
 </tr></thead>
 <tbody>{rows_html}</tbody>
@@ -598,6 +661,7 @@ Click any row to see the per-source breakdown that produced the player's score.
 const search = document.getElementById('search');
 const posFilter = document.getElementById('pos-filter');
 const rookiesOnly = document.getElementById('rookies-only');
+const hideInjured = document.getElementById('hide-injured');
 const rows = document.querySelectorAll('.player-row');
 const stats = document.getElementById('stats');
 function apply() {{
@@ -609,7 +673,8 @@ function apply() {{
     const matchName = !q || r.dataset.name.includes(q);
     const matchPos = !pos || r.dataset.position === pos;
     const matchRookie = !ro || r.dataset.rookie === '1';
-    const show = matchName && matchPos && matchRookie;
+    const matchHealthy = !(hideInjured && hideInjured.checked) || r.dataset.out !== '1';
+    const show = matchName && matchPos && matchRookie && matchHealthy;
     r.style.display = show ? '' : 'none';
     if (show) n++;
   }});
@@ -618,6 +683,7 @@ function apply() {{
 search.addEventListener('input', apply);
 posFilter.addEventListener('change', apply);
 if (rookiesOnly) rookiesOnly.addEventListener('change', apply);
+if (hideInjured) hideInjured.addEventListener('change', apply);
 </script>"""
 
     return _page(
@@ -1192,7 +1258,48 @@ represent the "didn't make it" outcome).{blend_note}</p>
 </table>
 """
 
+    sc = _sleeper_current()
+    srow = _sleeper_row(sc, p)
+    sleeper_html = ""
+    if srow:
+        f = srow.get(league_format) or {}
+        inj = srow.get("injury") or {}
+        def _n(v, fmt="{:.1f}"):
+            return fmt.format(v) if v is not None else "—"
+        inj_html = ""
+        if inj:
+            since_html = (
+                ' <span style="color:var(--muted);font-size:12px">(since '
+                + _esc(inj.get("start")) + ')</span>'
+            ) if inj.get("start") else ""
+            bits = " · ".join(_esc(x) for x in (inj.get("body_part"), inj.get("notes")) if x)
+            inj_html = (
+                f'<p style="margin-top:10px"><strong>Injury:</strong>{_injury_badge(srow)}'
+                f'{(" " + bits) if bits else ""}'
+                f'{since_html}'
+                f'<br><span style="color:var(--muted);font-size:12px">Shown for context. Injuries do not change the dynasty score.</span></p>'
+            )
+        else:
+            inj_html = '<p style="margin-top:10px;color:var(--muted);font-size:13px">No injury listed on Sleeper.</p>'
+        trend = f.get("trend")
+        trend_str = f"{trend:+.1f}" if trend is not None else "—"
+        sleeper_html = f"""<h2>This season (Sleeper{(' ' + _esc(sc.get('season'))) if sc.get('season') else ''})</h2>
+<div class="card">
+<div class="kpi-row">
+  <div class="kpi"><div class="num">{_n(f.get('season_fpg'))}</div><div class="label">FP/G season</div></div>
+  <div class="kpi"><div class="num">{_n(f.get('recent_fpg'))}</div><div class="label">FP/G last {sc.get('recent_days', 14)} days ({srow.get('recent_gp', 0)} G)</div></div>
+  <div class="kpi"><div class="num">{trend_str}</div><div class="label">Trend vs season</div></div>
+  <div class="kpi"><div class="num">{srow.get('gp', 0)}</div><div class="label">Games</div></div>
+  <div class="kpi"><div class="num">{_n(srow.get('mpg'))}</div><div class="label">Min/G</div></div>
+</div>
+{inj_html}
+<p style="color:var(--muted);font-size:12px">Scored with {_esc(league_format)} settings. As of {_esc(sc.get('as_of') or '—')}.</p>
+</div>
+"""
+
     body = f"""<div class="container">
+
+{sleeper_html}
 
 <h2>Per-source breakdown</h2>
 <p class="lede">How the composite was built. Each row shows the source's
