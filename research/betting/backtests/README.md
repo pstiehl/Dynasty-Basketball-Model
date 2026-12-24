@@ -61,11 +61,31 @@ engaged defense cover more? Two data sources, all features pre-game
 
 None clear break-even. Good-style teams win more, but their lines already reflect it.
 
-**Tracking (miles run, speed, deflections, contests):** stats.nba.com blocks cloud
-servers, including GitHub Actions runners (probed three header sets: all timed
-out). `research/betting/tracking/fetch_tracking.py` pulls it one game-day at a
-time from a home connection:
+**Tracking (miles run, speed, touches, passes, contested shots):** NBA.com's
+per-game tracking box scores for every regular-season game 2013-14 → Dec 2026
+(16,049 games), from the public GitHub copy
+[sportsdataverse/hoopR-nba-stats-raw](https://github.com/sportsdataverse/hoopR-nba-stats-raw)
+(CC-BY-4.0, `nba_stats/json/boxscoreplayertrackv3`). No NBA.com request is made.
+`track.py` reads a sparse clone:
 
 ```bash
-python3 research/betting/tracking/fetch_tracking.py 2023-24 tracking_out   # ~40 min / season
+git init trackraw && cd trackraw
+git remote add origin https://github.com/sportsdataverse/hoopR-nba-stats-raw.git
+git fetch --depth 1 --filter=blob:none origin main
+git sparse-checkout set --no-cone '/nba_stats/json/boxscoreplayertrackv3/20*/002*' '/nba_stats/json/scheduleleaguev2/*'
+git checkout FETCH_HEAD
 ```
+
+| Angle (team top 20%, opponent not) | ATS | n |
+|---|---|---|
+| Outran opponent (season miles minus opponent's) | 52.4% | 4,373 |
+| Shots left open for us, last 10 | 52.4% | 4,500 |
+| Fade the lowest-miles team | 52.0% | 4,375 |
+| Miles run, last 10 | 51.1% | 4,456 |
+| Defensive contests | 51.2% | 4,386 |
+| High energy: top third miles AND speed | 51.5% | 5,891 |
+| Energy rising (last-10 miles + contests vs season) | 49.7% | 2,960 |
+| Energy + half-court + transition (top third all, to 2024-25) | 48.0% | 611 |
+
+Small, steady leans (51-52%) but none near 54%. Deflections and loose balls
+(hustle box scores) have no public per-game copy, so they are not tested.

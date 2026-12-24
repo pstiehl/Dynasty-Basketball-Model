@@ -45,10 +45,24 @@
       "status": "rejected"
     },
     {
+      "name": "Outran the opponent (miles, tracking)",
+      "detail": "Season miles vs opponent, top 20%",
+      "pct": 52.4,
+      "n": 4373,
+      "status": "rejected"
+    },
+    {
       "name": "Hot teams alone",
       "detail": "L4 average cover +5",
       "pct": 51.5,
       "n": 4857,
+      "status": "rejected"
+    },
+    {
+      "name": "High energy: miles + speed (tracking)",
+      "detail": "Top third in both, 2013-14 to now",
+      "pct": 51.5,
+      "n": 5891,
       "status": "rejected"
     },
     {
@@ -87,6 +101,13 @@
       "status": "rejected"
     },
     {
+      "name": "Energy rising lately (Nuggets idea)",
+      "detail": "Last-10 miles + contests above season",
+      "pct": 49.7,
+      "n": 2960,
+      "status": "rejected"
+    },
+    {
       "name": "Half-court offense",
       "detail": "Half-court pts/poss, top 20%",
       "pct": 49.5,
@@ -105,6 +126,13 @@
       "detail": "2022-24 test",
       "pct": 48.5,
       "n": 1918,
+      "status": "rejected"
+    },
+    {
+      "name": "Energy + half-court + transition",
+      "detail": "Top third in all three (Phil)",
+      "pct": 48.0,
+      "n": 611,
       "status": "rejected"
     },
     {
