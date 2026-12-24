@@ -34,3 +34,38 @@ Trade detection: a player with 5+ games for team A who then plays for team B the
 season; arrivals within 10 days grouped into one event. Picks aren't in box scores.
 Buyer margin moved -0.4 → 0.0 after trades and the market moved -0.2 → +0.1: the
 market prices the upgrade right away.
+
+## Style / energy theory (Dec 24)
+
+Do teams that run good half-court offense, take transition chances and play
+engaged defense cover more? Two data sources, all features pre-game
+(season-to-date or last 10), ranked within the league on that date:
+
+* **Play-by-play possessions 2013-14 → 2024-25** (pbpstats logs via
+  [shufinskiy/nba_data](https://github.com/shufinskiy/nba_data); `parse_pbp.py`, `style.py`).
+  Transition = live-ball possession ending within 8 s; half-court = > 8 s.
+* **ESPN box scores 2013-14 → now** (`espn_style.py`): fast-break points,
+  assists per FG made, steals + blocks + forced turnovers.
+
+| Angle (team top 20%, opponent not) | ATS | n |
+|---|---|---|
+| Defensive engagement, last 10 (opp half-court pts/poss) | 51.3% | 4,100 |
+| Forced turnovers per poss | 51.3% | 4,104 |
+| Transition efficiency, last 10 | 51.0% | 4,070 |
+| Transition frequency | 50.2% | 4,052 |
+| Half-court offense | 49.5% | 4,045 |
+| Pace | 49.1% | 4,068 |
+| Complete team (top third half-court O + transition + D) | 49.1% | 2,480 |
+| ESPN: all three top third, last 10 | 50.0% | 1,683 |
+| ESPN: assist rate (structure) | 51.5% | 3,772 |
+
+None clear break-even. Good-style teams win more, but their lines already reflect it.
+
+**Tracking (miles run, speed, deflections, contests):** stats.nba.com blocks cloud
+servers, including GitHub Actions runners (probed three header sets: all timed
+out). `research/betting/tracking/fetch_tracking.py` pulls it one game-day at a
+time from a home connection:
+
+```bash
+python3 research/betting/tracking/fetch_tracking.py 2023-24 tracking_out   # ~40 min / season
+```
