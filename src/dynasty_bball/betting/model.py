@@ -54,15 +54,31 @@ def fmt_line(x: float) -> str:
     return f"{x:+g}"
 
 
+def _rec(w: int, l: int) -> float:
+    return (w / (w + l) * 82 - 41) / 2.7 if (w + l) else 0.0
+
+
+def contributions(proxy, g: dict) -> dict[str, float]:
+    """Each input's share of model_home, in points toward the HOME team.
+
+    Sums exactly to model_home(). ``angles`` holds backtested situational
+    adjustments (e.g. fade depleted teams); 0 unless one fires.
+    """
+    c = {
+        "Team rating": 0.5 * (proxy[g["home"]] - proxy[g["away"]]),
+        "Record": 0.5 * 0.7 * (_rec(g["home_w"], g["home_l"]) - _rec(g["away_w"], g["away_l"])),
+        "Home court": HCA,
+        "Injuries": g["away_inj"] - g["home_inj"],
+        "Rest / B2B": g["rest_home"],
+        "Situational angles": g.get("adj_home", 0.0) or 0.0,
+    }
+    raw = sum(c.values())
+    c["Blowout shrink"] = -(1 if raw > 0 else -1) * SHRINK if abs(raw) >= SHRINK_AT else 0.0
+    return c
+
+
 def model_home(proxy, g: dict) -> float:
-    m = (
-        rating(proxy, g["home"], g["home_w"], g["home_l"])
-        - rating(proxy, g["away"], g["away_w"], g["away_l"])
-        + HCA - g["home_inj"] + g["away_inj"] + g["rest_home"]
-    )
-    if abs(m) >= SHRINK_AT:
-        m -= (1 if m > 0 else -1) * SHRINK
-    return m
+    return sum(contributions(proxy, g).values())
 
 
 def project(proxy, g: dict) -> dict:
@@ -94,4 +110,5 @@ def project(proxy, g: dict) -> dict:
         "win_prob": round(p_side, 2),
         "play": play_label(abs(e), side, g.get("hold") or ""),
         "ml_side": ml,
+        "drivers": {k: round(v, 2) for k, v in contributions(proxy, g).items()},
     }

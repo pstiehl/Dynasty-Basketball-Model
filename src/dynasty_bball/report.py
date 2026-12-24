@@ -1370,6 +1370,87 @@ def _wl(d: dict, push: bool = False) -> str:
     return s
 
 
+DRIVER_COLORS = {
+    "Team rating": "#ea580c", "Record": "#2563eb", "Home court": "#16a34a", "Injuries": "#dc2626",
+    "Rest / B2B": "#9333ea", "Situational angles": "#0891b2", "Blowout shrink": "#64748b",
+}
+
+
+def _svg_donut(parts: list[tuple[str, float]], size: int = 190) -> str:
+    import math
+    total = sum(v for _, v in parts) or 1.0
+    r, cx, cy, sw = 70, size / 2, size / 2, 34
+    circ = 2 * math.pi * r
+    off = 0.0
+    segs = ""
+    for name, v in parts:
+        frac = v / total
+        if frac <= 0:
+            continue
+        segs += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{DRIVER_COLORS.get(name, "#94a3b8")}" '
+                 f'stroke-width="{sw}" stroke-dasharray="{frac * circ:.2f} {circ:.2f}" stroke-dashoffset="{-off * circ:.2f}" '
+                 f'transform="rotate(-90 {cx} {cy})"><title>{_esc(name)} {100 * frac:.0f}%</title></circle>')
+        off += frac
+    legend = "".join(
+        f'<div style="display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0">'
+        f'<span style="width:12px;height:12px;border-radius:3px;background:{DRIVER_COLORS.get(n, "#94a3b8")}"></span>'
+        f'<span style="flex:1">{_esc(n)}</span><strong>{100 * v / total:.0f}%</strong></div>'
+        for n, v in parts if v > 0)
+    return (f'<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">'
+            f'<svg width="{size}" height="{size}" viewBox="0 0 {size} {size}" role="img" aria-label="Model drivers">{segs}</svg>'
+            f'<div style="min-width:200px;flex:1">{legend}</div></div>')
+
+
+def _driver_bar(drivers: dict, home: str, away: str) -> str:
+    """One stacked bar per game: segments left = toward away team, right = toward home."""
+    items = [(k, v) for k, v in drivers.items() if abs(v) >= 0.05]
+    scale = max(8.0, sum(abs(v) for _, v in items)) or 1
+    left = "".join(f'<span title="{_esc(k)} {v:+.1f}" style="display:inline-block;height:14px;width:{100 * abs(v) / scale:.1f}%;background:{DRIVER_COLORS.get(k, "#94a3b8")}"></span>' for k, v in items if v < 0)
+    right = "".join(f'<span title="{_esc(k)} {v:+.1f}" style="display:inline-block;height:14px;width:{100 * abs(v) / scale:.1f}%;background:{DRIVER_COLORS.get(k, "#94a3b8")}"></span>' for k, v in items if v > 0)
+    rows = "".join(
+        f'<tr><td style="padding:2px 8px 2px 0"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{DRIVER_COLORS.get(k, "#94a3b8")}"></span> {_esc(k)}</td>'
+        f'<td style="padding:2px 0;text-align:right;font-variant-numeric:tabular-nums">{abs(v):.1f} → {_esc(home if v > 0 else away)}</td></tr>'
+        for k, v in sorted(items, key=lambda kv: -abs(kv[1])))
+    return (f'<div style="font-size:12px;color:var(--muted);margin-top:8px">Model drivers (points; left helps {_esc(away)}, right helps {_esc(home)})</div>'
+            f'<div style="display:flex;margin:4px 0"><div style="width:50%;display:flex;justify-content:flex-end;border-right:2px solid #0f172a">{left}</div>'
+            f'<div style="width:50%;display:flex">{right}</div></div>'
+            f'<table style="font-size:12px;border:none;background:none;width:auto">{rows}</table>')
+
+
+def _svg_backtests(rows: list[dict]) -> str:
+    """Horizontal bars: ATS % per backtested angle with 52.4% and 54% markers."""
+    lo, hi = 44.0, 60.0
+    def x(p):
+        return max(0.0, min(100.0, 100 * (p - lo) / (hi - lo)))
+    col = {"in model": "#16a34a", "input": "#16a34a", "original": "#2563eb", "watch": "#f59e0b", "rejected": "#94a3b8"}
+    out = ""
+    for r in rows:
+        p = r["pct"]
+        out += (f'<div style="margin:8px 0;font-size:13px">'
+                f'<div>{_esc(r["name"])} <span style="font-size:11px;color:var(--muted)">· {_esc(r.get("detail", ""))}</span></div>'
+                f'<div style="display:flex;align-items:center;gap:8px;margin-top:3px">'
+                f'<div style="position:relative;flex:1;height:16px;background:#f1f5f9;border-radius:4px">'
+                f'<div style="position:absolute;left:0;top:0;bottom:0;width:{x(p):.1f}%;background:{col.get(r["status"], "#94a3b8")};border-radius:4px"></div>'
+                f'<div style="position:absolute;left:{x(52.4):.1f}%;top:-3px;bottom:-3px;border-left:2px dashed #0f172a" title="break-even 52.4%"></div>'
+                f'<div style="position:absolute;left:{x(54):.1f}%;top:-3px;bottom:-3px;border-left:2px solid #dc2626" title="54% rule"></div>'
+                f'</div>'
+                f'<div style="width:112px;flex:none;font-variant-numeric:tabular-nums"><strong>{p:.1f}%</strong> '
+                f'<span style="color:var(--muted);font-size:11px">n={r["n"]:,}</span></div>'
+                f'</div></div>')
+    legend = ('<div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6">'
+              '<span style="color:#16a34a">■</span> new angle built in &nbsp; <span style="color:#2563eb">■</span> original model input &nbsp; '
+              '<span style="color:#f59e0b">■</span> watch list &nbsp; <span style="color:#94a3b8">■</span> rejected<br>'
+              '┆ 52.4% break-even &nbsp; <span style="color:#dc2626">│</span> 54% rule &nbsp; (axis 44–60% ATS)</div>')
+    return out + legend
+
+
+def _load_backtests() -> dict:
+    try:
+        return json.loads(Path("data/betting/backtests.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
 def _build_betting_page(latest: dict) -> str:
     games = [g for g in latest.get("games", []) if "play" in g]
     no_line = [g for g in latest.get("games", []) if "play" not in g]
@@ -1422,6 +1503,9 @@ def _build_betting_page(latest: dict) -> str:
         detail += f"""<details class="card" style="margin-bottom:8px;padding:10px 14px">
 <summary><strong>{_esc(g['game'])}</strong> · {_esc(g['play'])}</summary>
 <div style="margin-top:8px;font-size:13px;color:var(--muted)">{' · '.join(_esc(x) for x in extra)}</div>
+{_driver_bar(g.get("drivers") or {}, g["home"], g["away"]) if g.get("drivers") else ""}
+{"".join(f'<div style="font-size:12px;margin-top:4px">🔥 <strong>{_esc(a["name"])}</strong>: {_esc(a["note"])}</div>' for a in (g.get("angles") or []))}
+{"".join(f'<div style="font-size:12px;margin-top:4px;color:#b45309">⚠️ {_esc(f["note"])}: {_esc(", ".join(x for x in f["players"] if x))}</div>' for f in (g.get("flags") or []))}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px">{''.join(parts)}</div>
 </details>"""
 
@@ -1443,6 +1527,18 @@ def _build_betting_page(latest: dict) -> str:
         f"<td style='font-size:12px'>{_esc(r['play'])}</td></tr>"
         for r in latest.get("recent", [])
     ) or "<tr><td colspan=8 style='color:var(--muted)'>No games graded on the site yet. The first results land the morning after the first run.</td></tr>"
+
+    agg: dict[str, float] = {}
+    for g in games:
+        for k, v in (g.get("drivers") or {}).items():
+            agg[k] = agg.get(k, 0.0) + abs(v)
+    order = list(DRIVER_COLORS)
+    donut = _svg_donut([(k, agg[k]) for k in order if agg.get(k)]) if agg else \
+        "<p style='color:var(--muted)'>Shows after the next run.</p>"
+    bt = _load_backtests()
+    bt_rows = bt.get("angles") or []
+    bt_html = _svg_backtests(bt_rows) if bt_rows else "<p style='color:var(--muted)'>—</p>"
+    bt_span = f" ({_esc(bt['span'])})" if bt.get("span") else ""
 
     ml = rec.get("ml") or {}
     rep_line = (f'<a href="{_esc(rep["url"])}">official NBA injury report</a> '
@@ -1473,7 +1569,17 @@ Edge 2–4 = 1 unit, 4+ = half unit, under 2 = lean. WAIT = a questionable star 
 </div>
 {nl}
 
-<h3>Injuries by game</h3>
+<h3>What drives the model</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<div class="card"><strong>Tonight's picks</strong>
+<div style="font-size:12px;color:var(--muted);margin:2px 0 10px">Share of the model's points across tonight's games (average size of each input, either direction).</div>
+{donut}</div>
+<div class="card"><strong>What has produced edges in backtests</strong>
+<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">ATS record of each angle tested on past games{bt_span}. Bars past the red line clear the 54% rule.</div>
+{bt_html}</div>
+</div>
+
+<h3>Injuries by game (tap a game for its driver breakdown)</h3>
 {detail or '<p style="color:var(--muted)">—</p>'}
 
 <h3>Record</h3>

@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-from . import espn, injury_report, injuries, ledger, model
+from . import angles, espn, injury_report, injuries, ledger, model
 
 ET = ZoneInfo("America/New_York")
 CT = ZoneInfo("America/Chicago")
@@ -122,6 +122,24 @@ def build_slate(today: date, client, now: datetime) -> dict:
             "rest_home": rest, "ml_home": g["ml_home"], "ml_away": g["ml_away"], "hold": "",
             "note": "; ".join(x for x in (a_note, h_note) if x),
         }
+        # Backtested situational angles (see angles.py). Never break the slate.
+        notes, flags = [], []
+        try:
+            fav_home = inp["home_line"] < 0
+            for team, is_home in ((g["home"], True), (g["away"], False)):
+                pl = injuries.team_players(srows, team)
+                st = injuries.statuses(team, pl, report)
+                w, l = (g["home_w"], g["home_l"]) if is_home else (g["away_w"], g["away_l"])
+                d = angles.depleted(team, pl, st, (w or 0) + (l or 0))
+                if d:
+                    flags.append(d)
+                hot = angles.hot_without_key(team, fav_home == is_home and inp["home_line"] != 0,
+                                             pl, st, client, today)
+                if hot:
+                    inp["adj_home"] = round(inp.get("adj_home", 0.0) + (hot["adj"] if is_home else -hot["adj"]), 2)
+                    notes.append(hot)
+        except Exception as e:  # noqa: BLE001
+            print(f"angles skipped for {g['away']}@{g['home']}: {e}")
         res = model.project(proxy, inp)
         # WAIT: does a questionable star decide the play?
         holds = []
@@ -139,7 +157,8 @@ def build_slate(today: date, client, now: datetime) -> dict:
             inp["hold"] = ", ".join(holds)
             res = model.project(proxy, inp)
         out.append(dict(base, **res, inputs=inp, injuries={"home": hc, "away": ac},
-                        rest_home=rest, b2b=[t for t in (g["away"], g["home"]) if t in played_yday]))
+                        rest_home=rest, b2b=[t for t in (g["away"], g["home"]) if t in played_yday],
+                        angles=notes, flags=flags))
     return {"games": out, "injury_report": {k: report.get(k) for k in ("url", "as_of", "not_submitted")}}
 
 

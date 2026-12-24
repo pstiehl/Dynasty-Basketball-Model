@@ -79,5 +79,6 @@ data/sleeper/
 !data/betting/pending.csv
 !data/betting/record_baseline.json
 !data/betting/overrides.csv
+!data/betting/backtests.json
 data/betting/state/
 betting-state/
