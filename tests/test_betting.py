@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from dynasty_bball.betting import injuries, injury_report, ledger, model
-from dynasty_bball.betting.run import should_slate
+from dynasty_bball.betting.run import pick_slate_day, should_slate
 
 FIX = Path(__file__).parent / "fixtures" / "nba_injury_report_2026-12-23_0500PM.pdf"
 PROXY = {"AAA": 2.0, "BBB": -1.0}
@@ -122,3 +122,12 @@ def test_should_slate_handles_dst():
     assert should_slate("0 14 * * *", summer) and should_slate("0 22 * * *", summer)
     assert not should_slate("0 11 * * *", winter)
     assert should_slate("", winter)
+
+
+def test_pick_slate_day_rolls_past_empty_days():
+    from datetime import date
+    xmas_eve, xmas = date(2026, 12, 24), date(2026, 12, 25)
+    games = {xmas: [{"home": "NYK"}]}
+    assert pick_slate_day(xmas_eve, lambda d: games.get(d, [])) == xmas
+    assert pick_slate_day(xmas, lambda d: games.get(d, [])) == xmas
+    assert pick_slate_day(date(2026, 7, 1), lambda d: []) == date(2026, 7, 1)   # offseason: stay put

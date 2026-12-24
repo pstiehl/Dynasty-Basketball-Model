@@ -162,6 +162,19 @@ def build_slate(today: date, client, now: datetime) -> dict:
     return {"games": out, "injury_report": {k: report.get(k) for k in ("url", "as_of", "not_submitted")}}
 
 
+def pick_slate_day(today: date, games_on, lookahead: int = 4) -> date:
+    """Slate date for an automatic run. On a day with no NBA games at all (Christmas Eve,
+    All-Star break) publish the next day that has games, so the page is never empty.
+    ``games_on(day)`` returns that day's scoreboard list."""
+    if games_on(today):
+        return today
+    for i in range(1, lookahead + 1):
+        d = today + timedelta(days=i)
+        if games_on(d):
+            return d
+    return today
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--grade-only", action="store_true")
@@ -180,6 +193,11 @@ def main(argv=None):
     latest_path = sd / "latest.json"
     latest = json.loads(latest_path.read_text()) if latest_path.exists() else {}
     if not a.grade_only and should_slate(a.schedule):
+        if not a.date:
+            day = pick_slate_day(today, lambda d: espn.scoreboard(d, client))
+            if day != today:
+                print(f"no games on {today}; slating next game day {day}")
+                today = day
         slate = build_slate(today, client, now)
         prev = {(g["away"], g["home"]): g for g in latest.get("games", []) if latest.get("date") == today.isoformat()}
         pending = ledger.read_csv(sd / "pending.csv")
