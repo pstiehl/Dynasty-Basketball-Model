@@ -15,6 +15,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Betting slate date YYYY-MM-DD (blank = today, or the next game day if none today)'
+        required: false
+        default: ''
 
 permissions:
   contents: write   # push betting history to the `betting-data` branch
@@ -102,9 +107,11 @@ jobs:
           python -m dynasty_bball.launcher_headless
 
       - name: Betting model (grade, then slate at 9 AM / 5 PM CT)
+        env:
+          SLATE_DATE: ${{ github.event.inputs.date }}
         run: |
           if [ "${{ needs.gate.outputs.mode }}" = "slate" ]; then
-            python -m dynasty_bball.betting.run
+            python -m dynasty_bball.betting.run ${SLATE_DATE:+--date "$SLATE_DATE"}
           else
             python -m dynasty_bball.betting.run --grade-only
           fi
