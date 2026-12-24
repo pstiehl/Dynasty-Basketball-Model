@@ -2,17 +2,117 @@
   "span": "2013-14 to Dec 2026, 16,128 games, ESPN closing lines",
   "model_live": "Model live record shown above; rules need ~54% ATS in a backtest to be scored (handoff).",
   "angles": [
-    {"name": "Hot without a key guy (favorite)", "detail": "L3/L4 margin +6 vs season, key player out 3-15 games. +1.2 pts", "pct": 55.9, "n": 521, "status": "in model"},
-    {"name": "Fade depleted teams, since 2020-21", "detail": "4+ regulars out. Recent era only", "pct": 55.6, "n": 547, "status": "watch"},
-    {"name": "Fade depleted teams, all seasons", "detail": "4+ regulars out (20+ mpg). Flagged, not scored", "pct": 52.6, "n": 1472, "status": "watch"},
-    {"name": "Trade buyers, first 10 games after", "detail": "Got the better player midseason", "pct": 53.2, "n": 481, "status": "rejected"},
-    {"name": "Recent defensive activity (Phil)", "detail": "Stocks/deflections L5", "pct": 53.3, "n": 259, "status": "rejected"},
-    {"name": "Fade team on B2B vs rested opp", "detail": "Original model input: rest 1.6 pts", "pct": 51.5, "n": 3720, "status": "original"},
-    {"name": "Hot teams alone", "detail": "L4 average cover +5", "pct": 51.5, "n": 4857, "status": "rejected"},
-    {"name": "Bet against team missing top-2 scorer", "detail": "Market prices stars correctly", "pct": 50.7, "n": 6411, "status": "rejected"},
-    {"name": "Trade buyers, all games after", "detail": "Rest of season", "pct": 50.3, "n": 1432, "status": "rejected"},
-    {"name": "Fade trade sellers", "detail": "Gave up their best player", "pct": 49.8, "n": 2295, "status": "rejected"},
-    {"name": "Hot players (Phil)", "detail": "2022-24 test", "pct": 48.5, "n": 1918, "status": "rejected"},
-    {"name": "Home teams (control)", "detail": "Baseline: no edge", "pct": 49.4, "n": 13830, "status": "rejected"}
+    {
+      "name": "Hot without a key guy (favorite)",
+      "detail": "L3/L4 margin +6 vs season, key player out 3-15 games. +1.2 pts",
+      "pct": 55.9,
+      "n": 521,
+      "status": "in model"
+    },
+    {
+      "name": "Fade depleted teams, since 2020-21",
+      "detail": "4+ regulars out. Recent era only",
+      "pct": 55.6,
+      "n": 547,
+      "status": "watch"
+    },
+    {
+      "name": "Fade depleted teams, all seasons",
+      "detail": "4+ regulars out (20+ mpg). Flagged, not scored",
+      "pct": 52.6,
+      "n": 1472,
+      "status": "watch"
+    },
+    {
+      "name": "Fade team on B2B vs rested opp",
+      "detail": "Original model input: rest 1.6 pts",
+      "pct": 51.5,
+      "n": 3720,
+      "status": "original"
+    },
+    {
+      "name": "Recent defensive activity (Phil)",
+      "detail": "Stocks/deflections L5",
+      "pct": 53.3,
+      "n": 259,
+      "status": "rejected"
+    },
+    {
+      "name": "Trade buyers, first 10 games after",
+      "detail": "Got the better player midseason",
+      "pct": 53.2,
+      "n": 481,
+      "status": "rejected"
+    },
+    {
+      "name": "Hot teams alone",
+      "detail": "L4 average cover +5",
+      "pct": 51.5,
+      "n": 4857,
+      "status": "rejected"
+    },
+    {
+      "name": "Defensive engagement (last 10)",
+      "detail": "Opp half-court pts/poss, top 20%. Play-by-play 2013-25",
+      "pct": 51.3,
+      "n": 4100,
+      "status": "rejected"
+    },
+    {
+      "name": "Transition efficiency (last 10)",
+      "detail": "Pts per transition poss, top 20%",
+      "pct": 51.0,
+      "n": 4070,
+      "status": "rejected"
+    },
+    {
+      "name": "Bet against team missing top-2 scorer",
+      "detail": "Market prices stars correctly",
+      "pct": 50.7,
+      "n": 6411,
+      "status": "rejected"
+    },
+    {
+      "name": "Trade buyers, all games after",
+      "detail": "Rest of season",
+      "pct": 50.3,
+      "n": 1432,
+      "status": "rejected"
+    },
+    {
+      "name": "Fade trade sellers",
+      "detail": "Gave up their best player",
+      "pct": 49.8,
+      "n": 2295,
+      "status": "rejected"
+    },
+    {
+      "name": "Half-court offense",
+      "detail": "Half-court pts/poss, top 20%",
+      "pct": 49.5,
+      "n": 4045,
+      "status": "rejected"
+    },
+    {
+      "name": "Complete team: half-court + transition + D",
+      "detail": "Top third in all three (Phil)",
+      "pct": 49.1,
+      "n": 2480,
+      "status": "rejected"
+    },
+    {
+      "name": "Hot players (Phil)",
+      "detail": "2022-24 test",
+      "pct": 48.5,
+      "n": 1918,
+      "status": "rejected"
+    },
+    {
+      "name": "Home teams (control)",
+      "detail": "Baseline: no edge",
+      "pct": 49.4,
+      "n": 13830,
+      "status": "rejected"
+    }
   ]
 }
