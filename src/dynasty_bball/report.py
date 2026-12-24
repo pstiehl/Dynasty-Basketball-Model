@@ -1540,7 +1540,6 @@ def _build_betting_page(latest: dict) -> str:
     bt_html = _svg_backtests(bt_rows) if bt_rows else "<p style='color:var(--muted)'>—</p>"
     bt_span = f" ({_esc(bt['span'])})" if bt.get("span") else ""
 
-    ml = rec.get("ml") or {}
     rep_line = (f'<a href="{_esc(rep["url"])}">official NBA injury report</a> '
                 f'({_esc((rep.get("as_of") or "")[11:16])} ET)') if rep.get("url") else "official NBA report not found — Sleeper only"
     run_at = latest.get("run_at_ct") or "—"
@@ -1555,7 +1554,6 @@ Edge 2–4 = 1 unit, 4+ = half unit, under 2 = lean. WAIT = a questionable star 
 <div class="kpi-row">
   <div class="kpi"><div class="num">{_esc(_wl(rec.get('ats', {}), push=True))}</div><div class="label">ATS, every game</div></div>
   <div class="kpi"><div class="num">{_esc(_wl(rec.get('plays', {}), push=True))}</div><div class="label">Real plays (1u / half)</div></div>
-  <div class="kpi"><div class="num">{ml.get('w', 0)}-{ml.get('l', 0)} ({ml.get('units', 0):+.1f}u)</div><div class="label">ML, model side (since Dec 2)</div></div>
   <div class="kpi"><div class="num">{rec.get('units_since_baseline', 0):+.2f}u</div><div class="label">Play units since Dec 23</div></div>
 </div>
 
