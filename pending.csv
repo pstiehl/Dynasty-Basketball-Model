@@ -1,6 +1,5 @@
 date,away,home,home_line,model_home,ml_side,kind,play
-2026-12-25,SAS,NYK,4.5,-4.6,-185,real,lean SAS -4.5
 2026-12-25,MIA,BOS,-6.5,3.1,191,real,MIA +6.5 1u
-2026-12-25,PHI,LAL,-1.5,3.0,-108,real,lean LAL -1.5
-2026-12-25,OKC,MIN,-4.5,2.1,155,real,OKC +4.5 1u
-2026-12-25,DEN,GSW,4.5,-2.3,160,real,WAIT: GSW +4.5 (Stephen Curry questionable)
+2026-12-25,PHI,LAL,-1.5,3.0,-117,real,lean LAL -1.5
+2026-12-25,OKC,MIN,-4.5,1.5,155,real,OKC +4.5 1u
+2026-12-25,DEN,GSW,4.5,-2.3,155,real,WAIT: GSW +4.5 (Stephen Curry questionable)
