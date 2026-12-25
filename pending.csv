@@ -1,6 +1,6 @@
 date,away,home,home_line,model_home,ml_side,kind,play
-2026-12-25,SAS,NYK,4.5,-3.9,169,real,lean NYK +4.5
+2026-12-25,SAS,NYK,5.5,-4.6,180,real,lean NYK +5.5
 2026-12-25,MIA,BOS,-6.5,3.1,190,real,MIA +6.5 1u
-2026-12-25,PHI,LAL,-3.5,5.9,-149,real,"WAIT: LAL -3.5 (Luka Dončić dtd, LeBron James dtd)"
-2026-12-25,OKC,MIN,-5.5,5.2,183,real,lean OKC +5.5
-2026-12-25,DEN,GSW,2.5,-1.7,123,real,lean GSW +2.5
+2026-12-25,PHI,LAL,1.5,3.0,-104,real,LAL +1.5 half
+2026-12-25,OKC,MIN,-5.5,2.1,177,real,OKC +5.5 1u
+2026-12-25,DEN,GSW,4.5,-2.3,160,real,WAIT: GSW +4.5 (Stephen Curry questionable)
