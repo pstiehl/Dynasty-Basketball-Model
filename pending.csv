@@ -1,1 +1,13 @@
 date,away,home,home_line,model_home,ml_side,kind,play
+2026-12-27,OKC,HOU,-17.5,13.0,840,real,OKC +17.5 half
+2026-12-27,WAS,CLE,-9.5,8.8,313,real,lean WAS +9.5
+2026-12-27,CHA,MIA,-9.5,11.9,-408,real,MIA -9.5 1u
+2026-12-27,BKN,NYK,-10.5,8.5,343,real,lean BKN +10.5
+2026-12-27,MIL,ORL,-8.5,8.3,262,real,lean MIL +8.5
+2026-12-27,UTA,SAC,2.5,1.3,124,real,SAC +2.5 1u
+2026-12-27,POR,DET,-1.5,-2.1,105,real,POR +1.5 1u
+2026-12-27,ATL,SAS,-4.5,8.7,-191,real,SAS -4.5 half
+2026-12-27,IND,DEN,-10.5,6.7,342,real,IND +10.5 1u
+2026-12-27,MIN,GSW,1.5,2.0,-103,real,GSW +1.5 1u
+2026-12-27,PHI,LAC,9.5,-6.0,311,real,WAIT: LAC +9.5 (Darius Garland gtd)
+2026-12-27,MEM,LAL,-2.5,6.4,-131,real,LAL -2.5 1u
