@@ -1,0 +1,151 @@
+{
+ "as_of": "2026-12-11",
+ "captured": "2026-12-28",
+ "boards": [
+  {
+   "key": "sbnation_board",
+   "name": "SB Nation — 77 NBA trade candidates from every team",
+   "url": "https://www.sbnation.com/nba/1139102/77-nba-trade-candidates-from-every-team-lakers-bulls-celtics-warriors",
+   "note": "Team listed is the team at publication; players may since have moved (e.g. the Dec. Nets–Pelicans trade). Matching is by player name, not team.",
+   "players_by_team": {
+    "ATL": [
+     "C.J. McCollum",
+     "Dorian Finney-Smith",
+     "Lu Dort"
+    ],
+    "BOS": [
+     "Sam Hauser",
+     "Mitchell Robinson"
+    ],
+    "BKN": [
+     "Michael Porter Jr.",
+     "Julius Randle",
+     "Moritz Wagner"
+    ],
+    "CHI": [
+     "Jalen Smith",
+     "Tre Jones",
+     "Josh Giddey",
+     "Norman Powell",
+     "Isaac Okoro",
+     "Buddy Hield"
+    ],
+    "CHA": [
+     "Naz Reid",
+     "Grayson Allen"
+    ],
+    "CLE": [
+     "Jarrett Allen",
+     "Jaylon Tyson"
+    ],
+    "DAL": [
+     "Kyrie Irving",
+     "P.J. Washington",
+     "Naji Marshall"
+    ],
+    "DEN": [
+     "Cameron Johnson",
+     "Christian Braun"
+    ],
+    "DET": [
+     "Ron Holland",
+     "Ebuka Okorie"
+    ],
+    "GSW": [
+     "Jimmy Butler",
+     "Kristaps Porzingis",
+     "Moses Moody"
+    ],
+    "HOU": [
+     "Clint Capela"
+    ],
+    "IND": [
+     "Jarace Walker",
+     "Obi Toppin"
+    ],
+    "LAC": [
+     "Brook Lopez",
+     "Max Strus",
+     "Rui Hachimura",
+     "Kris Dunn",
+     "Derrick Jones Jr."
+    ],
+    "LAL": [
+     "Jarred Vanderbilt",
+     "Quentin Grimes",
+     "Cameron Carr"
+    ],
+    "MEM": [
+     "Jerami Grant",
+     "Quinten Post"
+    ],
+    "MIA": [
+     "Andrew Wiggins"
+    ],
+    "MIL": [
+     "Tyler Herro",
+     "Jaime Jaquez Jr.",
+     "Myles Turner",
+     "AJ Green"
+    ],
+    "MIN": [
+     "Donte DiVincenzo"
+    ],
+    "NOP": [
+     "Trey Murphy III",
+     "Jordan Poole",
+     "Yves Missi",
+     "Herb Jones"
+    ],
+    "NYK": [
+     "Miles McBride"
+    ],
+    "OKC": [
+     "Nikola Topic",
+     "Thomas Sorber"
+    ],
+    "ORL": [
+     "Paolo Banchero",
+     "Anthony Black"
+    ],
+    "PHI": [
+     "Labaron Philon"
+    ],
+    "PHX": [
+     "Dillon Brooks",
+     "Mark Williams"
+    ],
+    "POR": [
+     "Scoot Henderson",
+     "Robert Williams III"
+    ],
+    "SAC": [
+     "Domantas Sabonis",
+     "Zach LaVine",
+     "Malik Monk",
+     "De'Andre Hunter"
+    ],
+    "SAS": [
+     "De'Aaron Fox",
+     "Luke Kornet",
+     "Keldon Johnson"
+    ],
+    "TOR": [
+     "RJ Barrett",
+     "Immanuel Quickley",
+     "Jakob Poeltl"
+    ],
+    "UTA": [
+     "Josh Green",
+     "Josh Okogie",
+     "Jaxson Hayes"
+    ],
+    "WAS": [
+     "Anthony Davis",
+     "Bub Carrington",
+     "Tre Mann"
+    ]
+   }
+  }
+ ]
+}

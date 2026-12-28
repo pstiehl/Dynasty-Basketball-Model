@@ -82,3 +82,7 @@ data/sleeper/
 !data/betting/backtests.json
 data/betting/state/
 betting-state/
+
+# NBA Trade Machine: committed fallback snapshots (refreshed live at build
+# time; the page builds from these when a source is unreachable).
+!data/trade_machine/*.json

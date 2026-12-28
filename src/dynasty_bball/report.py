@@ -408,6 +408,7 @@ def _site_header(active: str, latest_ts: datetime | None, league_format: str) ->
       {link("league.html", "League Import", "league")}
       {link("trade.html", "Trade Calculator", "trade")}
       {link("betting.html", "Betting", "betting")}
+      {link("trade_machine.html", "NBA Trade Machine", "trade_machine")}
       {link("sources.html", "Sources & Methodology", "sources")}
     </nav>
   </div>
