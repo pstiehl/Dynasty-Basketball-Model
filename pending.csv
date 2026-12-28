@@ -1,5 +1,5 @@
 date,away,home,home_line,model_home,ml_side,kind,play
-2026-12-27,IND,DEN,-10.5,6.7,342,real,IND +10.5 1u
-2026-12-27,MIN,GSW,1.5,2.0,-103,real,GSW +1.5 1u
-2026-12-27,PHI,LAC,9.5,-6.0,311,real,WAIT: LAC +9.5 (Darius Garland gtd)
-2026-12-27,MEM,LAL,-2.5,6.4,-131,real,LAL -2.5 1u
+2026-12-28,NOP,TOR,-4.5,2.1,155,real,NOP +4.5 1u
+2026-12-28,CLE,BOS,-10.5,7.6,319,real,CLE +10.5 1u
+2026-12-28,GSW,PHX,-9.5,7.0,296,real,GSW +9.5 1u
+2026-12-28,MIN,DEN,-5.5,3.8,180,real,lean MIN +5.5
