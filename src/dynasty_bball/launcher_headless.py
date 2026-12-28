@@ -8,6 +8,7 @@ Steps (mirror the football repo):
   4/6 score in both league formats (points_dhk, points_default)
   5/6 build site
   6/6 prefetch leagues from leagues.json
+  7/7 trade calculator data (Sleeper rosters + traded picks)
 """
 from __future__ import annotations
 import sys
@@ -156,6 +157,25 @@ def main():
     except Exception as e:
         print(f"  WARN: pre-fetch step failed: {e}")
         print("  (Site still builds without pre-fetched leagues.)")
+
+    # Step 7: Trade calculator data for the first Sleeper league in
+    # leagues.json (rosters, traded picks, rookie-draft history from the
+    # public Sleeper API). generate_site already wrote a model-only
+    # trade_data.json, so a Sleeper failure leaves a working page.
+    print("\n[7/7] Trade calculator data...")
+    try:
+        from dynasty_bball.trade import write_trade_data
+        data = write_trade_data("dynasty_site", league_format="points_dhk")
+        L = data.get("league")
+        if L:
+            print(f"  OK: {L['name']} — {L['n_rostered']} rostered, "
+                  f"{len(L['unmatched'])} unmatched, "
+                  f"{sum(len(v) for v in data['suggestions'].values())} suggestions, "
+                  f"{len(data['picks'])} picks")
+        else:
+            print(f"  WARN: model-only trade data ({data.get('league_error', 'no league')})")
+    except Exception as e:
+        print(f"  WARN: trade data step failed: {e}")
 
     print("\nDone.")
 
