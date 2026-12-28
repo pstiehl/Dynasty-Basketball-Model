@@ -1,5 +1,5 @@
 date,away,home,home_line,model_home,ml_side,kind,play
-2026-12-28,NOP,TOR,-4.5,2.1,155,real,NOP +4.5 1u
+2026-12-28,NOP,TOR,-3.5,2.1,145,real,lean NOP +3.5
 2026-12-28,CLE,BOS,-10.5,7.6,319,real,CLE +10.5 1u
 2026-12-28,GSW,PHX,-9.5,7.0,296,real,GSW +9.5 1u
-2026-12-28,MIN,DEN,-5.5,3.8,180,real,lean MIN +5.5
+2026-12-28,MIN,DEN,-5.5,2.7,180,real,MIN +5.5 1u
