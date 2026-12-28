@@ -5,20 +5,20 @@ on:
     # Rankings refresh: 11:00 UTC (6 AM Central / 4 AM Pacific). Also grades
     # last night's betting picks.
     - cron: '0 11 * * *'
-    # Betting slate at 9 AM and 5 PM Central. Cron is UTC and Central shifts
-    # with daylight saving, so both UTC hours are listed and the gate job
-    # below keeps only the one that is actually 9 AM / 5 PM in Chicago today.
+    # Morning betting slate at 9 AM Central. Cron is UTC and Central shifts
+    # with daylight saving, so both UTC hours are listed and the gate job keeps
+    # only the one that is actually 9 AM in Chicago today. The ':37' entries
+    # are backups: GitHub sometimes delays or skips scheduled runs (it skipped
+    # both 9 AM slots on Christmas 2026); a duplicate just re-slates.
     - cron: '0 14 * * *'
     - cron: '0 15 * * *'
-    - cron: '0 22 * * *'
-    - cron: '0 23 * * *'
-    # Backup runs ~35 min later. GitHub sometimes delays or skips scheduled
-    # runs (it skipped both 9 AM slots on Christmas 2026). A second run just
-    # re-slates games that haven't tipped, so a duplicate is harmless.
     - cron: '37 14 * * *'
     - cron: '37 15 * * *'
-    - cron: '37 22 * * *'
-    - cron: '37 23 * * *'
+    # Pre-tip run, about an hour before the day's FIRST tip. These fire every
+    # 30 min from 9 AM to 10 PM Central; the gate checks ESPN's scoreboard and
+    # runs only inside the window, once per slate (betting/gate.py).
+    - cron: '7,37 15-23 * * *'
+    - cron: '7,37 0-3 * * *'
   push:
     branches: [main]
   workflow_dispatch:
@@ -43,29 +43,17 @@ jobs:
     outputs:
       run: ${{ steps.slot.outputs.run }}
       mode: ${{ steps.slot.outputs.mode }}
+      kind: ${{ steps.slot.outputs.kind }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: src/dynasty_bball/betting
       - id: slot
         env:
           SCHEDULE: ${{ github.event.schedule }}
           EVENT: ${{ github.event_name }}
         run: |
-          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
-          import os
-          from datetime import datetime, timezone
-          from zoneinfo import ZoneInfo
-          ev, sch = os.environ["EVENT"], os.environ.get("SCHEDULE", "")
-          if ev != "schedule":
-              # push / manual run = grade + full slate, so a merge never publishes
-              # an empty Betting tab (games already tipped are never added)
-              print("run=true"); print("mode=slate")
-          elif sch.strip() == "0 11 * * *":
-              print("run=true"); print("mode=grade")
-          else:
-              m, h = sch.split()[:2]
-              t = datetime.now(timezone.utc).replace(hour=int(h), minute=int(m))
-              ok = t.astimezone(ZoneInfo("America/Chicago")).hour in (9, 17)
-              print(f"run={'true' if ok else 'false'}"); print("mode=slate")
-          EOF
+          python3 src/dynasty_bball/betting/gate.py >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
   build-and-deploy:
@@ -113,9 +101,10 @@ jobs:
         run: |
           python -m dynasty_bball.launcher_headless
 
-      - name: Betting model (grade, then slate at 9 AM / 5 PM CT)
+      - name: Betting model (grade, then slate at 9 AM CT and ~1 hour before first tip)
         env:
           SLATE_DATE: ${{ github.event.inputs.date }}
+          RUN_KIND: ${{ needs.gate.outputs.kind }}
         run: |
           if [ "${{ needs.gate.outputs.mode }}" = "slate" ]; then
             python -m dynasty_bball.betting.run ${SLATE_DATE:+--date "$SLATE_DATE"}

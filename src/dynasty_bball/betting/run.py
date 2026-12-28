@@ -225,6 +225,7 @@ def main(argv=None):
         latest = {
             "date": today.isoformat(), "run_at": now.isoformat(),
             "run_at_ct": now.astimezone(CT).strftime("%b %d, %I:%M %p CT"),
+            "run_kind": os.environ.get("RUN_KIND") or "manual",
             "injury_report": slate["injury_report"], "games": games,
         }
         (sd / "runs").mkdir(exist_ok=True)

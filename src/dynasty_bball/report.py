@@ -1543,11 +1543,12 @@ def _build_betting_page(latest: dict) -> str:
     rep_line = (f'<a href="{_esc(rep["url"])}">official NBA injury report</a> '
                 f'({_esc((rep.get("as_of") or "")[11:16])} ET)') if rep.get("url") else "official NBA report not found — Sleeper only"
     run_at = latest.get("run_at_ct") or "—"
+    run_kind = {"pretip": " (pre-tip)", "morning": " (morning)"}.get(latest.get("run_kind") or "", "")
     date_label = latest.get("date") or "—"
 
     body = f"""<div class="container">
 <h2>NBA Betting <span class="accent">Model</span> · {_esc(date_label)}</h2>
-<p class="lede">Phil's spread model, run automatically at 9 AM and 5 PM Central. Last run {_esc(run_at)}.
+<p class="lede">Phil's spread model, run automatically at 9 AM Central and again about an hour before the first tip, with the latest injury report. Last run {_esc(run_at)}{_esc(run_kind)}.
 Lines and moneylines: DraftKings via ESPN. Injuries: {rep_line} plus Sleeper.
 Edge 2–4 = 1 unit, 4+ = half unit, under 2 = lean. WAIT = a questionable star decides the play.</p>
 
