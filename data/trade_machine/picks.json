@@ -1,0 +1,218 @@
+{
+ "as_of": "2026-12-28",
+ "sources": [
+  "https://www.hoopsrumors.com/2026/09/traded-first-round-picks-for-2027-nba-draft.html",
+  "https://www.sbnation.com/nba/1139102/77-nba-trade-candidates-from-every-team-lakers-bulls-celtics-warriors",
+  "https://www.espn.com/nba/story/_/id/50782048/trade-deadline-preview-30-team-priorities"
+ ],
+ "note": "pick_capital is an editorial 0-3 estimate of tradeable first-round capital (0 = none). Second-round picks are assumed available to every team.",
+ "teams": {
+  "ATL": {
+   "own_2027": "traded",
+   "incoming_2027": [
+    "least favorable of MIL/NOP"
+   ],
+   "pick_capital": 2,
+   "note": "Own 2027 1st to SAS; gets the lesser of MIL/NOP 2027 1sts."
+  },
+  "BOS": {
+   "own_2027": "own",
+   "incoming_2027": [],
+   "pick_capital": 2,
+   "note": "Own 2027 1st."
+  },
+  "BKN": {
+   "own_2027": "own_swap_out",
+   "incoming_2027": [
+    "NYK (if top-16)"
+   ],
+   "pick_capital": 2,
+   "note": "HOU holds swap rights on BKN's 2027 1st."
+  },
+  "CHA": {
+   "own_2027": "own",
+   "incoming_2027": [
+    "MIA (top-14 prot.)",
+    "DAL (top-2 prot.)"
+   ],
+   "pick_capital": 3,
+   "note": "Own 2027 1st plus two protected incoming 1sts."
+  },
+  "CHI": {
+   "own_2027": "own",
+   "incoming_2027": [],
+   "pick_capital": 2,
+   "note": "Own 2027 1st."
+  },
+  "CLE": {
+   "own_2027": "traded",
+   "incoming_2027": [],
+   "pick_capital": 1,
+   "note": "2027 1st owed (MEM/UTA/PHX three-way); 2031 1st sent to DEN."
+  },
+  "DAL": {
+   "own_2027": "traded",
+   "incoming_2027": [],
+   "pick_capital": 0,
+   "note": "2027 1st to CHA; per SB Nation no control of own 1st until 2031."
+  },
+  "DEN": {
+   "own_2027": "traded",
+   "incoming_2027": [],
+   "pick_capital": 1,
+   "note": "2027 1st to OKC/LAC/TOR; holds CLE 2031 unprotected 1st."
+  },
+  "DET": {
+   "own_2027": "own",
+   "incoming_2027": [],
+   "pick_capital": 2,
+   "note": "Own 2027 1st."
+  },
+  "GSW": {
+   "own_2027": "own",
+   "incoming_2027": [],
+   "pick_capital": 2,
+   "note": "Own 2027 1st."
+  },
+  "HOU": {
+   "own_2027": "own",
+   "incoming_2027": [
+    "PHX",
+    "swap with BKN"
+   ],
+   "pick_capital": 3,
+   "note": "Own 2027 1st + PHX 2027 1st + BKN swap."
+  },
+  "IND": {
+   "own_2027": "own",
+   "incoming_2027": [],
+   "pick_capital": 2,
+   "note": "Own 2027 1st; one future 1st already out (Zubac trade)."
+  },
+  "LAC": {
+   "own_2027": "own_stepien",
+   "incoming_2027": [],
+   "pick_capital": 1,
+   "note": "OKC holds swap rights; Stepien rule limits trading 2027 1st."
+  },
+  "LAL": {
+   "own_2027": "traded",
+   "incoming_2027": [],
+   "pick_capital": 0,
+   "note": "2027 1st to MEM (top-4 prot.); SB Nation: no tradeable 1st."
+  },
+  "MEM": {
+   "own_2027": "own",
+   "incoming_2027": [
+    "most favorable of CLE/MIN/UTA",
+    "LAL (top-4 prot.)"
+   ],
+   "pick_capital": 3,
+   "note": "Own 2027 1st plus two incoming."
+  },
+  "MIA": {
+   "own_2027": "traded",
+   "incoming_2027": [],
+   "pick_capital": 0,
+   "note": "2027 1st to CHA (top-14 prot.); SB Nation: no tradeable 1st."
+  },
+  "MIL": {
+   "own_2027": "traded",
+   "incoming_2027": [],
+   "pick_capital": 0,
+   "note": "2027 1st to NOP/ATL; per SB Nation no own 1st until 2031."
+  },
+  "MIN": {
+   "own_2027": "traded",
+   "incoming_2027": [],
+   "pick_capital": 0,
+   "note": "2027 1st owed; SB Nation: no tradeable 1st."
+  },
+  "NOP": {
+   "own_2027": "own",
+   "incoming_2027": [
+    "more favorable of NOP/MIL",
+    "NYK (if 17-30)"
+   ],
+   "pick_capital": 3,
+   "note": "Own/MIL swap plus conditional NYK 1st."
+  },
+  "NYK": {
+   "own_2027": "traded",
+   "incoming_2027": [],
+   "pick_capital": 1,
+   "note": "2027 1st to BKN/NOP; tradeable 2033 1st (SB Nation)."
+  },
+  "OKC": {
+   "own_2027": "own",
+   "incoming_2027": [
+    "two best of OKC/LAC/DEN",
+    "SAS (if 17-30)"
+   ],
+   "pick_capital": 3,
+   "note": "Three 2027 1sts per SB Nation."
+  },
+  "ORL": {
+   "own_2027": "own_stepien",
+   "incoming_2027": [],
+   "pick_capital": 1,
+   "note": "Own 2027 1st but 2028 1st traded (Stepien)."
+  },
+  "PHI": {
+   "own_2027": "own_stepien",
+   "incoming_2027": [],
+   "pick_capital": 1,
+   "note": "Own 2027 1st but Stepien-restricted; tradeable 2033 1st (SB Nation)."
+  },
+  "PHX": {
+   "own_2027": "traded",
+   "incoming_2027": [
+    "least favorable of CLE/MIN/UTA"
+   ],
+   "pick_capital": 1,
+   "note": "Own 2027 1st to HOU; may trade the incoming 2027 1st (Bobby Marks)."
+  },
+  "POR": {
+   "own_2027": "own",
+   "incoming_2027": [],
+   "pick_capital": 2,
+   "note": "Own 2027 1st."
+  },
+  "SAC": {
+   "own_2027": "own",
+   "incoming_2027": [
+    "SAS (if 1-16)"
+   ],
+   "pick_capital": 2,
+   "note": "Own 2027 1st plus conditional SAS 1st."
+  },
+  "SAS": {
+   "own_2027": "traded",
+   "incoming_2027": [
+    "ATL"
+   ],
+   "pick_capital": 3,
+   "note": "Own 2027 1st to SAC/OKC; ATL 2027 1st + 'tons of future picks'."
+  },
+  "TOR": {
+   "own_2027": "own_swap_out",
+   "incoming_2027": [],
+   "pick_capital": 1,
+   "note": "LAC holds swap rights; 'limited first-round ammunition'."
+  },
+  "UTA": {
+   "own_2027": "traded",
+   "incoming_2027": [
+    "second most favorable of CLE/MIN/UTA"
+   ],
+   "pick_capital": 3,
+   "note": "'A bunch of future firsts' (SB Nation)."
+  },
+  "WAS": {
+   "own_2027": "own",
+   "incoming_2027": [],
+   "pick_capital": 2,
+   "note": "Own 2027 1st."
+  }
+ }
+}

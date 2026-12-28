@@ -139,6 +139,21 @@ def main():
         print(f"  FAIL: {e}")
         sys.exit(1)
 
+    # Step 5b: NBA Trade Machine tab. Best-effort: live inputs refresh with
+    # committed snapshots in data/trade_machine/ as the fallback; a failure
+    # here never fails the refresh.
+    print("\n[5b] NBA Trade Machine...")
+    try:
+        from dynasty_bball.trade_machine.engine import model_values_from_db
+        from dynasty_bball.trade_machine.page import write_trade_machine_page
+        tm = write_trade_machine_page("dynasty_site", refresh=True,
+                                      model_values=model_values_from_db("points_dhk"))
+        for k, v in (tm.get("status") or {}).items():
+            print(f"  {k}: {v}")
+        print(f"  OK -> {tm['path']} ({tm['trades']} trades)")
+    except Exception as e:
+        print(f"  WARN: trade machine skipped: {e}")
+
     # Step 6: Pre-fetch any leagues in leagues.json
     print("\n[6/6] Pre-fetching listed leagues...")
     try:

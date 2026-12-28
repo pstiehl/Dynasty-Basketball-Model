@@ -19,6 +19,11 @@
   draft delta and trade delta against current model values).
 * Per-source backtest hooks so weights can be adjusted by realized
   Spearman correlation with NBA fantasy production, not by hand.
+* **NBA Trade Machine** tab: hypothetical deadline trades ranked 0-100
+  by likelihood (struggling seller, expiring good player, contender with a
+  positional need, legal 2026-27 salary matching, rumor buzz), plus a
+  two-team salary-matching builder. See
+  [`docs/TRADE-MACHINE.md`](docs/TRADE-MACHINE.md) for sources and method.
 
 ## Architecture
 
