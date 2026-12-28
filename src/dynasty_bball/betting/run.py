@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-from . import angles, espn, injury_report, injuries, ledger, model
+from . import angles, espn, injury_report, injuries, ledger, model, war
 
 ET = ZoneInfo("America/New_York")
 CT = ZoneInfo("America/Chicago")
@@ -99,6 +99,11 @@ def build_slate(today: date, client, now: datetime) -> dict:
     mvps = injuries.mvp_ids(srows)
     proxy = model.load_proxy()
     overrides = injuries.load_overrides(today.isoformat())
+    try:   # WAR leap players (flag only). Never break the slate.
+        leaps = war.current_leaps(client, today)
+    except Exception as e:  # noqa: BLE001
+        print(f"war leaps skipped: {e}")
+        leaps = {}
 
     out = []
     for g in games:
@@ -133,6 +138,9 @@ def build_slate(today: date, client, now: datetime) -> dict:
                 d = angles.depleted(team, pl, st, (w or 0) + (l or 0))
                 if d:
                     flags.append(d)
+                lp = angles.war_leap(team, leaps)
+                if lp:
+                    flags.append(lp)
                 hot = angles.hot_without_key(team, fav_home == is_home and inp["home_line"] != 0,
                                              pl, st, client, today)
                 if hot:
