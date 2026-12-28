@@ -6,6 +6,7 @@ Output structure::
         index.html                — landing page: methodology, top divergences
         rankings.html             — full top-300 ranking table
         league.html               — paste-a-Sleeper-NBA-league-id evaluator
+        trade.html                — dynasty trade calculator + suggestions
         sources.html              — per-source methodology
         players/<slug>.html       — per-player detail page
         assets/style.css          — shared styles
@@ -405,7 +406,9 @@ def _site_header(active: str, latest_ts: datetime | None, league_format: str) ->
       {link("index.html", "Rankings", "index")}
       {link("rankings.html", "Top 300", "rankings")}
       {link("league.html", "League Import", "league")}
+      {link("trade.html", "Trade Calculator", "trade")}
       {link("betting.html", "Betting", "betting")}
+      {link("trade_machine.html", "NBA Trade Machine", "trade_machine")}
       {link("sources.html", "Sources & Methodology", "sources")}
     </nav>
   </div>
@@ -1543,11 +1546,12 @@ def _build_betting_page(latest: dict) -> str:
     rep_line = (f'<a href="{_esc(rep["url"])}">official NBA injury report</a> '
                 f'({_esc((rep.get("as_of") or "")[11:16])} ET)') if rep.get("url") else "official NBA report not found — Sleeper only"
     run_at = latest.get("run_at_ct") or "—"
+    run_kind = {"pretip": " (pre-tip)", "morning": " (morning)"}.get(latest.get("run_kind") or "", "")
     date_label = latest.get("date") or "—"
 
     body = f"""<div class="container">
 <h2>NBA Betting <span class="accent">Model</span> · {_esc(date_label)}</h2>
-<p class="lede">Phil's spread model, run automatically at 9 AM and 5 PM Central. Last run {_esc(run_at)}.
+<p class="lede">Phil's spread model, run automatically at 9 AM Central and again about an hour before the first tip, with the latest injury report. Last run {_esc(run_at)}{_esc(run_kind)}.
 Lines and moneylines: DraftKings via ESPN. Injuries: {rep_line} plus Sleeper.
 Edge 2–4 = 1 unit, 4+ = half unit, under 2 = lean. WAIT = a questionable star decides the play.</p>
 
@@ -1625,6 +1629,338 @@ def write_betting_page(output_dir: str = "dynasty_site", latest: dict | None = N
     return str(out)
 
 
+# ---------------------------------------------------------------------------
+# trade.html — dynasty trade calculator (data: assets/trade_data.json,
+# built by dynasty_bball.trade)
+# ---------------------------------------------------------------------------
+
+_TRADE_CSS = """<style>
+.tc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tc-side h3 { margin: 0 0 10px 0; }
+.tc-side select, .tc-side input, .tc-filter select { font: inherit; width: 100%; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 6px; background: white; margin-bottom: 8px; }
+.tc-results { border: 1px solid var(--border); border-radius: 6px; max-height: 260px; overflow-y: auto; display: none; margin-bottom: 8px; }
+.tc-results button, .tc-opt { display: flex; justify-content: space-between; width: 100%; gap: 8px; text-align: left;
+  font: inherit; font-size: 14px; background: white; border: none; border-bottom: 1px solid var(--border);
+  padding: 9px 10px; cursor: pointer; }
+.tc-results button:hover, .tc-opt:hover { background: var(--hover); }
+.tc-sub { color: var(--muted); font-size: 12px; }
+.tc-val { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tc-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.tc-item .nm { flex: 1; min-width: 0; }
+.tc-item .x { background: none; border: 1px solid var(--border); border-radius: 50%; width: 26px; height: 26px;
+  cursor: pointer; color: var(--muted); font-size: 14px; line-height: 1; }
+.tc-total { display: flex; justify-content: space-between; margin-top: 10px; font-size: 14px; }
+.tc-total strong { font-size: 18px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tc-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #f1f5f9; margin: 10px 0; }
+.tc-bar div { height: 100%; }
+.tc-verdict { font-size: 20px; font-weight: 700; }
+.tc-chip { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em; }
+.tc-chip.contender { background: #ecfdf5; color: #047857; }
+.tc-chip.middle { background: #f3f4f6; color: #374151; }
+.tc-chip.rebuilder { background: #eff6ff; color: #1d4ed8; }
+.tc-idea { border-top: 1px solid var(--border); padding: 12px 0; }
+.tc-idea .swap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; }
+.tc-idea .why { color: var(--muted); font-size: 13px; margin: 6px 0; }
+.tc-btn { background: var(--accent); color: white; border: none; border-radius: 6px; padding: 7px 12px;
+  cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
+.tc-btn.ghost { background: white; color: var(--accent); border: 1px solid var(--accent); }
+.tc-scroll { overflow-x: auto; }
+.tc-scroll table th { white-space: nowrap; }
+@media (max-width: 720px) {
+  .container { padding: 18px 14px; }
+  header.site { padding: 16px 14px; }
+  header.site nav a { margin-left: 0; margin-right: 14px; display: inline-block; }
+  .tc-grid { grid-template-columns: 1fr; }
+  .card { padding: 16px; }
+  td, th { padding: 8px 9px; }
+}
+</style>"""
+
+_TRADE_JS = r"""<script src="assets/trade_data.js"></script>
+<script>
+(function () {
+let D = null, M = null;
+const S = { A: { team: "any", items: [] }, B: { team: "any", items: [] } };
+const ASSET = {};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (v) => Math.round(v).toLocaleString();
+const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const eff = (vals) => { const k = M.stud_k; const s = vals.reduce((a, v) => a + Math.pow(Math.max(0, v), k), 0); return s > 0 ? Math.pow(s, 1 / k) : 0; };
+const raw = (vals) => vals.reduce((a, v) => a + v, 0);
+function verdict(pct) { const a = Math.abs(pct); if (a <= M.fair_pct) return "Fair"; if (a <= M.slight_pct) return "Slightly uneven"; if (a <= M.favor_pct) return "Uneven"; return "Lopsided"; }
+const teamById = {};
+function teamName(id) { if (id === "any") return "Any players"; const t = teamById[id]; return t ? t.name : "Team " + id; }
+function sideLabel(side) { return S[side].team === "any" ? "Side " + side : teamName(S[side].team); }
+
+function index() {
+  D.players.forEach(p => {
+    const own = p.o ? teamName(p.o) : "Free agent / unrostered";
+    ASSET[p.k] = { id: p.k, kind: "player", name: p.n, value: p.v, owner: p.o || null,
+      sub: [p.p || "—", p.t || "FA", p.a ? "age " + Math.floor(p.a) : null, p.r ? "#" + p.r : "unranked", own].filter(Boolean).join(" · ") + (p.u ? " · not in model (floor value)" : "") };
+  });
+  (D.picks || []).forEach(k => { ASSET[k.id] = { id: k.id, kind: "pick", name: k.name, value: k.value, owner: k.owner,
+      sub: "proj. slot " + k.proj_slot + " · owned by " + teamName(k.owner) }; });
+  (D.generic_picks || []).forEach(k => { ASSET[k.id] = { id: k.id, kind: "pick", name: k.name, value: k.value, owner: null, sub: "generic pick" }; });
+}
+
+function pool(side) {
+  const team = S[side].team;
+  if (team === "any") return D.players.map(p => ASSET[p.k]).concat((D.generic_picks || []).map(k => ASSET[k.id]));
+  return Object.values(ASSET).filter(a => a.owner === team);
+}
+function chosen() { return new Set(S.A.items.concat(S.B.items)); }
+
+function renderResults(side) {
+  const q = fold($("q" + side).value.trim());
+  const box = $("r" + side);
+  const used = chosen();
+  let list = pool(side).filter(a => !used.has(a.id));
+  if (q) list = list.filter(a => fold(a.name).includes(q));
+  else if (S[side].team === "any") { box.style.display = "none"; return; }
+  list.sort((a, b) => b.value - a.value);
+  list = list.slice(0, q ? 10 : 40);
+  box.innerHTML = list.length ? list.map(a => `<button type="button" data-id="${esc(a.id)}"><span><strong>${esc(a.name)}</strong><br><span class="tc-sub">${esc(a.sub)}</span></span><span class="tc-val">${fmt(a.value)}</span></button>`).join("")
+    : `<div class="tc-sub" style="padding:9px 10px">No match.</div>`;
+  box.style.display = "block";
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S[side].items.push(b.dataset.id); $("q" + side).value = ""; box.style.display = "none"; render(); }));
+}
+
+function render() {
+  ["A", "B"].forEach(side => {
+    const items = S[side].items.map(id => ASSET[id]).filter(Boolean);
+    $("l" + side).innerHTML = items.length ? items.map(a => `<div class="tc-item"><div class="nm"><strong>${esc(a.name)}</strong><br><span class="tc-sub">${esc(a.sub)}</span></div><span class="tc-val">${fmt(a.value)}</span><button class="x" data-id="${esc(a.id)}" title="Remove">×</button></div>`).join("")
+      : `<div class="tc-sub" style="padding:8px 0">Nothing added yet.</div>`;
+    $("l" + side).querySelectorAll(".x").forEach(b => b.addEventListener("click", () => { S[side].items = S[side].items.filter(i => i !== b.dataset.id); render(); }));
+    const vals = items.map(a => a.value);
+    $("t" + side).innerHTML = `<span>Raw ${fmt(raw(vals))}</span><span>Effective <strong>${fmt(eff(vals))}</strong></span>`;
+    $("h" + side).textContent = sideLabel(side) + " sends";
+  });
+  renderVerdict();
+}
+
+function renderVerdict() {
+  const box = $("verdict");
+  const a = S.A.items.map(id => ASSET[id].value), b = S.B.items.map(id => ASSET[id].value);
+  if (!a.length && !b.length) { box.innerHTML = `<div class="tc-sub">Add players or picks to both sides — or load one of the suggested trades below.</div>`; return; }
+  const ea = eff(a), eb = eff(b), top = Math.max(ea, eb) || 1, pct = (ea - eb) / top, v = verdict(pct);
+  const winner = v === "Fair" ? null : (ea > eb ? "B" : "A");
+  const color = v === "Fair" ? "#16a34a" : (v === "Slightly uneven" ? "#ca8a04" : "#dc2626");
+  const wa = ea + eb > 0 ? 100 * ea / (ea + eb) : 50;
+  let html = `<div class="tc-verdict" style="color:${color}">${v}${winner ? " — favors " + esc(sideLabel(winner)) : ""}</div>
+    <div class="tc-bar"><div style="width:${wa}%;background:var(--accent)"></div><div style="width:${100 - wa}%;background:#0f172a"></div></div>
+    <div class="tc-sub">${esc(sideLabel("A"))} sends <strong>${fmt(ea)}</strong> effective · ${esc(sideLabel("B"))} sends <strong>${fmt(eb)}</strong> effective · gap ${(Math.abs(pct) * 100).toFixed(1)}%.
+    Raw sums ${fmt(raw(a))} vs ${fmt(raw(b))}${(a.length !== b.length && a.length && b.length) ? " — the stud premium is why the side with more pieces needs a bigger raw total" : ""}.</div>`;
+  if (v !== "Fair" && a.length && b.length) {
+    const short = ea < eb ? "A" : "B", longVals = short === "A" ? b : a, shortVals = short === "A" ? a : b;
+    const used = chosen(), base = eff(longVals);
+    const opts = pool(short).filter(x => !used.has(x.id)).map(x => { const e = eff(shortVals.concat([x.value])); return { x, pct: (e - base) / Math.max(e, base) }; })
+      .sort((p, q) => Math.abs(p.pct) - Math.abs(q.pct)).slice(0, 3);
+    if (opts.length) {
+      html += `<h3 style="margin-top:16px">To even it, ${esc(sideLabel(short))} adds one of:</h3>` + opts.map(o =>
+        `<button class="tc-opt" data-side="${short}" data-id="${esc(o.x.id)}"><span><strong>${esc(o.x.name)}</strong><br><span class="tc-sub">${esc(o.x.sub)} · new gap ${(Math.abs(o.pct) * 100).toFixed(1)}% (${verdict(o.pct)})</span></span><span class="tc-val">+${fmt(o.x.value)}</span></button>`).join("");
+    }
+  }
+  box.innerHTML = html;
+  box.querySelectorAll(".tc-opt").forEach(b => b.addEventListener("click", () => { S[b.dataset.side].items.push(b.dataset.id); render(); }));
+}
+
+function setTeam(side, team) {
+  S[side].team = team; $("s" + side).value = team;
+  if (team !== "any") S[side].items = S[side].items.filter(id => ASSET[id] && ASSET[id].owner === team);
+  render();
+}
+
+function loadIdea(idea, quiet) {
+  S.A.team = idea.team_a; S.B.team = idea.team_b; $("sA").value = idea.team_a; $("sB").value = idea.team_b;
+  S.A.items = idea.a_gives.slice(); S.B.items = idea.b_gives.slice(); render();
+  if (!quiet) $("calc").scrollIntoView({ behavior: "smooth" });
+}
+
+function renderSuggestions() {
+  const L = D.league, box = $("sugg");
+  if (!L) { box.innerHTML = `<div class="callout">League data is unavailable in this build${D.league_error ? " (" + esc(D.league_error) + ")" : ""}. The calculator still works in <strong>Any players</strong> mode with generic pick values.</div>`; return; }
+  const f = $("steam").value;
+  const ideasAll = [];
+  box.innerHTML = L.teams.filter(t => f === "all" || t.roster_id === f).map(t => {
+    const ideas = D.suggestions[t.roster_id] || [];
+    const rec = `${t.wins}-${t.losses}${t.ties ? "-" + t.ties : ""}`;
+    return `<div class="card"><h3 style="margin:0">${esc(t.name)} <span class="tc-sub">${esc(t.owner)}</span></h3>
+      <div class="tc-sub" style="margin:4px 0 6px"><span class="tc-chip ${t.profile}">${t.profile}</span> · ${rec} · power #${t.rank_now} · starters ${fmt(t.starter_value)} · avg starter age ${t.avg_age || "—"} · need ${t.need} · proj. ${D.seasons[0]} pick #${t.proj_slot_next}</div>
+      ${ideas.length ? ideas.map(i => { ideasAll.push(i); const n = ideasAll.length - 1; return `<div class="tc-idea"><div class="swap"><div><span class="tc-sub">${esc(teamName(i.team_a))} gives</span><br><strong>${esc(i.a_names)}</strong><br><span class="tc-val">${fmt(i.a_eff)}</span></div><div><span class="tc-sub">${esc(teamName(i.team_b))} gives</span><br><strong>${esc(i.b_names)}</strong><br><span class="tc-val">${fmt(i.b_eff)}</span></div></div><div class="why">${esc(i.why)} Gap ${(Math.abs(i.pct) * 100).toFixed(1)}% (${esc(i.verdict)}).</div><button class="tc-btn ghost" data-n="${n}">Load in calculator</button></div>`; }).join("") : `<div class="tc-sub">No fair idea found inside the ±5% band.</div>`}</div>`;
+  }).join("");
+  box.querySelectorAll("button[data-n]").forEach(b => b.addEventListener("click", () => loadIdea(ideasAll[+b.dataset.n])));
+}
+
+function renderPicks() {
+  const T = D.pick_table, R = D.rounds, tiers = ["early", "mid", "late"];
+  const ord = (r) => r === 1 ? "1st" : r === 2 ? "2nd" : r === 3 ? "3rd" : r + "th";
+  const head = "<tr><th>Pick</th>" + tiers.map(t => `<th style="text-align:right">${t}</th>`).join("") + "</tr>";
+  let rows = "";
+  D.seasons.forEach((s, i) => { for (let r = 1; r <= R; r++) rows += `<tr><td class="name">${s} ${ord(r)}${i === 0 && r === 1 ? ' <span class="tc-sub">next draft</span>' : ""}</td>` + tiers.map(t => `<td class="score">${fmt(T[s][r][t])}</td>`).join("") + "</tr>"; });
+  $("picktable").innerHTML = `<table><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+  const curve = D.slot_curve.map(c => `<tr><td class="rank">${Math.floor((c.pick - 1) / D.n_teams) + 1}.${String((c.pick - 1) % D.n_teams + 1).padStart(2, "0")}</td><td class="score">${c.score.toFixed(1)}</td><td class="years">${c.league_mean == null ? "—" : c.league_mean.toFixed(1)} <span class="tc-sub">(n=${c.league_n})</span></td><td class="years">${c.class_mean == null ? "—" : c.class_mean.toFixed(1)}</td><td class="score">${fmt(c.value)}</td></tr>`).join("");
+  $("curve").innerHTML = `<table><thead><tr><th>Pick</th><th style="text-align:right">Fitted score</th><th>League drafts</th><th>Class depth</th><th style="text-align:right">Value</th></tr></thead><tbody>${curve}</tbody></table>`;
+  if (D.picks && D.picks.length) {
+    const pk = D.picks.slice().sort((a, b) => b.value - a.value).map(k => `<tr><td class="name">${esc(k.name)}<br><span class="tc-sub">${esc(teamName(k.owner))}</span></td><td class="years">${k.proj_slot}</td><td class="score">${fmt(k.value)}</td></tr>`).join("");
+    $("leaguepicks").innerHTML = `<table><thead><tr><th>Pick \u00b7 owner</th><th>Slot</th><th style="text-align:right">Value</th></tr></thead><tbody>${pk}</tbody></table>`;
+  }
+}
+
+function renderMethod() {
+  const L = D.league;
+  $("m-k").textContent = M.stud_k; $("m-exp").textContent = M.value_exp; $("m-disc").textContent = M.future_discount;
+  $("m-fair").textContent = Math.round(M.fair_pct * 100) + "%";
+  $("m-samples").textContent = M.league_draft_samples + " picks" + (M.league_drafts.length ? " (" + M.league_drafts.join(", ") + " rookie drafts)" : "");
+  $("m-class").textContent = M.class_depth_sizes.join(" + ") + " players";
+  const n2 = eff([5000, 5000]);
+  $("m-ex").textContent = fmt(n2);
+  let cov = `${D.players.length.toLocaleString()} players valued.`;
+  if (L) {
+    cov += ` ${L.name}: ${L.n_rostered} rostered players — ${L.n_matched_direct} matched by Sleeper id` + (L.n_matched_name ? `, ${L.n_matched_name} by name` : "") +
+      (L.unmatched.length ? `, <strong>${L.unmatched.length} not in the model</strong> (given the floor value ${fmt(M.floor_value)}: ${L.unmatched.map(u => esc(u.name)).join(", ")})` : ", none unmatched") + ".";
+    if (L.source !== "live") cov += " (league data from cache)";
+  }
+  $("coverage").innerHTML = cov;
+}
+
+function renderAll() {
+  const q = fold($("qall").value.trim());
+  const rows = D.players.filter(p => !q || fold(p.n).includes(q)).slice(0, q ? 200 : 700).map(p => `<tr><td class="rank">${p.r || "—"}</td><td class="name">${esc(p.n)}${p.u ? ' <span class="tc-sub">(floor)</span>' : ""}</td><td class="team">${esc(p.p || "—")}</td><td class="team">${p.a ? Math.floor(p.a) : "—"}</td><td>${esc(p.o ? teamName(p.o) : "—")}</td><td class="score">${fmt(p.v)}</td></tr>`).join("");
+  $("allp").innerHTML = `<table><thead><tr><th>#</th><th>Player</th><th>Pos</th><th>Age</th><th>League team</th><th style="text-align:right">Value</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+async function boot() {
+  try { D = window.TRADE_DATA || await (await fetch("assets/trade_data.json", { cache: "no-cache" })).json(); }
+  catch (e) { $("status").textContent = "Could not load trade data: " + e; return; }
+  M = D.method;
+  if (D.league) D.league.teams.forEach(t => teamById[t.roster_id] = t);
+  index();
+  const opts = `<option value="any">Any players (whole model)</option>` + (D.league ? D.league.teams.map(t => `<option value="${esc(t.roster_id)}">${esc(t.name)} (${esc(t.owner)})</option>`).join("") : "");
+  ["A", "B"].forEach(side => {
+    $("s" + side).innerHTML = opts;
+    $("s" + side).addEventListener("change", e => setTeam(side, e.target.value));
+    $("q" + side).addEventListener("input", () => renderResults(side));
+    $("q" + side).addEventListener("focus", () => renderResults(side));
+  });
+  if (D.league) {
+    $("steam").innerHTML = `<option value="all">All teams</option>` + D.league.teams.map(t => `<option value="${esc(t.roster_id)}">${esc(t.name)} (${esc(t.owner)})</option>`).join("");
+    $("leaguename").textContent = D.league.name;
+    const t = D.league.teams;
+    setTeam("A", t[0].roster_id); setTeam("B", t[t.length - 1].roster_id);
+  }
+  $("steam").addEventListener("change", renderSuggestions);
+  $("qall").addEventListener("input", renderAll);
+  $("status").textContent = "Values as of " + D.generated_at.slice(0, 10) + ".";
+  // Preload the first suggested trade so the verdict panel shows an example.
+  const first = D.league ? (D.suggestions[D.league.teams[0].roster_id] || [])[0] : null;
+  if (first) loadIdea(first, true);
+  $("clear").addEventListener("click", () => { S.A.items = []; S.B.items = []; render(); });
+  render(); renderSuggestions(); renderPicks(); renderMethod(); renderAll();
+}
+boot();
+})();
+</script>"""
+
+
+def _build_trade_page(latest_ts, league_format: str) -> str:
+    body = _TRADE_CSS + """<div class="container">
+
+<h2 id="calc">Dynasty <span class="accent">Trade Calculator</span></h2>
+<p class="lede">Every player in the model gets a trade value from the composite
+score; draft picks get a value from what that slot has actually produced. Pick
+two teams from <strong id="leaguename">the league</strong> (or <em>Any
+players</em>), add players and picks to each side, and see who wins — plus
+what to add to even it out.</p>
+<div id="status" class="tc-sub" style="margin-bottom:10px">Loading…</div>
+
+<div class="tc-grid">
+  <div class="card tc-side">
+    <h3 id="hA">Side A sends</h3>
+    <select id="sA" aria-label="Side A team"></select>
+    <input id="qA" type="search" placeholder="Add a player or pick…" autocomplete="off">
+    <div id="rA" class="tc-results"></div>
+    <div id="lA"></div>
+    <div id="tA" class="tc-total"></div>
+  </div>
+  <div class="card tc-side">
+    <h3 id="hB">Side B sends</h3>
+    <select id="sB" aria-label="Side B team"></select>
+    <input id="qB" type="search" placeholder="Add a player or pick…" autocomplete="off">
+    <div id="rB" class="tc-results"></div>
+    <div id="lB"></div>
+    <div id="tB" class="tc-total"></div>
+  </div>
+</div>
+<div id="verdict" class="card"></div>
+<p style="margin-top:-6px"><button id="clear" class="tc-btn ghost" type="button">Clear both sides</button></p>
+
+<h2>Suggested <span class="accent">trades</span></h2>
+<p class="lede">Two or three fair ideas per team (gap ≤ <span id="m-fair">5%</span>), built from each
+team's profile: <strong>contenders</strong> (top third of the league on starter value + record)
+buy veterans with picks and young players, <strong>rebuilders</strong> (bottom third) sell
+players 27+ for picks and players 24 and under, and everyone gets a consolidation idea
+aimed at their thinnest position.</p>
+<div class="controls tc-filter"><select id="steam" aria-label="Filter by team"><option value="all">All teams</option></select></div>
+<div id="sugg"></div>
+
+<h2>Draft pick <span class="accent">values</span></h2>
+<p class="lede">Generic value of an early / mid / late pick in each upcoming draft (12 teams:
+slots 1–4, 5–8, 9–12 of the round), already discounted for future years.</p>
+<div class="tc-scroll" id="picktable"></div>
+<details style="margin-top:14px"><summary><strong>Every pick in the league, with projected slot</strong></summary>
+<div class="tc-scroll" id="leaguepicks" style="margin-top:10px"></div></details>
+<details style="margin-top:10px"><summary><strong>Slot curve — expected score at each rookie pick</strong></summary>
+<div class="tc-scroll" id="curve" style="margin-top:10px"></div></details>
+
+<h2>How the <span class="accent">values work</span></h2>
+<div class="card">
+<p><strong>Player value.</strong> <code>value = 10,000 × (score / top score)<sup><span id="m-exp">2.5</span></sup></code>,
+from the latest composite score. The power makes stars worth much more than depth.
+<span id="coverage"></span> Rostered players with no composite score are matched by name;
+any still missing get a floor value (a 10th-percentile rostered player) so nobody is dropped.</p>
+<p><strong>Consolidation / stud premium.</strong> Sides are compared on
+<code>effective = (Σ value<sup>k</sup>)<sup>1/k</sup></code> with k = <span id="m-k">1.25</span>, not on a plain sum.
+Two 5,000 players add up to <span id="m-ex">—</span> effective, not 10,000, so the side getting
+the single best player needs to add less. One asset is worth exactly its value.</p>
+<p><strong>Draft picks.</strong> A pick is worth the player it turns into. For each rookie pick
+number we average (1) the current model score of the player this league actually took there in
+its own rookie drafts — <span id="m-samples">—</span> — and (2) the k-th best model score in the last two
+NBA rookie classes (<span id="m-class">—</span>). That curve is smoothed, forced to only go down by pick,
+and turned into value with the same formula as players. A team's own pick uses its projected slot
+(worst projected team picks first: starter value blended with record and points for this season;
+roster value alone for later years), averaged over a spread of nearby slots that widens each year
+out, then discounted ×<span id="m-disc">0.85</span> per year after the next draft. Because later
+drafts are less certain, a contender's 2029 1st can be worth more than its 2027 1st (which is
+almost surely late), and a rebuilder's later 1sts are worth less than its next one. Traded picks come from
+Sleeper's <code>traded_picks</code> endpoint.</p>
+<p><strong>Verdict.</strong> Fair ≤ 5% gap, slightly uneven ≤ 12%, uneven ≤ 25%, lopsided beyond.
+The “to even it” list is the single asset from the short side's roster that closes the gap best.</p>
+</div>
+
+<details style="margin-top:10px"><summary><strong>All player values</strong></summary>
+<div class="controls" style="margin-top:10px"><input id="qall" type="search" placeholder="Search players…"></div>
+<div class="tc-scroll" id="allp"></div></details>
+
+</div>
+""" + _TRADE_JS
+    return _page(
+        "Dynasty Basketball Model — Trade Calculator",
+        _site_header("trade", latest_ts, league_format),
+        body,
+    )
+
+
+def write_trade_page(output_dir: str = "dynasty_site", latest_ts=None,
+                     league_format: str = "points_dhk") -> str:
+    out = Path(output_dir) / "trade.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(_build_trade_page(latest_ts, league_format), encoding="utf-8")
+    return str(out)
+
+
 def generate_site(
     output_dir: str = "dynasty_site",
     league_format: str = "points_dhk",
@@ -1692,6 +2028,15 @@ Run the launcher again — make sure the sync step completes successfully.</div>
         (out_root / "league.html").write_text(
             _build_league_page(latest_ts, league_format), encoding="utf-8"
         )
+        # Trade calculator: page shell + model-only trade_data.json. The
+        # headless refresh overwrites the JSON with the Sleeper-league
+        # version (rosters, traded picks, suggestions) after pre-fetch.
+        write_trade_page(str(out_root), latest_ts, league_format)
+        try:
+            from .trade import write_trade_data
+            write_trade_data(str(out_root), league_format=league_format, fetch=False)
+        except Exception as e:  # noqa: BLE001
+            print(f"  WARN: trade data (model-only) failed: {e}")
 
         career_arc_sidecar = _load_career_arc_sidecar()
         for cs, p in rows:

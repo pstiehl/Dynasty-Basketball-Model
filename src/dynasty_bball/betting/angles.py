@@ -16,6 +16,16 @@ DEPLETED (4+ regulars out) — flag only, NOT scored
     the games, appeared in the last 10): 774-698, 52.6% over 13 seasons —
     below the 54% rule. 2020-21 onward 55.6% (n=547), 2013-20 50.8%.
     Shown on the page so it can be tracked; adds 0 points.
+
+WAR LEAP (Phil, Dec 2026) — flag only, NOT scored
+    A player's WAR over his last 5 games is 0.5+ above his own baseline
+    (season-to-date blended with 10 games of last season; 20+ mpg; played the
+    team's last game). WAR = Basketball-Reference's BPM 2.0 -> VORP x 2.7,
+    computed per game (betting/war.py). Backtest 2014-15 .. Dec 2026:
+    any age 51.0% (n=5,877), age <= 23 50.0% (n=2,656), leap AND won 4+ of
+    last 5 49.6% (n=2,873); Dec-Feb no better. Leaps keep only ~18% of the
+    jump over the next 5 games; leap teams' margins match their season average.
+    Shown so the player names are visible; adds 0 points.
 """
 from __future__ import annotations
 
@@ -32,6 +42,7 @@ HOT_MARGIN = 6.0
 KEY_PPG, KEY_MPG = 15.0, 24.0
 STREAK_MIN, STREAK_MAX = 3, 15
 DEPLETED_N = 4
+WAR_LEAP_NOTE = "WAR leap (watch only: 51.0% ATS over 12 seasons, not scored)"
 SCHED = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{t}/schedule"
 SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary"
 TO_ESPN = {"WAS": "wsh", "NOP": "no", "NYK": "ny", "GSW": "gs", "SAS": "sa", "UTA": "utah"}
@@ -147,3 +158,16 @@ def depleted(team: str, players: list[dict], statuses: dict, team_gp: int) -> Op
         return None
     return dict(name="Depleted", team=team, n=len(out), players=[p.get("name") for p in out],
                 note=f"{team} missing {len(out)} regulars (watch list: fade is 52.6% over 13 seasons, not scored)")
+
+
+def war_leap(team: str, leaps: dict) -> Optional[dict]:
+    """leaps: war.current_leaps() output. Flag only (0 points)."""
+    rows = (leaps or {}).get(team) or []
+    if not rows:
+        return None
+    players = []
+    for r in rows[:3]:
+        age = " (%.0f)" % r["age"] if r.get("age") else ""
+        players.append("%s%s %+.2f WAR last 5" % (r["name"], age, r["jump"]))
+    return dict(name="WAR leap", team=team, n=len(rows), players=players,
+                note=f"{team} {WAR_LEAP_NOTE}")

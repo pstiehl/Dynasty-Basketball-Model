@@ -80,6 +80,13 @@
       "status": "rejected"
     },
     {
+      "name": "WAR leap player (Phil)",
+      "detail": "Last-5 WAR +0.5 over own baseline (bbref BPM 2.0 -> WAR, per game), 20+ mpg. Names flagged on page, 0 pts",
+      "pct": 51.0,
+      "n": 5877,
+      "status": "rejected"
+    },
+    {
       "name": "Bet against team missing top-2 scorer",
       "detail": "Market prices stars correctly",
       "pct": 50.7,
@@ -91,6 +98,13 @@
       "detail": "Rest of season",
       "pct": 50.3,
       "n": 1432,
+      "status": "rejected"
+    },
+    {
+      "name": "Young WAR leap (age 23 or under)",
+      "detail": "Same, young players only (the Flagg idea). Dec-Feb 51.4%",
+      "pct": 50.0,
+      "n": 2656,
       "status": "rejected"
     },
     {
@@ -108,10 +122,24 @@
       "status": "rejected"
     },
     {
+      "name": "WAR leap + team hot",
+      "detail": "Leap player and won 4+ of last 5",
+      "pct": 49.6,
+      "n": 2873,
+      "status": "rejected"
+    },
+    {
       "name": "Half-court offense",
       "detail": "Half-court pts/poss, top 20%",
       "pct": 49.5,
       "n": 4045,
+      "status": "rejected"
+    },
+    {
+      "name": "Young WAR leap + team hot",
+      "detail": "Age 23 or under, won 4+ of last 5",
+      "pct": 49.5,
+      "n": 736,
       "status": "rejected"
     },
     {

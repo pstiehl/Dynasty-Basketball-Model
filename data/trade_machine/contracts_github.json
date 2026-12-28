@@ -1,0 +1,4998 @@
+{
+ "as_of": "2026-12-28T16:06:55Z",
+ "sources": {
+  "salary_by_espn_id": "https://raw.githubusercontent.com/ruhickson/nba-sponsorships/HEAD/data/nba_players_2026_27.csv",
+  "bref_mirror": "https://raw.githubusercontent.com/willhatz/willhatzinfovizfinal/HEAD/data/salaries.csv"
+ },
+ "salary_by_espn_id": {
+  "3975": {
+   "name": "Stephen Curry",
+   "salary": 62587158,
+   "team": "GSW"
+  },
+  "3112335": {
+   "name": "Nikola Jokic",
+   "salary": 59033114,
+   "team": "DEN"
+  },
+  "6583": {
+   "name": "Anthony Davis",
+   "salary": 58456566,
+   "team": "WAS"
+  },
+  "3032977": {
+   "name": "Giannis Antetokounmpo",
+   "salary": 58456566,
+   "team": "MIA"
+  },
+  "4065648": {
+   "name": "Jayson Tatum",
+   "salary": 58456566,
+   "team": "BOS"
+  },
+  "3059318": {
+   "name": "Joel Embiid",
+   "salary": 58100000,
+   "team": "PHI"
+  },
+  "3136195": {
+   "name": "Karl-Anthony Towns",
+   "salary": 57078728,
+   "team": "NYK"
+  },
+  "3136193": {
+   "name": "Devin Booker",
+   "salary": 57078728,
+   "team": "PHX"
+  },
+  "3917376": {
+   "name": "Jaylen Brown",
+   "salary": 57078728,
+   "team": "PHI"
+  },
+  "6430": {
+   "name": "Jimmy Butler III",
+   "salary": 56832773,
+   "team": "GSW"
+  },
+  "4251": {
+   "name": "Paul George",
+   "salary": 54126380,
+   "team": "BOS"
+  },
+  "6450": {
+   "name": "Kawhi Leonard",
+   "salary": 50300000,
+   "team": "TOR"
+  },
+  "3936299": {
+   "name": "Jamal Murray",
+   "salary": 50105628,
+   "team": "DEN"
+  },
+  "3908809": {
+   "name": "Donovan Mitchell",
+   "salary": 50105628,
+   "team": "CLE"
+  },
+  "4432166": {
+   "name": "Cade Cunningham",
+   "salary": 50105628,
+   "team": "DET"
+  },
+  "4432158": {
+   "name": "Evan Mobley",
+   "salary": 50105628,
+   "team": "CLE"
+  },
+  "3945274": {
+   "name": "Luka Doncic",
+   "salary": 49800000,
+   "team": "LAL"
+  },
+  "4066259": {
+   "name": "De'Aaron Fox",
+   "salary": 49800000,
+   "team": "SAS"
+  },
+  "4066261": {
+   "name": "Bam Adebayo",
+   "salary": 49800000,
+   "team": "MIA"
+  },
+  "4277905": {
+   "name": "Trae Young",
+   "salary": 49488300,
+   "team": "WAS"
+  },
+  "4277961": {
+   "name": "Jaren Jackson Jr.",
+   "salary": 49000000,
+   "team": "UTA"
+  },
+  "3064440": {
+   "name": "Zach LaVine",
+   "salary": 48967380,
+   "team": "SAC"
+  },
+  "3149673": {
+   "name": "Pascal Siakam",
+   "salary": 48924624,
+   "team": "IND"
+  },
+  "4594268": {
+   "name": "Anthony Edwards",
+   "salary": 48924624,
+   "team": "MIN"
+  },
+  "4396993": {
+   "name": "Tyrese Haliburton",
+   "salary": 48924624,
+   "team": "IND"
+  },
+  "4066336": {
+   "name": "Lauri Markkanen",
+   "salary": 46113154,
+   "team": "UTA"
+  },
+  "3155942": {
+   "name": "Domantas Sabonis",
+   "salary": 45472000,
+   "team": "SAC"
+  },
+  "3202": {
+   "name": "Kevin Durant",
+   "salary": 43902439,
+   "team": "HOU"
+  },
+  "3934719": {
+   "name": "OG Anunoby",
+   "salary": 42500000,
+   "team": "NYK"
+  },
+  "4395628": {
+   "name": "Zion Williamson",
+   "salary": 42166510,
+   "team": "NOP"
+  },
+  "4279888": {
+   "name": "Ja Morant",
+   "salary": 42166510,
+   "team": "POR"
+  },
+  "4396907": {
+   "name": "Darius Garland",
+   "salary": 42166510,
+   "team": "LAC"
+  },
+  "4433134": {
+   "name": "Scottie Barnes",
+   "salary": 41754690,
+   "team": "TOR"
+  },
+  "4566434": {
+   "name": "Franz Wagner",
+   "salary": 41754690,
+   "team": "ORL"
+  },
+  "4432573": {
+   "name": "Paolo Banchero",
+   "salary": 41500000,
+   "team": "ORL"
+  },
+  "4433255": {
+   "name": "Chet Holmgren",
+   "salary": 41500000,
+   "team": "OKC"
+  },
+  "4593803": {
+   "name": "Jalen Williams",
+   "salary": 41500000,
+   "team": "OKC"
+  },
+  "4066457": {
+   "name": "Austin Reaves",
+   "salary": 41240250,
+   "team": "LAL"
+  },
+  "4278073": {
+   "name": "Shai Gilgeous-Alexander",
+   "salary": 40806150,
+   "team": "OKC"
+  },
+  "4278104": {
+   "name": "Michael Porter Jr.",
+   "salary": 40806150,
+   "team": "BKN"
+  },
+  "4432816": {
+   "name": "LaMelo Ball",
+   "salary": 40770520,
+   "team": "MIN"
+  },
+  "4431678": {
+   "name": "Tyrese Maxey",
+   "salary": 40770520,
+   "team": "PHI"
+  },
+  "4433621": {
+   "name": "Jalen Duren",
+   "salary": 40160643,
+   "team": "DET"
+  },
+  "3913176": {
+   "name": "Brandon Ingram",
+   "salary": 40000000,
+   "team": "LAC"
+  },
+  "6442": {
+   "name": "Kyrie Irving",
+   "salary": 39491282,
+   "team": "DAL"
+  },
+  "4066320": {
+   "name": "Desmond Bane",
+   "salary": 39446090,
+   "team": "ORL"
+  },
+  "3934672": {
+   "name": "Jalen Brunson",
+   "salary": 37739521,
+   "team": "NYK"
+  },
+  "3032976": {
+   "name": "Rudy Gobert",
+   "salary": 36500000,
+   "team": "MIN"
+  },
+  "4437244": {
+   "name": "Jalen Green",
+   "salary": 36251166,
+   "team": "PHX"
+  },
+  "6606": {
+   "name": "Damian Lillard",
+   "salary": 35915403,
+   "team": "POR"
+  },
+  "4871144": {
+   "name": "Alperen Sengun",
+   "salary": 35642202,
+   "team": "HOU"
+  },
+  "3995": {
+   "name": "Jrue Holiday",
+   "salary": 34800000,
+   "team": "POR"
+  },
+  "2991070": {
+   "name": "Jerami Grant",
+   "salary": 34206898,
+   "team": "MEM"
+  },
+  "4277956": {
+   "name": "Jordan Poole",
+   "salary": 34044642,
+   "team": "NOP"
+  },
+  "3064290": {
+   "name": "Aaron Gordon",
+   "salary": 33658037,
+   "team": "DEN"
+  },
+  "3147657": {
+   "name": "Mikal Bridges",
+   "salary": 33482145,
+   "team": "NYK"
+  },
+  "3064514": {
+   "name": "Julius Randle",
+   "salary": 33333334,
+   "team": "BKN"
+  },
+  "4395725": {
+   "name": "Tyler Herro",
+   "salary": 33000000,
+   "team": "MIL"
+  },
+  "3907497": {
+   "name": "Dejounte Murray",
+   "salary": 32785071,
+   "team": "NOP"
+  },
+  "4395724": {
+   "name": "Immanuel Quickley",
+   "salary": 32500000,
+   "team": "TOR"
+  },
+  "4432165": {
+   "name": "Jalen Suggs",
+   "salary": 32400000,
+   "team": "ORL"
+  },
+  "3992": {
+   "name": "James Harden",
+   "salary": 30647619,
+   "team": "CLE"
+  },
+  "3078576": {
+   "name": "Derrick White",
+   "salary": 30348000,
+   "team": "BOS"
+  },
+  "4433136": {
+   "name": "Walker Kessler",
+   "salary": 30232558,
+   "team": "LAL"
+  },
+  "3059319": {
+   "name": "Andrew Wiggins",
+   "salary": 30169644,
+   "team": "MIA"
+  },
+  "4701230": {
+   "name": "Jalen Johnson",
+   "salary": 30000000,
+   "team": "ATL"
+  },
+  "4395625": {
+   "name": "RJ Barrett",
+   "salary": 29616071,
+   "team": "TOR"
+  },
+  "4066328": {
+   "name": "Jarrett Allen",
+   "salary": 28000000,
+   "team": "CLE"
+  },
+  "6589": {
+   "name": "Draymond Green",
+   "salary": 27678571,
+   "team": "GSW"
+  },
+  "4395630": {
+   "name": "Devin Vassell",
+   "salary": 27000000,
+   "team": "SAS"
+  },
+  "4397688": {
+   "name": "Trey Murphy III",
+   "salary": 27000000,
+   "team": "NOP"
+  },
+  "3133628": {
+   "name": "Myles Turner",
+   "salary": 26584164,
+   "team": "MIL"
+  },
+  "4431671": {
+   "name": "Jaden McDaniels",
+   "salary": 26200001,
+   "team": "MIN"
+  },
+  "6580": {
+   "name": "Bradley Beal",
+   "salary": 25807810,
+   "team": "LAC"
+  },
+  "2991230": {
+   "name": "Fred VanVleet",
+   "salary": 25000000,
+   "team": "HOU"
+  },
+  "4871145": {
+   "name": "Josh Giddey",
+   "salary": 25000000,
+   "team": "CHI"
+  },
+  "4869342": {
+   "name": "Dyson Daniels",
+   "salary": 25000000,
+   "team": "ATL"
+  },
+  "4065732": {
+   "name": "De'Andre Hunter",
+   "salary": 24910714,
+   "team": "SAC"
+  },
+  "4594327": {
+   "name": "Keegan Murray",
+   "salary": 24137936,
+   "team": "SAC"
+  },
+  "4432639": {
+   "name": "Jabari Smith Jr.",
+   "salary": 23643411,
+   "team": "HOU"
+  },
+  "4396971": {
+   "name": "Naz Reid",
+   "salary": 23275862,
+   "team": "CHA"
+  },
+  "4222252": {
+   "name": "Isaiah Hartenstein",
+   "salary": 23148148,
+   "team": "OKC"
+  },
+  "4278067": {
+   "name": "Nic Claxton",
+   "salary": 23147727,
+   "team": "CHI"
+  },
+  "3138196": {
+   "name": "Cameron Johnson",
+   "salary": 23062500,
+   "team": "DEN"
+  },
+  "4395651": {
+   "name": "Coby White",
+   "salary": 22839506,
+   "team": "CHA"
+  },
+  "4066383": {
+   "name": "Miles Bridges",
+   "salary": 22826087,
+   "team": "PHX"
+  },
+  "4431767": {
+   "name": "Christian Braun",
+   "salary": 21551726,
+   "team": "DEN"
+  },
+  "2595516": {
+   "name": "Norman Powell",
+   "salary": 21500000,
+   "team": "CHI"
+  },
+  "2490149": {
+   "name": "CJ McCollum",
+   "salary": 21000000,
+   "team": "ATL"
+  },
+  "3062679": {
+   "name": "Josh Hart",
+   "salary": 20923760,
+   "team": "NYK"
+  },
+  "4576087": {
+   "name": "Peyton Watson",
+   "salary": 20465116,
+   "team": "CLE"
+  },
+  "3134907": {
+   "name": "Kyle Kuzma",
+   "salary": 20345152,
+   "team": "MIL"
+  },
+  "4017837": {
+   "name": "Ivica Zubac",
+   "salary": 20342140,
+   "team": "IND"
+  },
+  "2581018": {
+   "name": "Kentavious Caldwell-Pope",
+   "salary": 20194392,
+   "team": "PHI"
+  },
+  "4066262": {
+   "name": "Malik Monk",
+   "salary": 20190035,
+   "team": "SAC"
+  },
+  "4914336": {
+   "name": "Shaedon Sharpe",
+   "salary": 20089287,
+   "team": "POR"
+  },
+  "3155526": {
+   "name": "Dillon Brooks",
+   "salary": 19992727,
+   "team": "PHX"
+  },
+  "4278078": {
+   "name": "P.J. Washington",
+   "salary": 19813044,
+   "team": "DAL"
+  },
+  "2991350": {
+   "name": "Alex Caruso",
+   "salary": 19550160,
+   "team": "OKC"
+  },
+  "4395712": {
+   "name": "Andrew Nembhard",
+   "salary": 19550160,
+   "team": "IND"
+  },
+  "3102531": {
+   "name": "Kristaps Porzingis",
+   "salary": 19512195,
+   "team": "GSW"
+  },
+  "3134908": {
+   "name": "Jakob Poeltl",
+   "salary": 19500000,
+   "team": "TOR"
+  },
+  "4397002": {
+   "name": "Ayo Dosunmu",
+   "salary": 19310345,
+   "team": "MIN"
+  },
+  "4397020": {
+   "name": "Luguentz Dort",
+   "salary": 18222222,
+   "team": "ATL"
+  },
+  "3135045": {
+   "name": "Grayson Allen",
+   "salary": 18125000,
+   "team": "CHA"
+  },
+  "4277847": {
+   "name": "Wendell Carter Jr.",
+   "salary": 18102000,
+   "team": "ORL"
+  },
+  "4431736": {
+   "name": "Toumani Camara",
+   "salary": 18080358,
+   "team": "POR"
+  },
+  "4431687": {
+   "name": "Patrick Williams",
+   "salary": 18000000,
+   "team": "CHI"
+  },
+  "4395723": {
+   "name": "Keldon Johnson",
+   "salary": 17500000,
+   "team": "SAS"
+  },
+  "4278049": {
+   "name": "Daniel Gafford",
+   "salary": 17263584,
+   "team": "DAL"
+  },
+  "4593125": {
+   "name": "Santi Aldama",
+   "salary": 17007043,
+   "team": "DAL"
+  },
+  "3908845": {
+   "name": "John Collins",
+   "salary": 17000000,
+   "team": "DET"
+  },
+  "5104157": {
+   "name": "Victor Wembanyama",
+   "salary": 16868246,
+   "team": "SAS"
+  },
+  "4065778": {
+   "name": "Max Strus",
+   "salary": 16660836,
+   "team": "LAC"
+  },
+  "4997528": {
+   "name": "Nikola Jovic",
+   "salary": 16200000,
+   "team": "MIA"
+  },
+  "4431680": {
+   "name": "Onyeka Okongwu",
+   "salary": 16120000,
+   "team": "ATL"
+  },
+  "3157465": {
+   "name": "Duncan Robinson",
+   "salary": 15992957,
+   "team": "DET"
+  },
+  "3907823": {
+   "name": "Terance Mann",
+   "salary": 15500000,
+   "team": "BKN"
+  },
+  "4277843": {
+   "name": "Gary Trent Jr.",
+   "salary": 15200000,
+   "team": "MIL"
+  },
+  "4433287": {
+   "name": "Brandon Miller",
+   "salary": 15104626,
+   "team": "CHA"
+  },
+  "6440": {
+   "name": "Tobias Harris",
+   "salary": 15044000,
+   "team": "SAS"
+  },
+  "4351852": {
+   "name": "Mitchell Robinson",
+   "salary": 15044000,
+   "team": "BOS"
+  },
+  "4278355": {
+   "name": "Obi Toppin",
+   "salary": 15000000,
+   "team": "IND"
+  },
+  "4432810": {
+   "name": "Isaiah Stewart",
+   "salary": 15000000,
+   "team": "MEM"
+  },
+  "4277813": {
+   "name": "Herbert Jones",
+   "salary": 14898786,
+   "team": "NOP"
+  },
+  "3032979": {
+   "name": "Dennis Schroder",
+   "salary": 14809200,
+   "team": "CHA"
+  },
+  "2991043": {
+   "name": "Caris LeVert",
+   "salary": 14809200,
+   "team": "MIL"
+  },
+  "5142718": {
+   "name": "AJ Dybantsa",
+   "salary": 14748000,
+   "team": "WAS"
+  },
+  "4432811": {
+   "name": "Josh Green",
+   "salary": 14679012,
+   "team": "UTA"
+  },
+  "3064482": {
+   "name": "Bobby Portis",
+   "salary": 14521414,
+   "team": "MIA"
+  },
+  "5041939": {
+   "name": "Cooper Flagg",
+   "salary": 14517480,
+   "team": "DAL"
+  },
+  "4278039": {
+   "name": "Nickeil Alexander-Walker",
+   "salary": 14403710,
+   "team": "ATL"
+  },
+  "4066218": {
+   "name": "Grant Williams",
+   "salary": 14265750,
+   "team": "CHA"
+  },
+  "3146557": {
+   "name": "Jock Landale",
+   "salary": 14100000,
+   "team": "ATL"
+  },
+  "4433192": {
+   "name": "Tari Eason",
+   "salary": 14051724,
+   "team": "HOU"
+  },
+  "4066648": {
+   "name": "Rui Hachimura",
+   "salary": 14000000,
+   "team": "LAC"
+  },
+  "4280151": {
+   "name": "Corey Kispert",
+   "salary": 13975000,
+   "team": "ATL"
+  },
+  "4066211": {
+   "name": "Robert Williams III",
+   "salary": 13968254,
+   "team": "POR"
+  },
+  "4397014": {
+   "name": "Quentin Grimes",
+   "salary": 13953489,
+   "team": "LAL"
+  },
+  "4592479": {
+   "name": "Julian Champagnie",
+   "salary": 13888889,
+   "team": "SAS"
+  },
+  "5211175": {
+   "name": "Zaccharie Risacher",
+   "salary": 13826040,
+   "team": "DAL"
+  },
+  "4683678": {
+   "name": "Scoot Henderson",
+   "salary": 13585523,
+   "team": "POR"
+  },
+  "2578185": {
+   "name": "Dorian Finney-Smith",
+   "salary": 13335000,
+   "team": "ATL"
+  },
+  "6475": {
+   "name": "Klay Thompson",
+   "salary": 13260317,
+   "team": "MIA"
+  },
+  "5041955": {
+   "name": "Darryn Peterson",
+   "salary": 13195320,
+   "team": "UTA"
+  },
+  "4683021": {
+   "name": "Deni Avdija",
+   "salary": 13125000,
+   "team": "POR"
+  },
+  "2991235": {
+   "name": "Steven Adams",
+   "salary": 13000000,
+   "team": "HOU"
+  },
+  "4278580": {
+   "name": "Sandro Mamukelashvili",
+   "salary": 13000000,
+   "team": "LAL"
+  },
+  "5037871": {
+   "name": "Dylan Harper",
+   "salary": 12989040,
+   "team": "SAS"
+  },
+  "3934673": {
+   "name": "Donte DiVincenzo",
+   "salary": 12535000,
+   "team": "MIN"
+  },
+  "4432171": {
+   "name": "Moses Moody",
+   "salary": 12500000,
+   "team": "GSW"
+  },
+  "4278077": {
+   "name": "Jarred Vanderbilt",
+   "salary": 12428571,
+   "team": "LAL"
+  },
+  "4278053": {
+   "name": "Davion Mitchell",
+   "salary": 12400000,
+   "team": "MIA"
+  },
+  "5160992": {
+   "name": "Alex Sarr",
+   "salary": 12370680,
+   "team": "WAS"
+  },
+  "4684740": {
+   "name": "Amen Thompson",
+   "salary": 12258609,
+   "team": "HOU"
+  },
+  "5041935": {
+   "name": "Cameron Boozer",
+   "salary": 11849760,
+   "team": "MEM"
+  },
+  "4432822": {
+   "name": "Isaac Okoro",
+   "salary": 11814814,
+   "team": "CHI"
+  },
+  "4701232": {
+   "name": "Mark Williams",
+   "salary": 11728395,
+   "team": "PHX"
+  },
+  "5124612": {
+   "name": "VJ Edgecombe",
+   "salary": 11663880,
+   "team": "PHI"
+  },
+  "4395702": {
+   "name": "Isaiah Joe",
+   "salary": 11323006,
+   "team": "DET"
+  },
+  "4684742": {
+   "name": "Ausar Thompson",
+   "salary": 11117925,
+   "team": "DET"
+  },
+  "4711272": {
+   "name": "Reed Sheppard",
+   "salary": 11108880,
+   "team": "HOU"
+  },
+  "2530530": {
+   "name": "T.J. McConnell",
+   "salary": 11000000,
+   "team": "IND"
+  },
+  "4396909": {
+   "name": "Aaron Nesmith",
+   "salary": 11000000,
+   "team": "IND"
+  },
+  "2583632": {
+   "name": "Royce O'Neale",
+   "salary": 10875000,
+   "team": "CHA"
+  },
+  "4065804": {
+   "name": "Sam Hauser",
+   "salary": 10848215,
+   "team": "BOS"
+  },
+  "4278585": {
+   "name": "Collin Gillespie",
+   "salary": 10714286,
+   "team": "PHX"
+  },
+  "5095151": {
+   "name": "Caleb Wilson",
+   "salary": 10683720,
+   "team": "CHI"
+  },
+  "3102530": {
+   "name": "Jusuf Nurkic",
+   "salary": 10576923,
+   "team": "UTA"
+  },
+  "5061575": {
+   "name": "Kon Knueppel",
+   "salary": 10516560,
+   "team": "CHA"
+  },
+  "3936099": {
+   "name": "Derrick Jones Jr.",
+   "salary": 10476190,
+   "team": "LAC"
+  },
+  "3064560": {
+   "name": "Luke Kornet",
+   "salary": 10450000,
+   "team": "SAS"
+  },
+  "4065654": {
+   "name": "Jonathan Isaac",
+   "salary": 10449421,
+   "team": "ORL"
+  },
+  "4712849": {
+   "name": "Anthony Black",
+   "salary": 10106316,
+   "team": "ORL"
+  },
+  "4397475": {
+   "name": "AJ Green",
+   "salary": 10044644,
+   "team": "MIL"
+  },
+  "4845367": {
+   "name": "Stephon Castle",
+   "salary": 10015920,
+   "team": "SAS"
+  },
+  "3138160": {
+   "name": "Caleb Martin",
+   "salary": 10001493,
+   "team": "DAL"
+  },
+  "4432194": {
+   "name": "Day'Ron Sharpe",
+   "salary": 10000000,
+   "team": "BKN"
+  },
+  "5254165": {
+   "name": "Keaton Wagler",
+   "salary": 9674760,
+   "team": "LAC"
+  },
+  "2990984": {
+   "name": "Buddy Hield",
+   "salary": 9658536,
+   "team": "CHI"
+  },
+  "4873138": {
+   "name": "Ace Bailey",
+   "salary": 9523080,
+   "team": "UTA"
+  },
+  "4397189": {
+   "name": "Jalen Smith",
+   "salary": 9428571,
+   "team": "CHI"
+  },
+  "4278594": {
+   "name": "Naji Marshall",
+   "salary": 9428571,
+   "team": "DAL"
+  },
+  "4277811": {
+   "name": "Collin Sexton",
+   "salary": 9366000,
+   "team": "LAL"
+  },
+  "3150844": {
+   "name": "Moritz Wagner",
+   "salary": 9268293,
+   "team": "BKN"
+  },
+  "5104155": {
+   "name": "Bilal Coulibaly",
+   "salary": 9240012,
+   "team": "WAS"
+  },
+  "4397183": {
+   "name": "Aaron Wiggins",
+   "salary": 9224300,
+   "team": "ATL"
+  },
+  "4065733": {
+   "name": "Ty Jerome",
+   "salary": 9220050,
+   "team": "MEM"
+  },
+  "3448": {
+   "name": "Brook Lopez",
+   "salary": 9187500,
+   "team": "LAC"
+  },
+  "4066757": {
+   "name": "Sam Merrill",
+   "salary": 9160715,
+   "team": "CLE"
+  },
+  "4683771": {
+   "name": "Ronald Holland II",
+   "salary": 9069600,
+   "team": "DET"
+  },
+  "3912848": {
+   "name": "Dean Wade",
+   "salary": 9000000,
+   "team": "PHI"
+  },
+  "5101761": {
+   "name": "Mikel Brown Jr.",
+   "salary": 8787000,
+   "team": "BKN"
+  },
+  "4702177": {
+   "name": "Keon Ellis",
+   "salary": 8780488,
+   "team": "BKN"
+  },
+  "5238230": {
+   "name": "Tre Johnson",
+   "salary": 8649600,
+   "team": "WAS"
+  },
+  "5106060": {
+   "name": "Jarace Walker",
+   "salary": 8478542,
+   "team": "IND"
+  },
+  "4066372": {
+   "name": "Kevin Huerter",
+   "salary": 8333333,
+   "team": "DET"
+  },
+  "4066650": {
+   "name": "Zach Collins",
+   "salary": 8292683,
+   "team": "CHI"
+  },
+  "4432582": {
+   "name": "Max Christie",
+   "salary": 8285714,
+   "team": "DAL"
+  },
+  "4593016": {
+   "name": "Quinten Post",
+   "salary": 8285714,
+   "team": "MEM"
+  },
+  "5211176": {
+   "name": "Tidjane Salaun",
+   "salary": 8237880,
+   "team": "CHA"
+  },
+  "4278129": {
+   "name": "Deandre Ayton",
+   "salary": 8104000,
+   "team": "WAS"
+  },
+  "3133603": {
+   "name": "Kelly Oubre Jr.",
+   "salary": 8050000,
+   "team": "IND"
+  },
+  "5142620": {
+   "name": "Darius Acuff Jr.",
+   "salary": 8021640,
+   "team": "SAC"
+  },
+  "6578": {
+   "name": "Harrison Barnes",
+   "salary": 8000000,
+   "team": "SAS"
+  },
+  "4395626": {
+   "name": "Tre Jones",
+   "salary": 8000000,
+   "team": "CHI"
+  },
+  "4432819": {
+   "name": "Tre Mann",
+   "salary": 8000000,
+   "team": "WAS"
+  },
+  "5144091": {
+   "name": "Jeremiah Fears",
+   "salary": 7896240,
+   "team": "NOP"
+  },
+  "4684806": {
+   "name": "Taylor Hendricks",
+   "salary": 7805900,
+   "team": "MEM"
+  },
+  "4683634": {
+   "name": "Bennedict Mathurin",
+   "salary": 7804878,
+   "team": "NOP"
+  },
+  "4432823": {
+   "name": "Jaylin Williams",
+   "salary": 7774648,
+   "team": "OKC"
+  },
+  "4066354": {
+   "name": "Payton Pritchard",
+   "salary": 7767857,
+   "team": "BOS"
+  },
+  "4348700": {
+   "name": "Goga Bitadze",
+   "salary": 7608696,
+   "team": "ORL"
+  },
+  "5105565": {
+   "name": "Donovan Clingan",
+   "salary": 7519920,
+   "team": "POR"
+  },
+  "4431690": {
+   "name": "Zeke Nnaji",
+   "salary": 7466667,
+   "team": "DEN"
+  },
+  "4683692": {
+   "name": "Cason Wallace",
+   "salary": 7420806,
+   "team": "OKC"
+  },
+  "5149077": {
+   "name": "Kingston Flemings",
+   "salary": 7348680,
+   "team": "ATL"
+  },
+  "4683688": {
+   "name": "Dereck Lively II",
+   "salary": 7239131,
+   "team": "DAL"
+  },
+  "5175643": {
+   "name": "Egor Demin",
+   "salary": 7233720,
+   "team": "BKN"
+  },
+  "5106258": {
+   "name": "Gradey Dick",
+   "salary": 7131511,
+   "team": "LAC"
+  },
+  "3102529": {
+   "name": "Clint Capela",
+   "salary": 7035000,
+   "team": "HOU"
+  },
+  "4683750": {
+   "name": "Jordan Hawkins",
+   "salary": 7021895,
+   "team": "CHI"
+  },
+  "4432170": {
+   "name": "Isaiah Jackson",
+   "salary": 7000000,
+   "team": "LAC"
+  },
+  "3213": {
+   "name": "Al Horford",
+   "salary": 6822000,
+   "team": "GSW"
+  },
+  "4873153": {
+   "name": "Morez Johnson Jr.",
+   "salary": 6754800,
+   "team": "DAL"
+  },
+  "5093267": {
+   "name": "Collin Murray-Boyles",
+   "salary": 6649560,
+   "team": "TOR"
+  },
+  "4433627": {
+   "name": "Keyonte George",
+   "salary": 6563925,
+   "team": "UTA"
+  },
+  "2528210": {
+   "name": "Tim Hardaway Jr.",
+   "salary": 6500000,
+   "team": "MIA"
+  },
+  "4397136": {
+   "name": "Saddiq Bey",
+   "salary": 6440678,
+   "team": "NOP"
+  },
+  "5082206": {
+   "name": "Brayden Burries",
+   "salary": 6417360,
+   "team": "MIL"
+  },
+  "4600663": {
+   "name": "Zach Edey",
+   "salary": 6332760,
+   "team": "MEM"
+  },
+  "5203685": {
+   "name": "Khaman Maluach",
+   "salary": 6316680,
+   "team": "PHX"
+  },
+  "5175737": {
+   "name": "Yaxel Lendeborg",
+   "salary": 6096240,
+   "team": "GSW"
+  },
+  "2990992": {
+   "name": "Marcus Smart",
+   "salary": 6064000,
+   "team": "HOU"
+  },
+  "3913174": {
+   "name": "Luke Kennard",
+   "salary": 6064000,
+   "team": "PHX"
+  },
+  "4433247": {
+   "name": "Jonathan Kuminga",
+   "salary": 6064000,
+   "team": "MIN"
+  },
+  "4895758": {
+   "name": "Cody Williams",
+   "salary": 6015600,
+   "team": "MIN"
+  },
+  "4903027": {
+   "name": "Cedric Coward",
+   "salary": 6001080,
+   "team": "MEM"
+  },
+  "4351851": {
+   "name": "Anfernee Simons",
+   "salary": 6000000,
+   "team": "PHI"
+  },
+  "4065663": {
+   "name": "Josh Okogie",
+   "salary": 6000000,
+   "team": "UTA"
+  },
+  "4397077": {
+   "name": "Jaxson Hayes",
+   "salary": 6000000,
+   "team": "UTA"
+  },
+  "4592691": {
+   "name": "Jake LaRavia",
+   "salary": 6000000,
+   "team": "LAL"
+  },
+  "4868423": {
+   "name": "Jaden Hardy",
+   "salary": 6000000,
+   "team": "LAL"
+  },
+  "4592427": {
+   "name": "Spencer Jones",
+   "salary": 6000000,
+   "team": "DEN"
+  },
+  "4432848": {
+   "name": "Jaime Jaquez Jr.",
+   "salary": 5939141,
+   "team": "MIL"
+  },
+  "4278402": {
+   "name": "Jordan Goodwin",
+   "salary": 5864198,
+   "team": "PHX"
+  },
+  "5174983": {
+   "name": "Aday Mara",
+   "salary": 5791680,
+   "team": "OKC"
+  },
+  "4997526": {
+   "name": "Ousmane Dieng",
+   "salary": 5750000,
+   "team": "MIL"
+  },
+  "4711294": {
+   "name": "Matas Buzelis",
+   "salary": 5715360,
+   "team": "CHI"
+  },
+  "5242496": {
+   "name": "Noa Essengue",
+   "salary": 5701200,
+   "team": "CHI"
+  },
+  "2991139": {
+   "name": "Kris Dunn",
+   "salary": 5684800,
+   "team": "LAC"
+  },
+  "4709138": {
+   "name": "Brandin Podziemski",
+   "salary": 5679459,
+   "team": "GSW"
+  },
+  "4278562": {
+   "name": "Paul Reed",
+   "salary": 5602689,
+   "team": "DET"
+  },
+  "6609": {
+   "name": "Khris Middleton",
+   "salary": 5591122,
+   "team": "WAS"
+  },
+  "5164559": {
+   "name": "Nate Ament",
+   "salary": 5502000,
+   "team": "MIL"
+  },
+  "4066436": {
+   "name": "De'Anthony Melton",
+   "salary": 5477000,
+   "team": "GSW"
+  },
+  "4431679": {
+   "name": "Precious Achiuwa",
+   "salary": 5477000,
+   "team": "SAC"
+  },
+  "5159925": {
+   "name": "Nikola Topic",
+   "salary": 5429760,
+   "team": "OKC"
+  },
+  "4869780": {
+   "name": "Derik Queen",
+   "salary": 5416080,
+   "team": "NOP"
+  },
+  "4712896": {
+   "name": "Noah Clowney",
+   "salary": 5414034,
+   "team": "BKN"
+  },
+  "3914044": {
+   "name": "Landry Shamet",
+   "salary": 5357143,
+   "team": "NYK"
+  },
+  "4594326": {
+   "name": "Kris Murray",
+   "salary": 5315004,
+   "team": "MEM"
+  },
+  "4396818": {
+   "name": "Jordan Miller",
+   "salary": 5300000,
+   "team": "LAC"
+  },
+  "5281370": {
+   "name": "Hannes Steinbach",
+   "salary": 5227200,
+   "team": "CHA"
+  },
+  "4432107": {
+   "name": "Marcus Sasser",
+   "salary": 5198983,
+   "team": "DAL"
+  },
+  "4433188": {
+   "name": "Devin Carter",
+   "salary": 5158080,
+   "team": "BOS"
+  },
+  "5061568": {
+   "name": "Carter Bryant",
+   "salary": 5145360,
+   "team": "SAS"
+  },
+  "4433076": {
+   "name": "Ben Sheppard",
+   "salary": 5031669,
+   "team": "IND"
+  },
+  "3133626": {
+   "name": "Kenrich Williams",
+   "salary": 5000000,
+   "team": "OKC"
+  },
+  "4848625": {
+   "name": "Dailyn Swain",
+   "salary": 4965480,
+   "team": "CHI"
+  },
+  "4845374": {
+   "name": "Bub Carrington",
+   "salary": 4900560,
+   "team": "WAS"
+  },
+  "5061603": {
+   "name": "Thomas Sorber",
+   "salary": 4887720,
+   "team": "OKC"
+  },
+  "5105839": {
+   "name": "Brice Sensabaugh",
+   "salary": 4862237,
+   "team": "UTA"
+  },
+  "4432181": {
+   "name": "Julian Strawther",
+   "salary": 4826931,
+   "team": "DEN"
+  },
+  "5241364": {
+   "name": "Bennett Stirtz",
+   "salary": 4717320,
+   "team": "OKC"
+  },
+  "5105623": {
+   "name": "Kel'el Ware",
+   "salary": 4654920,
+   "team": "MIL"
+  },
+  "5217746": {
+   "name": "Yang Hansen",
+   "salary": 4643520,
+   "team": "POR"
+  },
+  "4997536": {
+   "name": "Gui Santos",
+   "salary": 4629630,
+   "team": "GSW"
+  },
+  "4277869": {
+   "name": "Jose Alvarado",
+   "salary": 4500000,
+   "team": "NYK"
+  },
+  "4687718": {
+   "name": "Josh Minott",
+   "salary": 4500000,
+   "team": "BKN"
+  },
+  "5258459": {
+   "name": "Ebuka Okorie",
+   "salary": 4481280,
+   "team": "DET"
+  },
+  "4683778": {
+   "name": "Jared McCain",
+   "salary": 4422600,
+   "team": "OKC"
+  },
+  "5279133": {
+   "name": "Joan Beringer",
+   "salary": 4411200,
+   "team": "MIN"
+  },
+  "5060701": {
+   "name": "Christian Anderson",
+   "salary": 4257480,
+   "team": "CHA"
+  },
+  "4897943": {
+   "name": "Dalton Knecht",
+   "salary": 4201080,
+   "team": "NYK"
+  },
+  "4896372": {
+   "name": "Walter Clayton Jr.",
+   "salary": 4190520,
+   "team": "DAL"
+  },
+  "5149115": {
+   "name": "Allen Graves",
+   "salary": 4065720,
+   "team": "TOR"
+  },
+  "5279130": {
+   "name": "Nolan Traore",
+   "salary": 4002000,
+   "team": "BKN"
+  },
+  "4591725": {
+   "name": "Ryan Rollins",
+   "salary": 4000000,
+   "team": "MIL"
+  },
+  "5107199": {
+   "name": "Daniss Jenkins",
+   "salary": 4000000,
+   "team": "DET"
+  },
+  "4702382": {
+   "name": "Tristan da Silva",
+   "salary": 3991200,
+   "team": "ORL"
+  },
+  "4431823": {
+   "name": "Miles McBride",
+   "salary": 3956523,
+   "team": "NYK"
+  },
+  "2596112": {
+   "name": "Javonte Green",
+   "salary": 3943679,
+   "team": "DET"
+  },
+  "5101845": {
+   "name": "Jayden Quaintance",
+   "salary": 3902760,
+   "team": "SAS"
+  },
+  "1966": {
+   "name": "LeBron James",
+   "salary": 3876529,
+   "team": "PHI"
+  },
+  "3442": {
+   "name": "DeAndre Jordan",
+   "salary": 3876529,
+   "team": "NOP"
+  },
+  "3133602": {
+   "name": "Svi Mykhailiuk",
+   "salary": 3850000,
+   "team": "UTA"
+  },
+  "5214640": {
+   "name": "Kasparas Jakucionis",
+   "salary": 3841680,
+   "team": "MIL"
+  },
+  "2990962": {
+   "name": "Taurean Prince",
+   "salary": 3815861,
+   "team": "DET"
+  },
+  "4684272": {
+   "name": "Ja'Kobe Walter",
+   "salary": 3811800,
+   "team": "TOR"
+  },
+  "5231919": {
+   "name": "Karim Lopez",
+   "salary": 3746760,
+   "team": "MEM"
+  },
+  "5144126": {
+   "name": "Will Riley",
+   "salary": 3688320,
+   "team": "WAS"
+  },
+  "4683747": {
+   "name": "Jaylon Tyson",
+   "salary": 3658560,
+   "team": "CLE"
+  },
+  "4873090": {
+   "name": "Labaron Philon Jr.",
+   "salary": 3597120,
+   "team": "PHI"
+  },
+  "5037873": {
+   "name": "Drake Powell",
+   "salary": 3540600,
+   "team": "BKN"
+  },
+  "5061589": {
+   "name": "Yves Missi",
+   "salary": 3512760,
+   "team": "NOP"
+  },
+  "4595400": {
+   "name": "Olivier-Maxence Prosper",
+   "salary": 3500172,
+   "team": "MEM"
+  },
+  "5106262": {
+   "name": "Zuby Ejiofor",
+   "salary": 3453360,
+   "team": "ATL"
+  },
+  "4870562": {
+   "name": "Dominick Barlow",
+   "salary": 3415000,
+   "team": "PHI"
+  },
+  "4871141": {
+   "name": "Ariel Hukporti",
+   "salary": 3400000,
+   "team": "PHI"
+  },
+  "4873201": {
+   "name": "Asa Newell",
+   "salary": 3399480,
+   "team": "ATL"
+  },
+  "4433607": {
+   "name": "DaRon Holmes II",
+   "salary": 3372120,
+   "team": "DEN"
+  },
+  "5113969": {
+   "name": "Cameron Carr",
+   "salary": 3315360,
+   "team": "LAL"
+  },
+  "4277919": {
+   "name": "Mo Bamba",
+   "salary": 3286399,
+   "team": "UTA"
+  },
+  "4702384": {
+   "name": "Nique Clifford",
+   "salary": 3263400,
+   "team": "OKC"
+  },
+  "5170947": {
+   "name": "AJ Johnson",
+   "salary": 3237120,
+   "team": "NOP"
+  },
+  "5279129": {
+   "name": "Sergio de Larrea",
+   "salary": 3182280,
+   "team": "DAL"
+  },
+  "4397251": {
+   "name": "Ron Harper Jr.",
+   "salary": 3150752,
+   "team": "BOS"
+  },
+  "5239561": {
+   "name": "Jase Richardson",
+   "salary": 3132360,
+   "team": "ORL"
+  },
+  "5174563": {
+   "name": "Kyshawn George",
+   "salary": 3108000,
+   "team": "WAS"
+  },
+  "4432247": {
+   "name": "Jaylen Clark",
+   "salary": 3086420,
+   "team": "MIN"
+  },
+  "5105809": {
+   "name": "Tarris Reed Jr.",
+   "salary": 3076920,
+   "team": "SAS"
+  },
+  "5242502": {
+   "name": "Ben Saraf",
+   "salary": 3028560,
+   "team": "BKN"
+  },
+  "4684793": {
+   "name": "Kyle Filipowski",
+   "salary": 3000000,
+   "team": "UTA"
+  },
+  "4997537": {
+   "name": "Tristan Vukcevic",
+   "salary": 3000000,
+   "team": "WAS"
+  },
+  "5148538": {
+   "name": "Tarik Biberovic",
+   "salary": 3000000,
+   "team": "DAL"
+  },
+  "5142621": {
+   "name": "Chris Cenac Jr.",
+   "salary": 2988120,
+   "team": "BOS"
+  },
+  "5211983": {
+   "name": "Pacome Dadiet",
+   "salary": 2983680,
+   "team": "NYK"
+  },
+  "4870564": {
+   "name": "Joshua Jefferson",
+   "salary": 2969520,
+   "team": "BKN"
+  },
+  "4917149": {
+   "name": "Alex Karaban",
+   "salary": 2948280,
+   "team": "SAC"
+  },
+  "5107173": {
+   "name": "Danny Wolf",
+   "salary": 2941440,
+   "team": "BKN"
+  },
+  "5041953": {
+   "name": "Koa Peat",
+   "salary": 2926800,
+   "team": "PHX"
+  },
+  "5175647": {
+   "name": "Hugo Gonzalez",
+   "salary": 2923560,
+   "team": "BOS"
+  },
+  "5239590": {
+   "name": "Liam McNeeley",
+   "salary": 2902080,
+   "team": "CHA"
+  },
+  "5108024": {
+   "name": "Yanic Konan Niederhauser",
+   "salary": 2880960,
+   "team": "LAC"
+  },
+  "4900671": {
+   "name": "Ajay Mitchell",
+   "salary": 2850000,
+   "team": "OKC"
+  },
+  "4592492": {
+   "name": "Bones Hyland",
+   "salary": 2845883,
+   "team": "MIN"
+  },
+  "4432847": {
+   "name": "Terrence Shannon Jr.",
+   "salary": 2801640,
+   "team": "MIN"
+  },
+  "4277922": {
+   "name": "Jericho Sims",
+   "salary": 2801346,
+   "team": "MIL"
+  },
+  "4277951": {
+   "name": "Luka Garza",
+   "salary": 2801346,
+   "team": "BOS"
+  },
+  "4066399": {
+   "name": "Micah Potter",
+   "salary": 2801346,
+   "team": "POR"
+  },
+  "4888725": {
+   "name": "Ryan Dunn",
+   "salary": 2784240,
+   "team": "PHX"
+  },
+  "4683766": {
+   "name": "Isaiah Collier",
+   "salary": 2763960,
+   "team": "UTA"
+  },
+  "4593841": {
+   "name": "Baylor Scheierman",
+   "salary": 2744040,
+   "team": "BOS"
+  },
+  "4578893": {
+   "name": "Vit Krejci",
+   "salary": 2667944,
+   "team": "POR"
+  },
+  "4397424": {
+   "name": "Neemias Queta",
+   "salary": 2667944,
+   "team": "BOS"
+  },
+  "4065731": {
+   "name": "Jay Huff",
+   "salary": 2667944,
+   "team": "IND"
+  },
+  "4432907": {
+   "name": "Justin Champagnie",
+   "salary": 2667944,
+   "team": "WAS"
+  },
+  "4702352": {
+   "name": "Kobe Sanders",
+   "salary": 2622139,
+   "team": "LAC"
+  },
+  "4576086": {
+   "name": "Bryce McGowens",
+   "salary": 2584539,
+   "team": "NOP"
+  },
+  "4432446": {
+   "name": "Jabari Walker",
+   "salary": 2584539,
+   "team": "PHI"
+  },
+  "4066993": {
+   "name": "Dru Smith",
+   "salary": 2584539,
+   "team": "MIA"
+  },
+  "4592829": {
+   "name": "Quenton Jackson",
+   "salary": 2584539,
+   "team": "IND"
+  },
+  "4280245": {
+   "name": "Jamaree Bouyea",
+   "salary": 2584539,
+   "team": "PHX"
+  },
+  "4278572": {
+   "name": "Jamal Cain",
+   "salary": 2584539,
+   "team": "ORL"
+  },
+  "4397233": {
+   "name": "Pete Nance",
+   "salary": 2537526,
+   "team": "MIL"
+  },
+  "4683736": {
+   "name": "Kobe Bufkin",
+   "salary": 2497812,
+   "team": "UTA"
+  },
+  "5081727": {
+   "name": "Sidy Cissoko",
+   "salary": 2497812,
+   "team": "POR"
+  },
+  "4431785": {
+   "name": "Scotty Pippen Jr.",
+   "salary": 2461462,
+   "team": "MEM"
+  },
+  "4433249": {
+   "name": "Moussa Diabate",
+   "salary": 2461462,
+   "team": "CHA"
+  },
+  "3978": {
+   "name": "DeMar DeRozan",
+   "salary": 2449421,
+   "team": "DEN"
+  },
+  "3195": {
+   "name": "Mike Conley",
+   "salary": 2449421,
+   "team": "BOS"
+  },
+  "6478": {
+   "name": "Nikola Vucevic",
+   "salary": 2449421,
+   "team": "ORL"
+  },
+  "3907387": {
+   "name": "Ben Simmons",
+   "salary": 2449421,
+   "team": "SAC"
+  },
+  "3037789": {
+   "name": "Bogdan Bogdanovic",
+   "salary": 2449421,
+   "team": "HOU"
+  },
+  "6585": {
+   "name": "Andre Drummond",
+   "salary": 2449421,
+   "team": "NYK"
+  },
+  "2528426": {
+   "name": "Jordan Clarkson",
+   "salary": 2449421,
+   "team": "NYK"
+  },
+  "4277848": {
+   "name": "Marvin Bagley III",
+   "salary": 2449421,
+   "team": "DEN"
+  },
+  "2580365": {
+   "name": "Larry Nance Jr.",
+   "salary": 2449421,
+   "team": "IND"
+  },
+  "2993874": {
+   "name": "Kyle Anderson",
+   "salary": 2449421,
+   "team": "TOR"
+  },
+  "3135046": {
+   "name": "Tyus Jones",
+   "salary": 2449421,
+   "team": "DEN"
+  },
+  "3155535": {
+   "name": "Kevon Looney",
+   "salary": 2449421,
+   "team": "LAL"
+  },
+  "3907498": {
+   "name": "Matisse Thybulle",
+   "salary": 2449421,
+   "team": "LAL"
+  },
+  "4432808": {
+   "name": "James Wiseman",
+   "salary": 2449421,
+   "team": "NYK"
+  },
+  "3136196": {
+   "name": "Trey Lyles",
+   "salary": 2449421,
+   "team": "MIN"
+  },
+  "2990969": {
+   "name": "Georges Niang",
+   "salary": 2449421,
+   "team": "GSW"
+  },
+  "3934723": {
+   "name": "Thomas Bryant",
+   "salary": 2449421,
+   "team": "CLE"
+  },
+  "3134903": {
+   "name": "Gary Payton II",
+   "salary": 2449421,
+   "team": "GSW"
+  },
+  "3136777": {
+   "name": "Jae'Sean Tate",
+   "salary": 2449421,
+   "team": "HOU"
+  },
+  "4433137": {
+   "name": "Ziaire Williams",
+   "salary": 2449421,
+   "team": "LAL"
+  },
+  "3133635": {
+   "name": "Jevon Carter",
+   "salary": 2449421,
+   "team": "ORL"
+  },
+  "3899664": {
+   "name": "Simone Fontecchio",
+   "salary": 2449421,
+   "team": "MIA"
+  },
+  "2995706": {
+   "name": "Mario Hezonja",
+   "salary": 2449421,
+   "team": "CLE"
+  },
+  "4278076": {
+   "name": "Nick Richards",
+   "salary": 2449421,
+   "team": "MIA"
+  },
+  "2581184": {
+   "name": "Anthony Gill",
+   "salary": 2449421,
+   "team": "WAS"
+  },
+  "3134916": {
+   "name": "Jordan McLaughlin",
+   "salary": 2449421,
+   "team": "SAS"
+  },
+  "4431675": {
+   "name": "Trendon Watford",
+   "salary": 2449421,
+   "team": "NOP"
+  },
+  "4397886": {
+   "name": "Charles Bassey",
+   "salary": 2449421,
+   "team": "GSW"
+  },
+  "4397040": {
+   "name": "Brandon Williams",
+   "salary": 2449421,
+   "team": "GSW"
+  },
+  "4592435": {
+   "name": "Branden Carlson",
+   "salary": 2449421,
+   "team": "POR"
+  },
+  "4279318": {
+   "name": "Daeqwon Plowden",
+   "salary": 2449421,
+   "team": "SAC"
+  },
+  "4592857": {
+   "name": "Isaiah Crawford",
+   "salary": 2449421,
+   "team": "HOU"
+  },
+  "4433083": {
+   "name": "Cam Spencer",
+   "salary": 2411090,
+   "team": "MEM"
+  },
+  "4711297": {
+   "name": "Justin Edwards",
+   "salary": 2411090,
+   "team": "PHI"
+  },
+  "4576060": {
+   "name": "Ryan Kalkbrenner",
+   "salary": 2411090,
+   "team": "CHA"
+  },
+  "4602025": {
+   "name": "Sion James",
+   "salary": 2411090,
+   "team": "CHA"
+  },
+  "5106268": {
+   "name": "Nae'Qwan Tomlin",
+   "salary": 2411090,
+   "team": "CLE"
+  },
+  "4397882": {
+   "name": "Tolu Smith",
+   "salary": 2411090,
+   "team": "DET"
+  },
+  "4398390": {
+   "name": "Jalen Pickett",
+   "salary": 2406205,
+   "team": "LAC"
+  },
+  "5105550": {
+   "name": "GG Jackson",
+   "salary": 2406205,
+   "team": "MEM"
+  },
+  "5044385": {
+   "name": "Leonard Miller",
+   "salary": 2406205,
+   "team": "CHI"
+  },
+  "4701233": {
+   "name": "Craig Porter Jr.",
+   "salary": 2406205,
+   "team": "CLE"
+  },
+  "4712863": {
+   "name": "Mouhamed Gueye",
+   "salary": 2406205,
+   "team": "ATL"
+  },
+  "4683689": {
+   "name": "Jordan Walsh",
+   "salary": 2406205,
+   "team": "BOS"
+  },
+  "4431684": {
+   "name": "Trayce Jackson-Davis",
+   "salary": 2406205,
+   "team": "TOR"
+  },
+  "4433225": {
+   "name": "Tyler Kolek",
+   "salary": 2296271,
+   "team": "NYK"
+  },
+  "4432241": {
+   "name": "Jamal Shead",
+   "salary": 2296271,
+   "team": "TOR"
+  },
+  "5107897": {
+   "name": "Jonathan Mogbo",
+   "salary": 2296271,
+   "team": "SAC"
+  },
+  "5157066": {
+   "name": "Johnny Furphy",
+   "salary": 2296271,
+   "team": "IND"
+  },
+  "4997538": {
+   "name": "Karlo Matkovic",
+   "salary": 2296271,
+   "team": "NOP"
+  },
+  "5105637": {
+   "name": "Adem Bona",
+   "salary": 2296271,
+   "team": "PHI"
+  },
+  "4683774": {
+   "name": "Bronny James",
+   "salary": 2296271,
+   "team": "LAL"
+  },
+  "4845363": {
+   "name": "Cam Christie",
+   "salary": 2296271,
+   "team": "LAC"
+  },
+  "5112087": {
+   "name": "Jaylen Wells",
+   "salary": 2296271,
+   "team": "MEM"
+  },
+  "4601023": {
+   "name": "Oso Ighodaro",
+   "salary": 2296271,
+   "team": "PHX"
+  },
+  "4601025": {
+   "name": "Pelle Larsson",
+   "salary": 2296271,
+   "team": "MIA"
+  },
+  "4431893": {
+   "name": "Jamison Battle",
+   "salary": 2296271,
+   "team": "TOR"
+  },
+  "5289900": {
+   "name": "Mohamed Diawara",
+   "salary": 2232143,
+   "team": "NYK"
+  },
+  "4702656": {
+   "name": "Alijah Martin",
+   "salary": 2185116,
+   "team": "TOR"
+  },
+  "4701208": {
+   "name": "Moussa Cisse",
+   "salary": 2185116,
+   "team": "DAL"
+  },
+  "4700852": {
+   "name": "Chaz Lanier",
+   "salary": 2150917,
+   "team": "DET"
+  },
+  "4432185": {
+   "name": "Micah Peavy",
+   "salary": 2150917,
+   "team": "OKC"
+  },
+  "5060631": {
+   "name": "Adou Thiero",
+   "salary": 2150917,
+   "team": "LAL"
+  },
+  "4433569": {
+   "name": "Johni Broome",
+   "salary": 2150917,
+   "team": "MIN"
+  },
+  "4697268": {
+   "name": "Kam Jones",
+   "salary": 2150917,
+   "team": "MIL"
+  },
+  "4898371": {
+   "name": "Maxime Raynaud",
+   "salary": 2150917,
+   "team": "SAC"
+  },
+  "5214637": {
+   "name": "Noah Penda",
+   "salary": 2150917,
+   "team": "ORL"
+  },
+  "5105977": {
+   "name": "Rasheer Fleming",
+   "salary": 2150917,
+   "team": "PHX"
+  },
+  "5023693": {
+   "name": "Tyrese Proctor",
+   "salary": 2150917,
+   "team": "CLE"
+  },
+  "4897262": {
+   "name": "Will Richard",
+   "salary": 2150917,
+   "team": "GSW"
+  },
+  "4606840": {
+   "name": "Jamir Watkins",
+   "salary": 2150917,
+   "team": "WAS"
+  },
+  "4433174": {
+   "name": "Dylan Cardwell",
+   "salary": 2150917,
+   "team": "SAC"
+  },
+  "4431772": {
+   "name": "Myron Gardner",
+   "salary": 2150917,
+   "team": "MIA"
+  },
+  "4433629": {
+   "name": "Ryan Nembhard",
+   "salary": 2150917,
+   "team": "DEN"
+  },
+  "2488653": {
+   "name": "Mason Plumlee",
+   "salary": 2139724,
+   "team": "SAC"
+  },
+  "3137259": {
+   "name": "Gabe Vincent",
+   "salary": 1970799,
+   "team": "SAC"
+  },
+  "5105592": {
+   "name": "Cam Whitmore",
+   "salary": 1819437,
+   "team": "DEN"
+  },
+  "5075626": {
+   "name": "Baba Miller",
+   "salary": 1705630,
+   "team": "LAC"
+  },
+  "4065813": {
+   "name": "Alpha Diallo",
+   "salary": 1357763,
+   "team": "DEN"
+  },
+  "5214989": {
+   "name": "Bogoljub Markovic",
+   "salary": 1357763,
+   "team": "MIL"
+  },
+  "5105837": {
+   "name": "Bruce Thornton",
+   "salary": 1357763,
+   "team": "HOU"
+  },
+  "5106058": {
+   "name": "Emanuel Sharp",
+   "salary": 1357763,
+   "team": "SAC"
+  },
+  "5105571": {
+   "name": "Henri Veesaar",
+   "salary": 1357763,
+   "team": "ATL"
+  },
+  "5061585": {
+   "name": "Isaiah Evans",
+   "salary": 1357763,
+   "team": "MIN"
+  },
+  "4432737": {
+   "name": "Jaden Bradley",
+   "salary": 1357763,
+   "team": "TOR"
+  },
+  "4997530": {
+   "name": "Khalifa Diop",
+   "salary": 1357763,
+   "team": "CLE"
+  },
+  "5041951": {
+   "name": "Meleek Thomas",
+   "salary": 1357763,
+   "team": "CLE"
+  },
+  "5107157": {
+   "name": "Ryan Conwell",
+   "salary": 1357763,
+   "team": "MIA"
+  },
+  "4698719": {
+   "name": "Trevon Brazile",
+   "salary": 1357763,
+   "team": "DEN"
+  }
+ },
+ "bref_by_name": {
+  "Stephen Curry": {
+   "team": "GSW",
+   "salary": 62587158,
+   "years": 3,
+   "next": 55700000
+  },
+  "Nikola Jokić": {
+   "team": "DEN",
+   "salary": 59033114,
+   "years": 2,
+   "next": 62841702
+  },
+  "Jayson Tatum": {
+   "team": "BOS",
+   "salary": 58456566,
+   "years": 4,
+   "next": 62786682
+  },
+  "Anthony Davis": {
+   "team": "WAS",
+   "salary": 58456566,
+   "years": 2,
+   "next": 62786682
+  },
+  "Giannis Antetokounmpo": {
+   "team": "MIA",
+   "salary": 58456566,
+   "years": 2,
+   "next": 62786682
+  },
+  "Joel Embiid": {
+   "team": "PHI",
+   "salary": 58100000,
+   "years": 3,
+   "next": 62748000
+  },
+  "Jaylen Brown": {
+   "team": "PHI",
+   "salary": 57078728,
+   "years": 3,
+   "next": 61015192
+  },
+  "Devin Booker": {
+   "team": "PHO",
+   "salary": 57078728,
+   "years": 4,
+   "next": 61015192
+  },
+  "Karl-Anthony Towns": {
+   "team": "NYK",
+   "salary": 57078728,
+   "years": 2,
+   "next": 61015192
+  },
+  "Jimmy Butler": {
+   "team": "GSW",
+   "salary": 56832773,
+   "years": 1,
+   "next": null
+  },
+  "Paul George": {
+   "team": "BOS",
+   "salary": 54126380,
+   "years": 2,
+   "next": 56586670
+  },
+  "Kawhi Leonard": {
+   "team": "TOR",
+   "salary": 50300000,
+   "years": 3,
+   "next": 56097561
+  },
+  "Donovan Mitchell": {
+   "team": "CLE",
+   "salary": 50105628,
+   "years": 5,
+   "next": 60911900
+  },
+  "Cade Cunningham": {
+   "team": "DET",
+   "salary": 50105628,
+   "years": 4,
+   "next": 53817156
+  },
+  "Evan Mobley": {
+   "team": "CLE",
+   "salary": 50105628,
+   "years": 4,
+   "next": 53817156
+  },
+  "Jamal Murray": {
+   "team": "DEN",
+   "salary": 50105628,
+   "years": 3,
+   "next": 53817156
+  },
+  "De'Aaron Fox": {
+   "team": "SAS",
+   "salary": 49800000,
+   "years": 4,
+   "next": 53784000
+  },
+  "Bam Adebayo": {
+   "team": "MIA",
+   "salary": 49800000,
+   "years": 3,
+   "next": 53784000
+  },
+  "Luka Dončić": {
+   "team": "LAL",
+   "salary": 49800000,
+   "years": 3,
+   "next": 53784000
+  },
+  "Trae Young": {
+   "team": "WAS",
+   "salary": 49488300,
+   "years": 4,
+   "next": 50478066
+  },
+  "Jaren Jackson Jr.": {
+   "team": "UTA",
+   "salary": 49000000,
+   "years": 4,
+   "next": 50500000
+  },
+  "Zach LaVine": {
+   "team": "SAC",
+   "salary": 48967380,
+   "years": 1,
+   "next": null
+  },
+  "Anthony Edwards": {
+   "team": "MIN",
+   "salary": 48924624,
+   "years": 3,
+   "next": 52298736
+  },
+  "Tyrese Haliburton": {
+   "team": "IND",
+   "salary": 48924624,
+   "years": 3,
+   "next": 52298736
+  },
+  "Pascal Siakam": {
+   "team": "IND",
+   "salary": 48924624,
+   "years": 2,
+   "next": 52298736
+  },
+  "Lauri Markkanen": {
+   "team": "UTA",
+   "salary": 46113154,
+   "years": 3,
+   "next": 49824681
+  },
+  "Domantas Sabonis": {
+   "team": "SAC",
+   "salary": 45472000,
+   "years": 2,
+   "next": 48608000
+  },
+  "Kevin Durant": {
+   "team": "HOU",
+   "salary": 43902439,
+   "years": 2,
+   "next": 46097561
+  },
+  "OG Anunoby": {
+   "team": "NYK",
+   "salary": 42500000,
+   "years": 3,
+   "next": 45431034
+  },
+  "Ja Morant": {
+   "team": "POR",
+   "salary": 42166510,
+   "years": 2,
+   "next": 44886930
+  },
+  "Zion Williamson": {
+   "team": "NOP",
+   "salary": 42166510,
+   "years": 2,
+   "next": 44886930
+  },
+  "Darius Garland": {
+   "team": "LAC",
+   "salary": 42166510,
+   "years": 2,
+   "next": 44886930
+  },
+  "Scottie Barnes": {
+   "team": "TOR",
+   "salary": 41754690,
+   "years": 4,
+   "next": 44847630
+  },
+  "Franz Wagner": {
+   "team": "ORL",
+   "salary": 41754690,
+   "years": 4,
+   "next": 44847630
+  },
+  "Jalen Williams": {
+   "team": "OKC",
+   "salary": 41500000,
+   "years": 5,
+   "next": 44820000
+  },
+  "Chet Holmgren": {
+   "team": "OKC",
+   "salary": 41500000,
+   "years": 5,
+   "next": 44820000
+  },
+  "Paolo Banchero": {
+   "team": "ORL",
+   "salary": 41500000,
+   "years": 5,
+   "next": 44820000
+  },
+  "Austin Reaves": {
+   "team": "LAL",
+   "salary": 41240250,
+   "years": 4,
+   "next": 44539470
+  },
+  "Shai Gilgeous-Alexander": {
+   "team": "OKC",
+   "salary": 40806150,
+   "years": 5,
+   "next": 61005000
+  },
+  "Michael Porter Jr.": {
+   "team": "BRK",
+   "salary": 40806150,
+   "years": 1,
+   "next": null
+  },
+  "Tyrese Maxey": {
+   "team": "PHI",
+   "salary": 40770520,
+   "years": 3,
+   "next": 43582280
+  },
+  "LaMelo Ball": {
+   "team": "MIN",
+   "salary": 40770520,
+   "years": 3,
+   "next": 43582280
+  },
+  "Jalen Duren": {
+   "team": "DET",
+   "salary": 40160643,
+   "years": 5,
+   "next": 36947792
+  },
+  "Brandon Ingram": {
+   "team": "LAC",
+   "salary": 40000000,
+   "years": 2,
+   "next": 41904762
+  },
+  "Kyrie Irving": {
+   "team": "DAL",
+   "salary": 39491282,
+   "years": 2,
+   "next": 42416562
+  },
+  "Desmond Bane": {
+   "team": "ORL",
+   "salary": 39446090,
+   "years": 3,
+   "next": 42166510
+  },
+  "Jalen Brunson": {
+   "team": "NYK",
+   "salary": 37739521,
+   "years": 3,
+   "next": 40535041
+  },
+  "Rudy Gobert": {
+   "team": "MIN",
+   "salary": 36500000,
+   "years": 2,
+   "next": 38000000
+  },
+  "Jalen Green": {
+   "team": "PHO",
+   "salary": 36251166,
+   "years": 2,
+   "next": 36000000
+  },
+  "Alperen Şengün": {
+   "team": "HOU",
+   "salary": 35642202,
+   "years": 4,
+   "next": 37339450
+  },
+  "Jrue Holiday": {
+   "team": "POR",
+   "salary": 34800000,
+   "years": 2,
+   "next": 37200000
+  },
+  "Jerami Grant": {
+   "team": "MEM",
+   "salary": 34206898,
+   "years": 2,
+   "next": 36413790
+  },
+  "Jordan Poole": {
+   "team": "NOP",
+   "salary": 34044642,
+   "years": 1,
+   "next": null
+  },
+  "Aaron Gordon": {
+   "team": "DEN",
+   "salary": 33658037,
+   "years": 3,
+   "next": 36350680
+  },
+  "Mikal Bridges": {
+   "team": "NYK",
+   "salary": 33482145,
+   "years": 4,
+   "next": 36160714
+  },
+  "Julius Randle": {
+   "team": "BRK",
+   "salary": 33333334,
+   "years": 2,
+   "next": 35802468
+  },
+  "Tyler Herro": {
+   "team": "MIL",
+   "salary": 33000000,
+   "years": 1,
+   "next": null
+  },
+  "Dejounte Murray": {
+   "team": "NOP",
+   "salary": 32785071,
+   "years": 2,
+   "next": 30751504
+  },
+  "Immanuel Quickley": {
+   "team": "TOR",
+   "salary": 32500000,
+   "years": 3,
+   "next": 32500000
+  },
+  "Jalen Suggs": {
+   "team": "ORL",
+   "salary": 32400000,
+   "years": 4,
+   "next": 29600000
+  },
+  "James Harden": {
+   "team": "CLE",
+   "salary": 30647619,
+   "years": 3,
+   "next": 32180000
+  },
+  "Derrick White": {
+   "team": "BOS",
+   "salary": 30348000,
+   "years": 3,
+   "next": 32596000
+  },
+  "Walker Kessler": {
+   "team": "LAL",
+   "salary": 30232558,
+   "years": 4,
+   "next": 31744186
+  },
+  "Andrew Wiggins": {
+   "team": "MIA",
+   "salary": 30169644,
+   "years": 3,
+   "next": 16346154
+  },
+  "Jalen Johnson": {
+   "team": "ATL",
+   "salary": 30000000,
+   "years": 4,
+   "next": 30000000
+  },
+  "RJ Barrett": {
+   "team": "TOR",
+   "salary": 29616071,
+   "years": 1,
+   "next": null
+  },
+  "Jarrett Allen": {
+   "team": "CLE",
+   "salary": 28000000,
+   "years": 3,
+   "next": 30240000
+  },
+  "Draymond Green": {
+   "team": "GSW",
+   "salary": 27678571,
+   "years": 1,
+   "next": null
+  },
+  "Trey Murphy III": {
+   "team": "NOP",
+   "salary": 27000000,
+   "years": 3,
+   "next": 29000000
+  },
+  "Devin Vassell": {
+   "team": "SAS",
+   "salary": 27000000,
+   "years": 3,
+   "next": 24652174
+  },
+  "Myles Turner": {
+   "team": "MIL",
+   "salary": 26584164,
+   "years": 3,
+   "next": 27850077
+  },
+  "Jaden McDaniels": {
+   "team": "MIN",
+   "salary": 26200001,
+   "years": 4,
+   "next": 28006898
+  },
+  "Dyson Daniels": {
+   "team": "ATL",
+   "salary": 25000000,
+   "years": 4,
+   "next": 25000000
+  },
+  "Josh Giddey": {
+   "team": "CHI",
+   "salary": 25000000,
+   "years": 3,
+   "next": 25000000
+  },
+  "Fred VanVleet": {
+   "team": "HOU",
+   "salary": 25000000,
+   "years": 1,
+   "next": null
+  },
+  "De'Andre Hunter": {
+   "team": "SAC",
+   "salary": 24910714,
+   "years": 1,
+   "next": null
+  },
+  "Keegan Murray": {
+   "team": "SAC",
+   "salary": 24137936,
+   "years": 5,
+   "next": 26068965
+  },
+  "Jabari Smith Jr.": {
+   "team": "HOU",
+   "salary": 23643411,
+   "years": 5,
+   "next": 21751940
+  },
+  "Naz Reid": {
+   "team": "CHO",
+   "salary": 23275862,
+   "years": 4,
+   "next": 25000000
+  },
+  "Isaiah Hartenstein": {
+   "team": "OKC",
+   "salary": 23148148,
+   "years": 3,
+   "next": 25000000
+  },
+  "Nic Claxton": {
+   "team": "CHI",
+   "salary": 23147727,
+   "years": 2,
+   "next": 20943184
+  },
+  "Cameron Johnson": {
+   "team": "DEN",
+   "salary": 23062500,
+   "years": 1,
+   "next": null
+  },
+  "Coby White": {
+   "team": "CHO",
+   "salary": 22839506,
+   "years": 3,
+   "next": 24666667
+  },
+  "Miles Bridges": {
+   "team": "PHO",
+   "salary": 22826087,
+   "years": 1,
+   "next": null
+  },
+  "Damian Lillard": {
+   "team": "POR",
+   "salary": 35915403,
+   "years": 4,
+   "next": 36620603
+  },
+  "Christian Braun": {
+   "team": "DEN",
+   "salary": 21551726,
+   "years": 5,
+   "next": 23275863
+  },
+  "Norman Powell": {
+   "team": "CHI",
+   "salary": 21500000,
+   "years": 2,
+   "next": 22575000
+  },
+  "CJ McCollum": {
+   "team": "ATL",
+   "salary": 21000000,
+   "years": 1,
+   "next": null
+  },
+  "Josh Hart": {
+   "team": "NYK",
+   "salary": 20923760,
+   "years": 2,
+   "next": 22375280
+  },
+  "Peyton Watson": {
+   "team": "CLE",
+   "salary": 20465116,
+   "years": 4,
+   "next": 21488372
+  },
+  "Kyle Kuzma": {
+   "team": "MIL",
+   "salary": 20345152,
+   "years": 1,
+   "next": null
+  },
+  "Ivica Zubac": {
+   "team": "IND",
+   "salary": 20342140,
+   "years": 2,
+   "next": 21790300
+  },
+  "Malik Monk": {
+   "team": "SAC",
+   "salary": 20190035,
+   "years": 2,
+   "next": 21582451
+  },
+  "Shaedon Sharpe": {
+   "team": "POR",
+   "salary": 20089287,
+   "years": 4,
+   "next": 21696429
+  },
+  "Dillon Brooks": {
+   "team": "PHO",
+   "salary": 19992727,
+   "years": 4,
+   "next": 22530864
+  },
+  "P.J. Washington": {
+   "team": "DAL",
+   "salary": 19813044,
+   "years": 4,
+   "next": 21398088
+  },
+  "Alex Caruso": {
+   "team": "OKC",
+   "salary": 19550160,
+   "years": 3,
+   "next": 20998320
+  },
+  "Andrew Nembhard": {
+   "team": "IND",
+   "salary": 19550160,
+   "years": 2,
+   "next": 20998320
+  },
+  "Kristaps Porziņģis": {
+   "team": "GSW",
+   "salary": 19512195,
+   "years": 2,
+   "next": 20487805
+  },
+  "Jakob Poeltl": {
+   "team": "TOR",
+   "salary": 19500000,
+   "years": 4,
+   "next": 27300000
+  },
+  "Bradley Beal": {
+   "team": "LAC",
+   "salary": 25807810,
+   "years": 4,
+   "next": 26129050
+  },
+  "Ayo Dosunmu": {
+   "team": "MIN",
+   "salary": 19310345,
+   "years": 5,
+   "next": 20855173
+  },
+  "Luguentz Dort": {
+   "team": "ATL",
+   "salary": 18222222,
+   "years": 1,
+   "next": null
+  },
+  "Grayson Allen": {
+   "team": "CHO",
+   "salary": 18125000,
+   "years": 2,
+   "next": 19375000
+  },
+  "Wendell Carter Jr.": {
+   "team": "ORL",
+   "salary": 18102000,
+   "years": 3,
+   "next": 19550160
+  },
+  "Toumani Camara": {
+   "team": "POR",
+   "salary": 18080358,
+   "years": 4,
+   "next": 19526786
+  },
+  "Patrick Williams": {
+   "team": "CHI",
+   "salary": 18000000,
+   "years": 3,
+   "next": 18000000
+  },
+  "Kentavious Caldwell-Pope": {
+   "team": "PHI",
+   "salary": 20194392,
+   "years": 1,
+   "next": null
+  },
+  "Keldon Johnson": {
+   "team": "SAS",
+   "salary": 17500000,
+   "years": 1,
+   "next": null
+  },
+  "Daniel Gafford": {
+   "team": "DAL",
+   "salary": 17263584,
+   "years": 3,
+   "next": 18126763
+  },
+  "Santi Aldama": {
+   "team": "DAL",
+   "salary": 17007043,
+   "years": 2,
+   "next": 17007043
+  },
+  "John Collins": {
+   "team": "DET",
+   "salary": 17000000,
+   "years": 3,
+   "next": 17000000
+  },
+  "Victor Wembanyama": {
+   "team": "SAS",
+   "salary": 16868246,
+   "years": 6,
+   "next": 43500000
+  },
+  "Max Strus": {
+   "team": "LAC",
+   "salary": 16660836,
+   "years": 1,
+   "next": null
+  },
+  "Nikola Jović": {
+   "team": "MIA",
+   "salary": 16200000,
+   "years": 4,
+   "next": 14904000
+  },
+  "Onyeka Okongwu": {
+   "team": "ATL",
+   "salary": 16120000,
+   "years": 2,
+   "next": 16880000
+  },
+  "Duncan Robinson": {
+   "team": "DET",
+   "salary": 15992957,
+   "years": 2,
+   "next": 15151222
+  },
+  "Terance Mann": {
+   "team": "BRK",
+   "salary": 15500000,
+   "years": 2,
+   "next": 16000000
+  },
+  "Gary Trent Jr.": {
+   "team": "MIL",
+   "salary": 15200000,
+   "years": 4,
+   "next": 16400000
+  },
+  "Brandon Miller": {
+   "team": "CHO",
+   "salary": 15104626,
+   "years": 6,
+   "next": 36034483
+  },
+  "Mitchell Robinson": {
+   "team": "BOS",
+   "salary": 15044000,
+   "years": 3,
+   "next": 15796200
+  },
+  "Tobias Harris": {
+   "team": "SAS",
+   "salary": 15044000,
+   "years": 2,
+   "next": 15796200
+  },
+  "Obi Toppin": {
+   "team": "IND",
+   "salary": 15000000,
+   "years": 2,
+   "next": 16025000
+  },
+  "Isaiah Stewart": {
+   "team": "MEM",
+   "salary": 15000000,
+   "years": 2,
+   "next": 15000000
+  },
+  "Herbert Jones": {
+   "team": "NOP",
+   "salary": 14898786,
+   "years": 4,
+   "next": 20858300
+  },
+  "Caris LeVert": {
+   "team": "MIL",
+   "salary": 14809200,
+   "years": 1,
+   "next": null
+  },
+  "Dennis Schröder": {
+   "team": "CHO",
+   "salary": 14809200,
+   "years": 2,
+   "next": 15514400
+  },
+  "AJ Dybantsa": {
+   "team": "WAS",
+   "salary": 14748000,
+   "years": 4,
+   "next": 15485760
+  },
+  "Josh Green": {
+   "team": "UTA",
+   "salary": 14679012,
+   "years": 1,
+   "next": null
+  },
+  "Bobby Portis": {
+   "team": "MIA",
+   "salary": 14521414,
+   "years": 2,
+   "next": 15597074
+  },
+  "Cooper Flagg": {
+   "team": "DAL",
+   "salary": 14517480,
+   "years": 3,
+   "next": 15208680
+  },
+  "Nickeil Alexander-Walker": {
+   "team": "ATL",
+   "salary": 14403710,
+   "years": 3,
+   "next": 15161800
+  },
+  "Grant Williams": {
+   "team": "CHO",
+   "salary": 14265750,
+   "years": 1,
+   "next": null
+  },
+  "Jock Landale": {
+   "team": "ATL",
+   "salary": 14100000,
+   "years": 1,
+   "next": null
+  },
+  "Tari Eason": {
+   "team": "HOU",
+   "salary": 14051724,
+   "years": 5,
+   "next": 15175862
+  },
+  "Rui Hachimura": {
+   "team": "LAC",
+   "salary": 14000000,
+   "years": 2,
+   "next": 14000000
+  },
+  "Corey Kispert": {
+   "team": "ATL",
+   "salary": 13975000,
+   "years": 3,
+   "next": 13050000
+  },
+  "Robert Williams": {
+   "team": "POR",
+   "salary": 13968254,
+   "years": 3,
+   "next": 14666667
+  },
+  "Quentin Grimes": {
+   "team": "LAL",
+   "salary": 13953489,
+   "years": 4,
+   "next": 14651163
+  },
+  "Julian Champagnie": {
+   "team": "SAS",
+   "salary": 13888889,
+   "years": 3,
+   "next": 15000000
+  },
+  "Zaccharie Risacher": {
+   "team": "DAL",
+   "salary": 13826040,
+   "years": 2,
+   "next": 17434637
+  },
+  "Scoot Henderson": {
+   "team": "POR",
+   "salary": 13585523,
+   "years": 1,
+   "next": null
+  },
+  "Dorian Finney-Smith": {
+   "team": "ATL",
+   "salary": 13335000,
+   "years": 3,
+   "next": 13335000
+  },
+  "Darryn Peterson": {
+   "team": "UTA",
+   "salary": 13195320,
+   "years": 4,
+   "next": 13855320
+  },
+  "Deni Avdija": {
+   "team": "POR",
+   "salary": 13125000,
+   "years": 2,
+   "next": 11875000
+  },
+  "Sandro Mamukelashvili": {
+   "team": "LAL",
+   "salary": 13000000,
+   "years": 4,
+   "next": 12350000
+  },
+  "Steven Adams": {
+   "team": "HOU",
+   "salary": 13000000,
+   "years": 2,
+   "next": 11869566
+  },
+  "Dylan Harper": {
+   "team": "SAS",
+   "salary": 12989040,
+   "years": 3,
+   "next": 13607760
+  },
+  "Donte DiVincenzo": {
+   "team": "MIN",
+   "salary": 12535000,
+   "years": 1,
+   "next": null
+  },
+  "Moses Moody": {
+   "team": "GSW",
+   "salary": 12500000,
+   "years": 2,
+   "next": 13425925
+  },
+  "Jarred Vanderbilt": {
+   "team": "LAL",
+   "salary": 12428571,
+   "years": 2,
+   "next": 13285714
+  },
+  "Davion Mitchell": {
+   "team": "MIA",
+   "salary": 12400000,
+   "years": 1,
+   "next": null
+  },
+  "Alex Sarr": {
+   "team": "WAS",
+   "salary": 12370680,
+   "years": 2,
+   "next": 15611798
+  },
+  "Amen Thompson": {
+   "team": "HOU",
+   "salary": 12258609,
+   "years": 6,
+   "next": 35862069
+  },
+  "Cameron Boozer": {
+   "team": "MEM",
+   "salary": 11849760,
+   "years": 4,
+   "next": 12441840
+  },
+  "Isaac Okoro": {
+   "team": "CHI",
+   "salary": 11814814,
+   "years": 1,
+   "next": null
+  },
+  "Mark Williams": {
+   "team": "PHO",
+   "salary": 11728395,
+   "years": 3,
+   "next": 12666667
+  },
+  "VJ Edgecombe": {
+   "team": "PHI",
+   "salary": 11663880,
+   "years": 3,
+   "next": 12219720
+  },
+  "Isaiah Joe": {
+   "team": "DET",
+   "salary": 11323006,
+   "years": 2,
+   "next": 11323006
+  },
+  "Ausar Thompson": {
+   "team": "DET",
+   "salary": 11117925,
+   "years": 6,
+   "next": 26724138
+  },
+  "Reed Sheppard": {
+   "team": "HOU",
+   "salary": 11108880,
+   "years": 2,
+   "next": 14041625
+  },
+  "Aaron Nesmith": {
+   "team": "IND",
+   "salary": 11000000,
+   "years": 3,
+   "next": 19418000
+  },
+  "T.J. McConnell": {
+   "team": "IND",
+   "salary": 11000000,
+   "years": 3,
+   "next": 11800000
+  },
+  "Royce O'Neale": {
+   "team": "CHO",
+   "salary": 10875000,
+   "years": 2,
+   "next": 11625000
+  },
+  "Sam Hauser": {
+   "team": "BOS",
+   "salary": 10848215,
+   "years": 3,
+   "next": 11651785
+  },
+  "Collin Gillespie": {
+   "team": "PHO",
+   "salary": 10714286,
+   "years": 4,
+   "next": 11571429
+  },
+  "Caleb Wilson": {
+   "team": "CHI",
+   "salary": 10683720,
+   "years": 4,
+   "next": 11217960
+  },
+  "Jusuf Nurkić": {
+   "team": "UTA",
+   "salary": 10576923,
+   "years": 2,
+   "next": 11423077
+  },
+  "Kon Knueppel": {
+   "team": "CHO",
+   "salary": 10516560,
+   "years": 3,
+   "next": 11017560
+  },
+  "Derrick Jones Jr.": {
+   "team": "LAC",
+   "salary": 10476190,
+   "years": 1,
+   "next": null
+  },
+  "Luke Kornet": {
+   "team": "SAS",
+   "salary": 10450000,
+   "years": 3,
+   "next": 9900000
+  },
+  "Anthony Black": {
+   "team": "ORL",
+   "salary": 10106316,
+   "years": 1,
+   "next": null
+  },
+  "A.J. Green": {
+   "team": "MIL",
+   "salary": 10044644,
+   "years": 4,
+   "next": 10848215
+  },
+  "Stephon Castle": {
+   "team": "SAS",
+   "salary": 10015920,
+   "years": 2,
+   "next": 12670139
+  },
+  "Caleb Martin": {
+   "team": "DAL",
+   "salary": 10001493,
+   "years": 2,
+   "next": 9371351
+  },
+  "Day'Ron Sharpe": {
+   "team": "BRK",
+   "salary": 10000000,
+   "years": 2,
+   "next": 10000000
+  },
+  "Keaton Wagler": {
+   "team": "LAC",
+   "salary": 9674760,
+   "years": 4,
+   "next": 10158240
+  },
+  "Buddy Hield": {
+   "team": "CHI",
+   "salary": 9658536,
+   "years": 2,
+   "next": 10097560
+  },
+  "Ace Bailey": {
+   "team": "UTA",
+   "salary": 9523080,
+   "years": 3,
+   "next": 9976560
+  },
+  "Naji Marshall": {
+   "team": "DAL",
+   "salary": 9428571,
+   "years": 4,
+   "next": 18195600
+  },
+  "Jalen Smith": {
+   "team": "CHI",
+   "salary": 9428571,
+   "years": 1,
+   "next": null
+  },
+  "Collin Sexton": {
+   "team": "LAL",
+   "salary": 9366000,
+   "years": 2,
+   "next": 9834300
+  },
+  "Moritz Wagner": {
+   "team": "BRK",
+   "salary": 9268293,
+   "years": 2,
+   "next": 9731707
+  },
+  "Bilal Coulibaly": {
+   "team": "WAS",
+   "salary": 9240012,
+   "years": 1,
+   "next": null
+  },
+  "Aaron Wiggins": {
+   "team": "ATL",
+   "salary": 9224300,
+   "years": 3,
+   "next": 8345797
+  },
+  "Ty Jerome": {
+   "team": "MEM",
+   "salary": 9220050,
+   "years": 2,
+   "next": 9659100
+  },
+  "Brook Lopez": {
+   "team": "LAC",
+   "salary": 9187500,
+   "years": 1,
+   "next": null
+  },
+  "Sam Merrill": {
+   "team": "CLE",
+   "salary": 9160715,
+   "years": 3,
+   "next": 9839285
+  },
+  "Ron Holland": {
+   "team": "DET",
+   "salary": 9069600,
+   "years": 2,
+   "next": 11491183
+  },
+  "Dean Wade": {
+   "team": "PHI",
+   "salary": 9000000,
+   "years": 4,
+   "next": 9450000
+  },
+  "Mikel Brown Jr.": {
+   "team": "BRK",
+   "salary": 8787000,
+   "years": 4,
+   "next": 9226440
+  },
+  "Keon Ellis": {
+   "team": "BRK",
+   "salary": 8780488,
+   "years": 2,
+   "next": 9219512
+  },
+  "Tre Johnson": {
+   "team": "WAS",
+   "salary": 8649600,
+   "years": 3,
+   "next": 9061680
+  },
+  "Jarace Walker": {
+   "team": "IND",
+   "salary": 8478542,
+   "years": 1,
+   "next": null
+  },
+  "Kevin Huerter": {
+   "team": "DET",
+   "salary": 8333333,
+   "years": 3,
+   "next": 9000000
+  },
+  "Zach Collins": {
+   "team": "CHI",
+   "salary": 8292683,
+   "years": 2,
+   "next": 8707317
+  },
+  "Quinten Post": {
+   "team": "MEM",
+   "salary": 8285714,
+   "years": 3,
+   "next": 8700000
+  },
+  "Max Christie": {
+   "team": "DAL",
+   "salary": 8285714,
+   "years": 2,
+   "next": 8857143
+  },
+  "Tidjane Salaün": {
+   "team": "CHO",
+   "salary": 8237880,
+   "years": 2,
+   "next": 10445633
+  },
+  "Deandre Ayton": {
+   "team": "WAS",
+   "salary": 8104000,
+   "years": 1,
+   "next": null
+  },
+  "Kelly Oubre Jr.": {
+   "team": "IND",
+   "salary": 8050000,
+   "years": 2,
+   "next": 8450000
+  },
+  "Darius Acuff Jr.": {
+   "team": "SAC",
+   "salary": 8021640,
+   "years": 4,
+   "next": 8422920
+  },
+  "Jonathan Isaac": {
+   "team": "ORL",
+   "salary": 10449421,
+   "years": 1,
+   "next": null
+  },
+  "Tre Mann": {
+   "team": "WAS",
+   "salary": 8000000,
+   "years": 2,
+   "next": 8000000
+  },
+  "Harrison Barnes": {
+   "team": "SAS",
+   "salary": 8000000,
+   "years": 1,
+   "next": null
+  },
+  "Tre Jones": {
+   "team": "CHI",
+   "salary": 8000000,
+   "years": 2,
+   "next": 8000000
+  },
+  "Jeremiah Fears": {
+   "team": "NOP",
+   "salary": 7896240,
+   "years": 3,
+   "next": 8271960
+  },
+  "Taylor Hendricks": {
+   "team": "MEM",
+   "salary": 7805900,
+   "years": 1,
+   "next": null
+  },
+  "Bennedict Mathurin": {
+   "team": "NOP",
+   "salary": 7804878,
+   "years": 2,
+   "next": 8195122
+  },
+  "Jaylin Williams": {
+   "team": "OKC",
+   "salary": 7774648,
+   "years": 2,
+   "next": 7774648
+  },
+  "Payton Pritchard": {
+   "team": "BOS",
+   "salary": 7767857,
+   "years": 4,
+   "next": 8303571
+  },
+  "Klay Thompson": {
+   "team": "MIA",
+   "salary": 13260317,
+   "years": 2,
+   "next": 5880000
+  },
+  "Goga Bitadze": {
+   "team": "ORL",
+   "salary": 7608696,
+   "years": 1,
+   "next": null
+  },
+  "Donovan Clingan": {
+   "team": "POR",
+   "salary": 7519920,
+   "years": 2,
+   "next": 9550298
+  },
+  "Zeke Nnaji": {
+   "team": "DEN",
+   "salary": 7466667,
+   "years": 2,
+   "next": 7466667
+  },
+  "Cason Wallace": {
+   "team": "OKC",
+   "salary": 7420806,
+   "years": 6,
+   "next": 23965517
+  },
+  "Kingston Flemings": {
+   "team": "ATL",
+   "salary": 7348680,
+   "years": 4,
+   "next": 7716120
+  },
+  "Dereck Lively II": {
+   "team": "DAL",
+   "salary": 7239131,
+   "years": 1,
+   "next": null
+  },
+  "Egor Dëmin": {
+   "team": "BRK",
+   "salary": 7233720,
+   "years": 3,
+   "next": 7578240
+  },
+  "Gradey Dick": {
+   "team": "LAC",
+   "salary": 7131511,
+   "years": 1,
+   "next": null
+  },
+  "Clint Capela": {
+   "team": "HOU",
+   "salary": 7035000,
+   "years": 2,
+   "next": 7370000
+  },
+  "Jordan Hawkins": {
+   "team": "MEM",
+   "salary": 7021895,
+   "years": 1,
+   "next": null
+  },
+  "Isaiah Jackson": {
+   "team": "LAC",
+   "salary": 7000000,
+   "years": 2,
+   "next": 6400000
+  },
+  "Rob Dillingham": {
+   "team": "CHO",
+   "salary": 6889320,
+   "years": 1,
+   "next": null
+  },
+  "Al Horford": {
+   "team": "GSW",
+   "salary": 6822000,
+   "years": 2,
+   "next": 7163100
+  },
+  "Morez Johnson Jr.": {
+   "team": "DAL",
+   "salary": 6754800,
+   "years": 4,
+   "next": 7093080
+  },
+  "Collin Murray-Boyles": {
+   "team": "TOR",
+   "salary": 6649560,
+   "years": 3,
+   "next": 6966000
+  },
+  "Keyonte George": {
+   "team": "UTA",
+   "salary": 6563925,
+   "years": 6,
+   "next": 28700000
+  },
+  "Tim Hardaway Jr.": {
+   "team": "MIA",
+   "salary": 6500000,
+   "years": 1,
+   "next": null
+  },
+  "Saddiq Bey": {
+   "team": "NOP",
+   "salary": 6440678,
+   "years": 4,
+   "next": 17129630
+  },
+  "Brayden Burries": {
+   "team": "MIL",
+   "salary": 6417360,
+   "years": 4,
+   "next": 6738000
+  },
+  "Zach Edey": {
+   "team": "MEM",
+   "salary": 6332760,
+   "years": 2,
+   "next": 8067937
+  },
+  "Khaman Maluach": {
+   "team": "PHO",
+   "salary": 6316680,
+   "years": 3,
+   "next": 6617160
+  },
+  "Yaxel Lendeborg": {
+   "team": "GSW",
+   "salary": 6096240,
+   "years": 4,
+   "next": 6401280
+  },
+  "Luke Kennard": {
+   "team": "PHO",
+   "salary": 6064000,
+   "years": 2,
+   "next": 6367200
+  },
+  "Jonathan Kuminga": {
+   "team": "MIN",
+   "salary": 6064000,
+   "years": 2,
+   "next": 6367200
+  },
+  "Marcus Smart": {
+   "team": "HOU",
+   "salary": 6064000,
+   "years": 2,
+   "next": 6367200
+  },
+  "Cody Williams": {
+   "team": "MIN",
+   "salary": 6015600,
+   "years": 2,
+   "next": 7669890
+  },
+  "Cedric Coward": {
+   "team": "MEM",
+   "salary": 6001080,
+   "years": 3,
+   "next": 6286920
+  },
+  "Spencer Jones": {
+   "team": "DEN",
+   "salary": 6000000,
+   "years": 2,
+   "next": 5750000
+  },
+  "Jaxson Hayes": {
+   "team": "UTA",
+   "salary": 6000000,
+   "years": 2,
+   "next": 6000000
+  },
+  "Josh Okogie": {
+   "team": "UTA",
+   "salary": 6000000,
+   "years": 2,
+   "next": 6000000
+  },
+  "Anfernee Simons": {
+   "team": "PHI",
+   "salary": 6000000,
+   "years": 2,
+   "next": 6300000
+  },
+  "Jake LaRavia": {
+   "team": "LAL",
+   "salary": 6000000,
+   "years": 1,
+   "next": null
+  },
+  "Jaden Hardy": {
+   "team": "LAL",
+   "salary": 6000000,
+   "years": 2,
+   "next": 6000000
+  },
+  "D'Angelo Russell": {
+   "team": "MEM",
+   "salary": 5969250,
+   "years": 1,
+   "next": null
+  },
+  "Jaime Jaquez Jr.": {
+   "team": "MIL",
+   "salary": 5939141,
+   "years": 1,
+   "next": null
+  },
+  "Nicolas Batum": {
+   "team": "LAC",
+   "salary": 5881680,
+   "years": 1,
+   "next": null
+  },
+  "Jordan Goodwin": {
+   "team": "PHO",
+   "salary": 5864198,
+   "years": 3,
+   "next": 6333333
+  },
+  "Aday Mara": {
+   "team": "OKC",
+   "salary": 5791680,
+   "years": 4,
+   "next": 6081480
+  },
+  "Ousmane Dieng": {
+   "team": "MIL",
+   "salary": 5750000,
+   "years": 3,
+   "next": 5750000
+  },
+  "Matas Buzelis": {
+   "team": "CHI",
+   "salary": 5715360,
+   "years": 2,
+   "next": 7584283
+  },
+  "Noa Essengue": {
+   "team": "CHI",
+   "salary": 5701200,
+   "years": 3,
+   "next": 5972760
+  },
+  "Kris Dunn": {
+   "team": "LAC",
+   "salary": 5684800,
+   "years": 1,
+   "next": null
+  },
+  "Brandin Podziemski": {
+   "team": "GSW",
+   "salary": 5679459,
+   "years": 6,
+   "next": 18965517
+  },
+  "Paul Reed": {
+   "team": "DET",
+   "salary": 5602689,
+   "years": 1,
+   "next": null
+  },
+  "Khris Middleton": {
+   "team": "WAS",
+   "salary": 5591122,
+   "years": 3,
+   "next": 5870678
+  },
+  "Nate Ament": {
+   "team": "MIL",
+   "salary": 5502000,
+   "years": 4,
+   "next": 5777280
+  },
+  "Precious Achiuwa": {
+   "team": "SAC",
+   "salary": 5477000,
+   "years": 2,
+   "next": 5750850
+  },
+  "De'Anthony Melton": {
+   "team": "GSW",
+   "salary": 5477000,
+   "years": 2,
+   "next": 5750850
+  },
+  "Nikola Topić": {
+   "team": "OKC",
+   "salary": 5429760,
+   "years": 1,
+   "next": null
+  },
+  "Derik Queen": {
+   "team": "NOP",
+   "salary": 5416080,
+   "years": 3,
+   "next": 5673840
+  },
+  "Noah Clowney": {
+   "team": "BRK",
+   "salary": 5414034,
+   "years": 1,
+   "next": null
+  },
+  "Kevin Porter Jr.": {
+   "team": "MIL",
+   "salary": 5390700,
+   "years": 1,
+   "next": null
+  },
+  "Landry Shamet": {
+   "team": "NYK",
+   "salary": 5357143,
+   "years": 4,
+   "next": 5785714
+  },
+  "Kris Murray": {
+   "team": "MEM",
+   "salary": 5315004,
+   "years": 1,
+   "next": null
+  },
+  "Jordan Miller": {
+   "team": "LAC",
+   "salary": 5300000,
+   "years": 3,
+   "next": 5000000
+  },
+  "Hannes Steinbach": {
+   "team": "CHO",
+   "salary": 5227200,
+   "years": 4,
+   "next": 5488560
+  },
+  "Marcus Sasser": {
+   "team": "DAL",
+   "salary": 5198983,
+   "years": 1,
+   "next": null
+  },
+  "Devin Carter": {
+   "team": "ATL",
+   "salary": 5158080,
+   "years": 1,
+   "next": null
+  },
+  "Carter Bryant": {
+   "team": "SAS",
+   "salary": 5145360,
+   "years": 3,
+   "next": 5390640
+  },
+  "Ben Sheppard": {
+   "team": "IND",
+   "salary": 5031669,
+   "years": 1,
+   "next": null
+  },
+  "Kenrich Williams": {
+   "team": "OKC",
+   "salary": 5000000,
+   "years": 1,
+   "next": null
+  },
+  "Dailyn Swain": {
+   "team": "CHI",
+   "salary": 4965480,
+   "years": 4,
+   "next": 5213760
+  },
+  "Bub Carrington": {
+   "team": "WAS",
+   "salary": 4900560,
+   "years": 2,
+   "next": 7257730
+  },
+  "Thomas Sorber": {
+   "team": "OKC",
+   "salary": 4887720,
+   "years": 3,
+   "next": 5120400
+  },
+  "Brice Sensabaugh": {
+   "team": "UTA",
+   "salary": 4862237,
+   "years": 1,
+   "next": null
+  },
+  "Julian Strawther": {
+   "team": "DEN",
+   "salary": 4826931,
+   "years": 1,
+   "next": null
+  },
+  "Bennett Stirtz": {
+   "team": "OKC",
+   "salary": 4717320,
+   "years": 4,
+   "next": 4953240
+  },
+  "Kel'el Ware": {
+   "team": "MIL",
+   "salary": 4654920,
+   "years": 2,
+   "next": 7135992
+  },
+  "Yang Hansen": {
+   "team": "POR",
+   "salary": 4643520,
+   "years": 3,
+   "next": 4864920
+  },
+  "Gui Santos": {
+   "team": "GSW",
+   "salary": 4629630,
+   "years": 3,
+   "next": 5000000
+  },
+  "Jose Alvarado": {
+   "team": "NYK",
+   "salary": 4500000,
+   "years": 3,
+   "next": 4860000
+  },
+  "Josh Minott": {
+   "team": "BRK",
+   "salary": 4500000,
+   "years": 2,
+   "next": 4500000
+  },
+  "Ebuka Okorie": {
+   "team": "DET",
+   "salary": 4481280,
+   "years": 4,
+   "next": 4705440
+  },
+  "Jared McCain": {
+   "team": "OKC",
+   "salary": 4422600,
+   "years": 2,
+   "next": 6784268
+  },
+  "Joan Beringer": {
+   "team": "MIN",
+   "salary": 4411200,
+   "years": 3,
+   "next": 4621200
+  },
+  "Christian Anderson Jr.": {
+   "team": "CHO",
+   "salary": 4257480,
+   "years": 4,
+   "next": 4470000
+  },
+  "Dalton Knecht": {
+   "team": "LAL",
+   "salary": 4201080,
+   "years": 1,
+   "next": null
+  },
+  "Walter Clayton": {
+   "team": "MEM",
+   "salary": 4190520,
+   "years": 1,
+   "next": null
+  },
+  "Allen Graves": {
+   "team": "TOR",
+   "salary": 4065720,
+   "years": 4,
+   "next": 4268880
+  },
+  "Nolan Traoré": {
+   "team": "BRK",
+   "salary": 4002000,
+   "years": 3,
+   "next": 4193040
+  },
+  "Ryan Rollins": {
+   "team": "MIL",
+   "salary": 4000000,
+   "years": 2,
+   "next": 4000000
+  },
+  "Daniss Jenkins": {
+   "team": "DET",
+   "salary": 4000000,
+   "years": 1,
+   "next": null
+  },
+  "Tristan Da Silva": {
+   "team": "ORL",
+   "salary": 3991200,
+   "years": 2,
+   "next": 6138466
+  },
+  "Miles McBride": {
+   "team": "NYK",
+   "salary": 3956523,
+   "years": 1,
+   "next": null
+  },
+  "Javonte Green": {
+   "team": "DET",
+   "salary": 3943679,
+   "years": 1,
+   "next": null
+  },
+  "Jayden Quaintance": {
+   "team": "SAS",
+   "salary": 3902760,
+   "years": 4,
+   "next": 4097880
+  },
+  "DeAndre Jordan": {
+   "team": "NOP",
+   "salary": 3876529,
+   "years": 2,
+   "next": 4070355
+  },
+  "LeBron James": {
+   "team": "PHI",
+   "salary": 3876529,
+   "years": 2,
+   "next": 4070355
+  },
+  "Svi Mykhailiuk": {
+   "team": "UTA",
+   "salary": 3850000,
+   "years": 2,
+   "next": 4025000
+  },
+  "Kasparas Jakučionis": {
+   "team": "MIL",
+   "salary": 3841680,
+   "years": 3,
+   "next": 4024440
+  },
+  "Gary Harris": {
+   "team": "DET",
+   "salary": 3815861,
+   "years": 1,
+   "next": null
+  },
+  "Taurean Prince": {
+   "team": "DET",
+   "salary": 3815861,
+   "years": 1,
+   "next": null
+  },
+  "Pat Connaughton": {
+   "team": "CHO",
+   "salary": 3815861,
+   "years": 1,
+   "next": null
+  },
+  "Ja'Kobe Walter": {
+   "team": "TOR",
+   "salary": 3811800,
+   "years": 2,
+   "next": 5870172
+  },
+  "Karim López": {
+   "team": "MEM",
+   "salary": 3746760,
+   "years": 4,
+   "next": 3934320
+  },
+  "Cole Anthony": {
+   "team": "MEM",
+   "salary": 3700000,
+   "years": 2,
+   "next": 3700000
+  },
+  "Will Riley": {
+   "team": "WAS",
+   "salary": 3688320,
+   "years": 3,
+   "next": 3864000
+  },
+  "Jaylon Tyson": {
+   "team": "CLE",
+   "salary": 3658560,
+   "years": 2,
+   "next": 5641500
+  },
+  "Labaron Philon Jr.": {
+   "team": "PHI",
+   "salary": 3597120,
+   "years": 4,
+   "next": 3776760
+  },
+  "Drake Powell": {
+   "team": "BRK",
+   "salary": 3540600,
+   "years": 3,
+   "next": 3709320
+  },
+  "Yves Missi": {
+   "team": "NOP",
+   "salary": 3512760,
+   "years": 2,
+   "next": 5595827
+  },
+  "Zuby Ejiofor": {
+   "team": "ATL",
+   "salary": 3453360,
+   "years": 4,
+   "next": 3626160
+  },
+  "Dominick Barlow": {
+   "team": "PHI",
+   "salary": 3415000,
+   "years": 1,
+   "next": null
+  },
+  "Ariel Hukporti": {
+   "team": "PHI",
+   "salary": 3400000,
+   "years": 1,
+   "next": null
+  },
+  "Asa Newell": {
+   "team": "ATL",
+   "salary": 3399480,
+   "years": 3,
+   "next": 3560880
+  },
+  "DaRon Holmes": {
+   "team": "DEN",
+   "salary": 3372120,
+   "years": 2,
+   "next": 5547138
+  },
+  "Cameron Carr": {
+   "team": "LAL",
+   "salary": 3315360,
+   "years": 4,
+   "next": 3481080
+  },
+  "Mo Bamba": {
+   "team": "UTA",
+   "salary": 3286399,
+   "years": 2,
+   "next": 3681991
+  },
+  "Nique Clifford": {
+   "team": "OKC",
+   "salary": 3263400,
+   "years": 3,
+   "next": 3418800
+  },
+  "AJ Johnson": {
+   "team": "NOP",
+   "salary": 3237120,
+   "years": 2,
+   "next": 5493394
+  },
+  "Sergio de Larrea": {
+   "team": "DAL",
+   "salary": 3182280,
+   "years": 4,
+   "next": 3341280
+  },
+  "Ron Harper Jr.": {
+   "team": "BOS",
+   "salary": 3150752,
+   "years": 4,
+   "next": 3308290
+  },
+  "Jase Richardson": {
+   "team": "ORL",
+   "salary": 3132360,
+   "years": 3,
+   "next": 3282000
+  },
+  "Kyshawn George": {
+   "team": "WAS",
+   "salary": 3108000,
+   "years": 2,
+   "next": 5435892
+  },
+  "Nassir Little": {
+   "team": "PHO",
+   "salary": 3107143,
+   "years": 3,
+   "next": 3107143
+  },
+  "Jaylen Clark": {
+   "team": "MIN",
+   "salary": 3086420,
+   "years": 3,
+   "next": 3333334
+  },
+  "Tarris Reed Jr.": {
+   "team": "SAS",
+   "salary": 3076920,
+   "years": 4,
+   "next": 3230520
+  },
+  "Ben Saraf": {
+   "team": "BRK",
+   "salary": 3028560,
+   "years": 3,
+   "next": 3172920
+  },
+  "Tarik Biberovic": {
+   "team": "DAL",
+   "salary": 3000000,
+   "years": 2,
+   "next": 3000000
+  },
+  "Kyle Filipowski": {
+   "team": "UTA",
+   "salary": 3000000,
+   "years": 2,
+   "next": 3000000
+  },
+  "Chris Cenac Jr.": {
+   "team": "BOS",
+   "salary": 2988120,
+   "years": 4,
+   "next": 3137640
+  },
+  "Pacôme Dadiet": {
+   "team": "NYK",
+   "salary": 2983680,
+   "years": 2,
+   "next": 5373608
+  },
+  "Joshua Jefferson": {
+   "team": "BRK",
+   "salary": 2969520,
+   "years": 4,
+   "next": 3118560
+  },
+  "Alex Karaban": {
+   "team": "SAC",
+   "salary": 2948280,
+   "years": 4,
+   "next": 3095640
+  },
+  "Danny Wolf": {
+   "team": "BRK",
+   "salary": 2941440,
+   "years": 3,
+   "next": 3081840
+  },
+  "Koa Peat": {
+   "team": "PHO",
+   "salary": 2926800,
+   "years": 4,
+   "next": 3073080
+  },
+  "Hugo González": {
+   "team": "BOS",
+   "salary": 2923560,
+   "years": 3,
+   "next": 3062640
+  },
+  "Liam McNeeley": {
+   "team": "CHO",
+   "salary": 2902080,
+   "years": 3,
+   "next": 3040320
+  },
+  "Yanic Konan Niederhäuser": {
+   "team": "LAC",
+   "salary": 2880960,
+   "years": 3,
+   "next": 3018480
+  },
+  "Ajay Mitchell": {
+   "team": "OKC",
+   "salary": 2850000,
+   "years": 2,
+   "next": 2850000
+  },
+  "Bones Hyland": {
+   "team": "MIN",
+   "salary": 2845883,
+   "years": 1,
+   "next": null
+  },
+  "Terrence Shannon Jr.": {
+   "team": "MIN",
+   "salary": 2801640,
+   "years": 2,
+   "next": 5054159
+  },
+  "Micah Potter": {
+   "team": "POR",
+   "salary": 2801346,
+   "years": 1,
+   "next": null
+  },
+  "Jericho Sims": {
+   "team": "MIL",
+   "salary": 2801346,
+   "years": 1,
+   "next": null
+  },
+  "Luka Garza": {
+   "team": "BOS",
+   "salary": 2801346,
+   "years": 1,
+   "next": null
+  },
+  "Ryan Dunn": {
+   "team": "PHO",
+   "salary": 2784240,
+   "years": 2,
+   "next": 5025553
+  },
+  "Isaiah Collier": {
+   "team": "UTA",
+   "salary": 2763960,
+   "years": 2,
+   "next": 4988948
+  },
+  "Baylor Scheierman": {
+   "team": "BOS",
+   "salary": 2744040,
+   "years": 2,
+   "next": 4952993
+  },
+  "Neemias Queta": {
+   "team": "BOS",
+   "salary": 2667944,
+   "years": 5,
+   "next": 12500000
+  },
+  "Justin Champagnie": {
+   "team": "WAS",
+   "salary": 2667944,
+   "years": 2,
+   "next": 3005085
+  },
+  "Vít Krejčí": {
+   "team": "POR",
+   "salary": 2667944,
+   "years": 2,
+   "next": 3005085
+  },
+  "Jay Huff": {
+   "team": "IND",
+   "salary": 2667944,
+   "years": 2,
+   "next": 3005085
+  },
+  "Kobe Sanders": {
+   "team": "LAC",
+   "salary": 2622139,
+   "years": 4,
+   "next": 2753246
+  },
+  "Jamaree Bouyea": {
+   "team": "PHO",
+   "salary": 2584539,
+   "years": 1,
+   "next": null
+  },
+  "Jamal Cain": {
+   "team": "ORL",
+   "salary": 2584539,
+   "years": 1,
+   "next": null
+  },
+  "Bryce McGowens": {
+   "team": "NOP",
+   "salary": 2584539,
+   "years": 2,
+   "next": 2934742
+  },
+  "Jabari Walker": {
+   "team": "PHI",
+   "salary": 2584539,
+   "years": 1,
+   "next": null
+  },
+  "Dru Smith": {
+   "team": "MIA",
+   "salary": 2584539,
+   "years": 2,
+   "next": 2934742
+  },
+  "Pete Nance": {
+   "team": "MIL",
+   "salary": 2537526,
+   "years": 1,
+   "next": null
+  },
+  "Olivier-Maxence Prosper": {
+   "team": "DAL",
+   "salary": 3500172,
+   "years": 2,
+   "next": 1002360
+  },
+  "Sidy Cissoko": {
+   "team": "POR",
+   "salary": 2497812,
+   "years": 1,
+   "next": null
+  },
+  "Scotty Pippen Jr.": {
+   "team": "MEM",
+   "salary": 2461462,
+   "years": 2,
+   "next": 2789215
+  },
+  "Moussa Diabaté": {
+   "team": "CHO",
+   "salary": 2461462,
+   "years": 1,
+   "next": null
+  },
+  "Daeqwon Plowden": {
+   "team": "SAC",
+   "salary": 2449421,
+   "years": 2,
+   "next": 2664401
+  },
+  "Isaiah Crawford": {
+   "team": "HOU",
+   "salary": 2449421,
+   "years": 2,
+   "next": 2664401
+  },
+  "Anthony Gill": {
+   "team": "WAS",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Kyle Anderson": {
+   "team": "TOR",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Jordan McLaughlin": {
+   "team": "SAS",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Branden Carlson": {
+   "team": "POR",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Jevon Carter": {
+   "team": "ORL",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Nikola Vučević": {
+   "team": "ORL",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Jordan Clarkson": {
+   "team": "NYK",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Andre Drummond": {
+   "team": "NYK",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Trey Lyles": {
+   "team": "MIN",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Nick Richards": {
+   "team": "MIA",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Simone Fontecchio": {
+   "team": "MIA",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Matisse Thybulle": {
+   "team": "LAL",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Ziaire Williams": {
+   "team": "LAL",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Kevon Looney": {
+   "team": "LAL",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Larry Nance Jr.": {
+   "team": "IND",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Jae'Sean Tate": {
+   "team": "HOU",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Bogdan Bogdanović": {
+   "team": "HOU",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Gary Payton II": {
+   "team": "GSW",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Charles Bassey": {
+   "team": "GSW",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "DeMar DeRozan": {
+   "team": "DEN",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Marvin Bagley III": {
+   "team": "DEN",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Tyus Jones": {
+   "team": "DEN",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Mario Hezonja": {
+   "team": "CLE",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Thomas Bryant": {
+   "team": "CLE",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Mike Conley": {
+   "team": "BOS",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Ben Simmons": {
+   "team": "SAC",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "James Wiseman": {
+   "team": "NYK",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Trendon Watford": {
+   "team": "NOP",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Georges Niang": {
+   "team": "GSW",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Brandon Williams": {
+   "team": "GSW",
+   "salary": 2449421,
+   "years": 1,
+   "next": null
+  },
+  "Cam Spencer": {
+   "team": "MEM",
+   "salary": 2411090,
+   "years": 3,
+   "next": 2616754
+  },
+  "Justin Edwards": {
+   "team": "PHI",
+   "salary": 2411090,
+   "years": 2,
+   "next": 2616754
+  },
+  "Tolu Smith": {
+   "team": "DET",
+   "salary": 2411090,
+   "years": 1,
+   "next": null
+  },
+  "Nae'Qwan Tomlin": {
+   "team": "CLE",
+   "salary": 2411090,
+   "years": 1,
+   "next": null
+  },
+  "Sion James": {
+   "team": "CHO",
+   "salary": 2411090,
+   "years": 3,
+   "next": 2525901
+  },
+  "Ryan Kalkbrenner": {
+   "team": "CHO",
+   "salary": 2411090,
+   "years": 3,
+   "next": 2525901
+  },
+  "Jordan Walsh": {
+   "team": "BOS",
+   "salary": 2406205,
+   "years": 4,
+   "next": 4629630
+  },
+  "Trayce Jackson-Davis": {
+   "team": "TOR",
+   "salary": 2406205,
+   "years": 1,
+   "next": null
+  },
+  "GG Jackson II": {
+   "team": "MEM",
+   "salary": 2406205,
+   "years": 1,
+   "next": null
+  },
+  "Craig Porter Jr.": {
+   "team": "CLE",
+   "salary": 2406205,
+   "years": 1,
+   "next": null
+  },
+  "Leonard Miller": {
+   "team": "CHI",
+   "salary": 2406205,
+   "years": 1,
+   "next": null
+  },
+  "Mouhamed Gueye": {
+   "team": "ATL",
+   "salary": 2406205,
+   "years": 1,
+   "next": null
+  },
+  "Pelle Larsson": {
+   "team": "MIA",
+   "salary": 2296271,
+   "years": 5,
+   "next": 13392857
+  },
+  "Oso Ighodaro": {
+   "team": "PHO",
+   "salary": 2296271,
+   "years": 5,
+   "next": 2486995
+  },
+  "Jamal Shead": {
+   "team": "TOR",
+   "salary": 2296271,
+   "years": 4,
+   "next": 7407407
+  },
+  "Tyler Kolek": {
+   "team": "NYK",
+   "salary": 2296271,
+   "years": 2,
+   "next": 2486995
+  },
+  "Karlo Matković": {
+   "team": "NOP",
+   "salary": 2296271,
+   "years": 1,
+   "next": null
+  },
+  "Johnny Furphy": {
+   "team": "IND",
+   "salary": 2296271,
+   "years": 2,
+   "next": 2486995
+  },
+  "Jamison Battle": {
+   "team": "TOR",
+   "salary": 2296271,
+   "years": 1,
+   "next": null
+  },
+  "Adem Bona": {
+   "team": "PHI",
+   "salary": 2296271,
+   "years": 2,
+   "next": 2486995
+  },
+  "Jaylen Wells": {
+   "team": "MEM",
+   "salary": 2296271,
+   "years": 2,
+   "next": 2486995
+  },
+  "Bronny James": {
+   "team": "LAL",
+   "salary": 2296271,
+   "years": 2,
+   "next": 2486995
+  },
+  "Mohamed Diawara": {
+   "team": "NYK",
+   "salary": 2232143,
+   "years": 4,
+   "next": 2410714
+  },
+  "JaVale McGee": {
+   "team": "DAL",
+   "salary": 2208856,
+   "years": 2,
+   "next": 2208856
+  },
+  "Alijah Martin": {
+   "team": "TOR",
+   "salary": 2185116,
+   "years": 2,
+   "next": 2571895
+  },
+  "Moussa Cissé": {
+   "team": "DAL",
+   "salary": 2185116,
+   "years": 2,
+   "next": 2571895
+  },
+  "Rasheer Fleming": {
+   "team": "PHO",
+   "salary": 2150917,
+   "years": 3,
+   "next": 2525901
+  },
+  "Maxime Raynaud": {
+   "team": "SAC",
+   "salary": 2150917,
+   "years": 2,
+   "next": 2525901
+  },
+  "Noah Penda": {
+   "team": "ORL",
+   "salary": 2150917,
+   "years": 3,
+   "next": 2525901
+  },
+  "Micah Peavy": {
+   "team": "MEM",
+   "salary": 2150917,
+   "years": 1,
+   "next": null
+  },
+  "Adou Thiero": {
+   "team": "LAL",
+   "salary": 2150917,
+   "years": 2,
+   "next": 2525901
+  },
+  "Johni Broome": {
+   "team": "LAC",
+   "salary": 2150917,
+   "years": 1,
+   "next": null
+  },
+  "Will Richard": {
+   "team": "GSW",
+   "salary": 2150917,
+   "years": 3,
+   "next": 2525901
+  },
+  "Chaz Lanier": {
+   "team": "DET",
+   "salary": 2150917,
+   "years": 3,
+   "next": 2525901
+  },
+  "Tyrese Proctor": {
+   "team": "CLE",
+   "salary": 2150917,
+   "years": 3,
+   "next": 2525901
+  },
+  "Ryan Nembhard": {
+   "team": "CHO",
+   "salary": 2150917,
+   "years": 1,
+   "next": null
+  },
+  "Myron Gardner": {
+   "team": "MIA",
+   "salary": 2150917,
+   "years": 2,
+   "next": 2525901
+  },
+  "Mason Plumlee": {
+   "team": "SAC",
+   "salary": 2139724,
+   "years": 1,
+   "next": null
+  },
+  "Orlando Robinson": {
+   "team": "CHI",
+   "salary": 2125647,
+   "years": 1,
+   "next": null
+  },
+  "John Konchar": {
+   "team": "MIN",
+   "salary": 2055000,
+   "years": 3,
+   "next": 2055000
+  },
+  "Cam Whitmore": {
+   "team": "CLE",
+   "salary": 1819437,
+   "years": 3,
+   "next": 1819437
+  },
+  "Baba Miller": {
+   "team": "LAC",
+   "salary": 1705630,
+   "years": 4,
+   "next": 2294370
+  },
+  "Isaiah Evans": {
+   "team": "MIN",
+   "salary": 1357763,
+   "years": 4,
+   "next": 2294370
+  },
+  "Bogoljub Markovic": {
+   "team": "MIL",
+   "salary": 1357763,
+   "years": 4,
+   "next": 2294370
+  },
+  "Meleek Thomas": {
+   "team": "CLE",
+   "salary": 1357763,
+   "years": 4,
+   "next": 2294370
+  },
+  "Emanuel Sharp": {
+   "team": "SAC",
+   "salary": 1357763,
+   "years": 3,
+   "next": 2294370
+  },
+  "Ryan Conwell": {
+   "team": "MIA",
+   "salary": 1357763,
+   "years": 3,
+   "next": 2294370
+  },
+  "Henri Veesaar": {
+   "team": "ATL",
+   "salary": 1357763,
+   "years": 4,
+   "next": 2294370
+  },
+  "Jaden Bradley": {
+   "team": "TOR",
+   "salary": 1357763,
+   "years": 4,
+   "next": 2294370
+  },
+  "Bruce Thornton": {
+   "team": "HOU",
+   "salary": 1357763,
+   "years": 4,
+   "next": 2294370
+  },
+  "Trevon Brazile": {
+   "team": "DEN",
+   "salary": 1357763,
+   "years": 1,
+   "next": null
+  },
+  "Khalifa Diop": {
+   "team": "CLE",
+   "salary": 1357763,
+   "years": 4,
+   "next": 2294370
+  },
+  "Alpha Diallo": {
+   "team": "DEN",
+   "salary": 1357763,
+   "years": 1,
+   "next": null
+  },
+  "Haywood Highsmith": {
+   "team": "PHO",
+   "salary": 1000000,
+   "years": 1,
+   "next": null
+  },
+  "E.J. Liddell": {
+   "team": "PHO",
+   "salary": 706898,
+   "years": 1,
+   "next": null
+  },
+  "Vasilije Micić": {
+   "team": "MIL",
+   "salary": 666667,
+   "years": 2,
+   "next": 666667
+  },
+  "Mamadi Diakite": {
+   "team": "MEM",
+   "salary": 464050,
+   "years": 1,
+   "next": null
+  },
+  "Ricky Rubio": {
+   "team": "CLE",
+   "salary": 424672,
+   "years": 1,
+   "next": null
+  },
+  "Didi Louzada": {
+   "team": "POR",
+   "salary": 268032,
+   "years": 3,
+   "next": 268032
+  },
+  "Taj Gibson": {
+   "team": "NOP",
+   "salary": 148828,
+   "years": 1,
+   "next": null
+  }
+ }
+}
