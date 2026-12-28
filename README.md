@@ -15,6 +15,17 @@
   GitHub Actions and published to GitHub Pages.
 * "Rate My League" — paste a Sleeper NBA league id and see every team's
   total roster value, top assets, and weaknesses against the model.
+* **Trade Calculator** (`trade.html`) — every player in the model gets a
+  0–10,000 trade value (`10000 × (score/top)^2.5`); rookie picks are valued
+  from what each slot has actually produced (this league's own rookie drafts
+  + the last two NBA rookie classes), by projected slot and with a 0.85/yr
+  future discount. Two-team builder with a stud-premium fairness verdict
+  (`(Σ v^1.25)^(1/1.25)`, so 2-for-1 is not a plain sum), "add X to even it"
+  hints, and 2–3 auto-suggested fair trades per Dynasty Hoop Kings team
+  (contenders buy, rebuilders sell, consolidation at the thinnest position).
+  Built by `dynasty_bball/trade.py` from Sleeper's rosters / traded_picks /
+  drafts endpoints in step 7 of the headless refresh; falls back to
+  model-only values if Sleeper is down.
 * Manager skill ranking from draft and trade history (z-score blend of
   draft delta and trade delta against current model values).
 * Per-source backtest hooks so weights can be adjusted by realized
