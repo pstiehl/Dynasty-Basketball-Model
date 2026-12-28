@@ -12,6 +12,13 @@ on:
     - cron: '0 15 * * *'
     - cron: '0 22 * * *'
     - cron: '0 23 * * *'
+    # Backup runs ~35 min later. GitHub sometimes delays or skips scheduled
+    # runs (it skipped both 9 AM slots on Christmas 2026). A second run just
+    # re-slates games that haven't tipped, so a duplicate is harmless.
+    - cron: '37 14 * * *'
+    - cron: '37 15 * * *'
+    - cron: '37 22 * * *'
+    - cron: '37 23 * * *'
   push:
     branches: [main]
   workflow_dispatch:
