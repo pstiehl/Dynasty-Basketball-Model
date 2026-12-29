@@ -1,1 +1,10 @@
 date,away,home,home_line,model_home,ml_side,kind,play
+2026-12-29,CHI,ATL,-5.5,4.6,180,real,lean CHI +5.5
+2026-12-29,ORL,CHA,-1.5,0.4,-101,real,lean ORL +1.5
+2026-12-29,LAC,IND,-8.5,3.2,284,real,WAIT: LAC +8.5 (Pascal Siakam questionable)
+2026-12-29,MIA,DAL,1.5,-1.5,-122,real,lean MIA -1.5
+2026-12-29,SAS,MEM,3.5,-2.5,145,real,WAIT: MEM +3.5 (Victor Wembanyama questionable)
+2026-12-29,MIL,OKC,-12.5,11.9,454,real,lean MIL +12.5
+2026-12-29,BKN,POR,-9.5,8.9,287,real,lean BKN +9.5
+2026-12-29,PHI,SAC,8.5,-3.5,286,real,SAC +8.5 half
+2026-12-29,HOU,LAL,1.5,1.6,-102,real,LAL +1.5 1u
