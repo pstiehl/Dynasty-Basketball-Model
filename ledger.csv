@@ -57,3 +57,7 @@ date,away,home,home_line,model_home,ml_side,kind,play,away_pts,home_pts,edge,buc
 2026-12-30,PHI,PHX,-4.5,4.9,-172,real,lean PHX -4.5,117,123,0.4,0-1,PHX,-4.5,W,W,-172,0.581,0.25,0.227
 2026-12-30,NYK,UTA,5.5,-5.6,-203,real,lean NYK -5.5,115,111,-0.1,0-1,NYK,-5.5,L,W,-203,0.493,0.25,-0.25
 2026-12-30,HOU,GSW,4.5,-6.1,-171,real,lean HOU -4.5,105,106,-1.6,1-2,HOU,-4.5,L,L,-171,-1.0,0.25,-0.25
+2026-12-31,BKN,SAC,5.5,-1.1,164,real,SAC +5.5 half,129,105,4.4,4+,SAC,5.5,L,L,164,-1.0,0.5,-0.5
+2026-12-31,LAL,NOP,10.5,-13.3,-566,real,WAIT: LAL -10.5 (Michael Porter Jr. questionable),116,111,-2.8,2-3,LAL,-10.5,L,W,-566,0.177,0.0,-0.0
+2026-12-31,MIA,OKC,-2.5,0.6,110,real,lean MIA +2.5,109,114,-1.9,1-2,MIA,2.5,L,L,110,-1.0,0.25,-0.25
+2026-12-31,NYK,PHX,-1.5,3.7,-122,real,WAIT: PHX -1.5 (Jalen Brunson questionable),102,121,2.2,2-3,PHX,-1.5,W,W,-122,0.82,0.0,0.0
